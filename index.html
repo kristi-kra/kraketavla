@@ -656,6 +656,9 @@ body.dragging iframe{pointer-events:none}
 .lib-prev.note{color:#2b2b2b}
 .lib-prev img{max-width:100%;max-height:100%;object-fit:contain;image-rendering:auto}
 .lib-prev.lib-math{background:#2f3437 repeating-linear-gradient(0deg,transparent 0 15px,rgba(255,255,255,.07) 15px 16px),repeating-linear-gradient(90deg,transparent 0 15px,rgba(255,255,255,.07) 15px 16px)}
+.lib-prev.lib-groups{align-items:flex-start;justify-content:flex-start;font-family:"Segoe UI",system-ui,sans-serif}
+.lib-grp{font-size:12px;line-height:1.45;overflow:hidden}
+.lib-grp > div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lib-prev.lib-tracker{align-items:flex-start;justify-content:flex-start;font-family:"Segoe UI",system-ui,sans-serif}
 .lib-trk{font-size:13px;line-height:1.45;white-space:nowrap;overflow:hidden}
 .lib-badge{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.6);color:#fff;font:600 12px "Segoe UI",system-ui,sans-serif;padding:2px 7px;border-radius:999px}
@@ -1097,7 +1100,7 @@ var TYPES = {
       nIn.value = Math.max(1, parseInt(w.data.n,10) || 4);
       function show(){
         out.innerHTML = '';
-        if (!state.classList.length) { out.innerHTML = '<p class="muted">Legg inn klasseliste først (knappen «Klasseliste»).</p>'; return; }
+        if (!w.data.groups.length && !state.classList.length) { out.innerHTML = '<p class="muted">Legg inn klasseliste først (knappen «Klasseliste»).</p>'; return; }
         if (!w.data.groups.length) { out.innerHTML = '<p class="muted">Trykk «Lag grupper».</p>'; return; }
         w.data.groups.forEach(function(g, i){
           if (!Array.isArray(g)) return;
@@ -3514,7 +3517,7 @@ function createWidgetEl(w){
   var libBtn = el.querySelector('.w-lib');
   if (libBtn) libBtn.onclick = function(e){
     e.stopPropagation();
-    if (!libHasContent(w)) { toast(w.type === 'image' ? 'Legg inn et bilde først' : w.type === 'tracker' ? 'Legg til noen i turrekkefølgen først' : 'Vinduet er tomt – skriv, tegn eller regn noe først'); return; }
+    if (!libHasContent(w)) { toast(w.type === 'image' ? 'Legg inn et bilde først' : w.type === 'tracker' ? 'Legg til noen i turrekkefølgen først' : w.type === 'groups' ? 'Lag grupper først' : 'Vinduet er tomt – skriv, tegn eller regn noe først'); return; }
     var it = libAdd(w, true);
     if (it) { toast(it.updated ? '📚 Den lagrede versjonen i biblioteket er oppdatert' : '📚 Lagret i biblioteket – hent det fram igjen under 📚 Bibliotek nederst', 3500); libBtn.classList.add('saved'); setTimeout(function(){ libBtn.classList.remove('saved'); }, 900); }
   };
@@ -3739,7 +3742,7 @@ function importText(text){
 }
 
 /* ---------- Bibliotek: tekster, tegninger og matteark som kan hentes fram igjen ---------- */
-var LIB_TYPES = {text:1, draw:1, math:1, image:1, tracker:1}, LIB_MAX = 60;
+var LIB_TYPES = {text:1, draw:1, math:1, image:1, tracker:1, groups:1}, LIB_MAX = 60;
 function libHasContent(w){
   if (!w || !LIB_TYPES[w.type] || !w.data) return false;
   var d = w.data;
@@ -3747,6 +3750,7 @@ function libHasContent(w){
   if (w.type === 'draw') return !!(d.img || (d.pix && Array.isArray(d.pix.data) && d.pix.data.some(function(v){ return v; })));
   if (w.type === 'image') return !!(d.img || d.url);
   if (w.type === 'tracker') return Array.isArray(d.rows) && d.rows.length > 0;
+  if (w.type === 'groups') return Array.isArray(d.groups) && d.groups.some(function(g){ return Array.isArray(g) && g.length; });
   if (w.type === 'math') return !!(d.img || (Array.isArray(d.texts) && d.texts.some(function(t){ return t && String(t.t || '').trim(); })));
   return false;
 }
@@ -3802,6 +3806,12 @@ function libPreview(it){
   if (it.type === 'image' && Array.isArray(it.data.pins) && it.data.pins.length) {
     var pb = document.createElement('span'); pb.className = 'lib-badge'; pb.textContent = '📍 ' + it.data.pins.length; box.appendChild(pb);
   }
+  if (it.type === 'groups') {
+    var gw = document.createElement('div'); gw.className = 'lib-grp';
+    (it.data.groups || []).slice(0, 4).forEach(function(g, i){ if (!Array.isArray(g)) return; var gd = document.createElement('div'); gd.innerHTML = '<b></b> '; gd.querySelector('b').textContent = 'Gr. ' + (i + 1) + ':'; gd.appendChild(document.createTextNode(g.slice(0, 5).join(', ') + (g.length > 5 ? ' …' : ''))); gw.appendChild(gd); });
+    if ((it.data.groups || []).length > 4) { var gm = document.createElement('div'); gm.style.opacity = '.7'; gm.textContent = '+ ' + (it.data.groups.length - 4) + ' grupper til'; gw.appendChild(gm); }
+    box.appendChild(gw);
+  }
   if (it.type === 'tracker') {
     var ul = document.createElement('div'); ul.className = 'lib-trk';
     (it.data.rows || []).slice(0, 6).forEach(function(r){ var li = document.createElement('div'); li.textContent = (r.init !== '' && r.init !== undefined ? r.init + '  ' : '') + (r.name || '–'); ul.appendChild(li); });
@@ -3828,9 +3838,9 @@ function openLibrary(){
   closeDockMenu(); closeTplMenu(); closePicker(); closeLayerMenu();
   if (!Array.isArray(state.library)) state.library = [];
   var filter = 'all';
-  var d = div('<p class="small muted" style="margin:0 0 8px">Trykk 📚 øverst på et vindu med tekst, tegning, matte, bilde (med pins) eller turrekkefølge for å lagre det her. Lagrer du samme vindu igjen, oppdateres den lagrede versjonen. ' +
+  var d = div('<p class="small muted" style="margin:0 0 8px">Trykk 📚 øverst på et vindu med tekst, tegning, matte, bilde (med pins), turrekkefølge eller grupper for å lagre det her. Lagrer du samme vindu igjen, oppdateres den lagrede versjonen. ' +
     'Biblioteket lagres med tavla og i «Lagre fil».</p>' +
-    '<div class="lib-filter"><button class="btn sm" data-f="all">Alle</button><button class="btn sm" data-f="text">📝 Tekst</button><button class="btn sm" data-f="draw">🖍️ Tegning</button><button class="btn sm" data-f="math">📐 Matte</button><button class="btn sm" data-f="image">🖼️ Bilde</button><button class="btn sm" data-f="tracker">🔄 Tur</button></div>' +
+    '<div class="lib-filter"><button class="btn sm" data-f="all">Alle</button><button class="btn sm" data-f="text">📝 Tekst</button><button class="btn sm" data-f="draw">🖍️ Tegning</button><button class="btn sm" data-f="math">📐 Matte</button><button class="btn sm" data-f="image">🖼️ Bilde</button><button class="btn sm" data-f="tracker">🔄 Tur</button><button class="btn sm" data-f="groups">👥 Grupper</button></div>' +
     '<div class="lib-grid"></div>');
   var grid = d.querySelector('.lib-grid');
   function draw(){
@@ -4919,7 +4929,7 @@ window.addEventListener('resize', closeDockMenu);
   b.innerHTML = '<span class="i">🐦‍⬛</span><span class="l">Symboler</span>';
   b.onclick = function(){ closeDockMenu(); togglePicker(); };
   dock.appendChild(b);
-  var lb = document.createElement('button'); lb.className = 'dk'; lb.id = 'bLib'; lb.title = 'Bibliotek: hent fram tekster, tegninger, matteark, bilder og turrekkefølger du har lagret';
+  var lb = document.createElement('button'); lb.className = 'dk'; lb.id = 'bLib'; lb.title = 'Bibliotek: hent fram tekster, tegninger, matteark, bilder, turrekkefølger og grupper du har lagret';
   lb.innerHTML = '<span class="i">📚</span><span class="l">Bibliotek</span>';
   lb.onclick = function(){ closeDockMenu(); openLibrary(); };
   dock.appendChild(lb);
