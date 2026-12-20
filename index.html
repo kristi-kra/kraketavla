@@ -60,16 +60,18 @@ background:linear-gradient(var(--fill),var(--fill)),var(--board-color);border:2p
 .w-close{border:none;background:transparent;color:var(--ink-soft);font-size:22px;line-height:1;cursor:pointer;border-radius:6px;width:28px;height:28px}
 .w-close:hover{background:var(--fill2);color:var(--danger)}
 .w-btns{display:inline-flex;align-items:center;gap:0}
+.w-rename{flex:1;min-width:0;font:inherit;font-weight:600;font-size:14px;color:#1d2433;background:#fff;border:1px solid var(--accent);border-radius:6px;padding:2px 6px;margin-right:6px}
+
 .w-hidehead{border:none;background:transparent;color:var(--ink-soft);font-size:13px;line-height:1;cursor:pointer;border-radius:6px;width:24px;height:28px;opacity:.75}
 .w-hidehead:hover{background:var(--fill2);opacity:1}
 .w-grip{display:none;font-size:15px;color:var(--ink);padding:0 4px 0 2px;cursor:move}
 /* Skjult tittellinje: innholdet fyller vinduet, en liten knapperad vises ved musepeker */
-.widget.nohead .w-head{position:absolute;top:5px;right:5px;z-index:6;padding:1px 3px;border:1px solid var(--line);border-radius:9px;background:var(--board-color);opacity:0;transition:opacity .15s;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.widget.nohead .w-head{position:absolute;top:5px;left:14px;right:auto;z-index:6;padding:1px 3px;border:1px solid var(--line);border-radius:9px;background:var(--board-color);opacity:0;transition:opacity .15s;box-shadow:0 3px 8px rgba(0,0,0,.35)}
 .widget.nohead .w-title{display:none}
 .widget.nohead .w-grip{display:inline-block}
 .widget.nohead:hover .w-head,.widget.nohead:focus-within .w-head{opacity:1}
 @media (hover:none){.widget.nohead .w-head{opacity:.55}}
-.widget.nohead .view-tg{right:auto;left:4px}
+
 .w-layer{border:none;background:transparent;color:var(--ink-soft);font-size:15px;line-height:1;cursor:pointer;border-radius:6px;width:26px;height:28px;opacity:.75}
 .w-layer:hover{background:var(--fill2);opacity:1}
 .sticker .w-layer{position:absolute;top:10px;left:10px;z-index:3;opacity:0;width:24px;height:24px;font-size:13px;background:var(--board-color);border-radius:50%}
@@ -254,7 +256,8 @@ background:var(--note-bg);border-color:transparent;border-radius:4px;box-shadow:
 
 /* Terning */
 .t-dice{gap:5px;padding:6px 8px}
-.dc-types{display:flex;flex-wrap:wrap;gap:3px;justify-content:center}
+.dc-types{display:flex;flex-wrap:nowrap;gap:3px;justify-content:center;overflow:hidden;max-width:100%}
+.dc-types .dc-t{flex-shrink:1;min-width:0;padding:0 4px}
 .dc-t{font-size:12px;height:24px;padding:0 6px;font-weight:600}
 .dc-area{flex:1;min-height:0;width:100%;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:6px;cursor:pointer;overflow:hidden}
 .dc-die{width:60px;aspect-ratio:1;flex:0 0 auto}
@@ -300,7 +303,31 @@ background:var(--note-bg);border-color:transparent;border-radius:4px;box-shadow:
 .em-frame iframe{position:absolute;left:0;top:0;width:100%;height:100%;border:0;background:#fff;transform-origin:0 0}
 .em-zoom{display:inline-flex;align-items:center;gap:3px;margin-right:4px}
 .em-zl{font-size:11px;min-width:38px;text-align:center;font-family:var(--num-font);font-variant-numeric:tabular-nums}
-.em-bar{padding:3px 6px}
+.em-bar{padding:3px 6px;flex-wrap:nowrap;overflow:hidden;white-space:nowrap}
+.em-bar > *{flex-shrink:0}
+.em-bar .em-kind{flex-shrink:1}
+/* Øverste linjer i vinduer: aldri bryt teksten – gjør knappene til ikoner når det blir trangt */
+.lb-s{display:none}
+.w-head .w-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.w-head .w-btns{flex-shrink:0}
+.mt-top{flex-wrap:nowrap!important;overflow:hidden;white-space:nowrap}
+.mt-top > *{flex-shrink:0}
+.mt-top select{min-width:0;flex-shrink:1;max-width:150px}
+.t-groups > .row:first-child{flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
+.t-groups > .row:first-child > *{flex-shrink:0}
+.t-groups > .row:first-child select{flex-shrink:1;min-width:0}
+@container (max-width:560px){ .em-open .lb, .em-change .lb, .em-alt .lb{display:none} }
+@container (max-width:470px){ .em-fit .lb{display:none} .em-kind{display:none} }
+@container (max-width:340px){ .em-zl{display:none} .em-alt{display:none} }
+@container (max-width:250px){ .em-zin,.em-zout{display:none} }
+@container (max-width:640px){ .mt-top .lb{display:none} .mt-top .lb-s{display:inline} }
+@container (max-width:420px){ .mt-top .tt-sep{display:none} .mt-top select{max-width:105px} }
+@container (max-width:330px){ .mt-top .mt-grid{display:none} }
+@container (max-width:460px){ .t-groups > .row:first-child .lb{display:none} }
+@container (max-width:300px){ .t-groups > .row:first-child select{max-width:90px} .t-groups .g-n{width:46px} }
+.dc-ctrl{overflow:hidden;max-width:100%}
+@container (max-width:330px){ .dc-modw{display:none} .dc-x{display:none} .widget input.dc-n{width:40px} }
+@container (max-width:250px){ .dc-cnt .dc-minus,.dc-cnt .dc-plus{display:none} }
 @container (max-width:420px){.em-kind{display:none}}
 @container (max-width:330px){.em-alt{display:none}}
 body.dragging iframe{pointer-events:none}
@@ -602,7 +629,7 @@ function packBoard(b){
     background:b.background,
     area:{w:Math.round(maxX - minX), h:Math.round(maxY - minY)},
     annot:an.map(function(s){ return {t:s.t, c:s.c, w:s.w, p:s.p.map(function(v, i){ return Math.round((v - (i % 2 ? minY : minX))*10)/10; })}; }),
-    widgets:b.widgets.map(function(w){ var o = {id:w.id, type:w.type, x:Math.round(w.x - minX), y:Math.round(w.y - minY), w:Math.round(w.w), h:Math.round(w.h), z:w.z, data:w.data}; if (w.hideHead) o.hideHead = true; return o; })
+    widgets:b.widgets.map(function(w){ var o = {id:w.id, type:w.type, x:Math.round(w.x - minX), y:Math.round(w.y - minY), w:Math.round(w.w), h:Math.round(w.h), z:w.z, data:w.data}; if (w.hideHead) o.hideHead = true; if (w.title) o.title = w.title; return o; })
   };
 }
 function serialize(){
@@ -834,7 +861,7 @@ var TYPES = {
     render:function(body, w){
       body.innerHTML =
         '<div class="row"><select class="g-mode"><option value="count">Antall grupper</option><option value="size">Personer per gruppe</option></select>' +
-        '<input type="number" min="1" max="60" class="g-n" aria-label="Antall"><button class="btn primary g-make">Lag grupper</button><button class="btn sm g-edit">Klasseliste</button></div>' +
+        '<input type="number" min="1" max="60" class="g-n" aria-label="Antall"><button class="btn primary g-make">🔀<span class="lb"> Lag grupper</span></button><button class="btn sm g-edit" title="Klasseliste">👥<span class="lb"> Klasseliste</span></button></div>' +
         '<div class="groups"></div>';
       var q = function(s){ return body.querySelector(s); };
       var mode=q('.g-mode'), nIn=q('.g-n'), out=q('.groups');
@@ -1258,9 +1285,9 @@ var TYPES = {
           '<select class="mt-bg" title="Bakgrunn">' + MATH_BG.map(function(o){ return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join('') + '</select>' +
           '<select class="mt-grid" title="Rutestørrelse"><option value="20">Små ruter</option><option value="32">Middels ruter</option><option value="48">Store ruter</option></select>' +
           '<span class="tt-sep"></span>' +
-          '<button class="tt mt-ruler" title="Vis/skjul linjal">📏 Linjal</button><button class="tt mt-prot" title="Vis/skjul gradskive">◠ Gradskive</button>' +
-          '<button class="tt mt-calcbtn" title="Vis/skjul kalkulator">🧮 Kalkulator</button>' +
-          '<label class="chk" title="Rette linjer starter og slutter i et rutekryss, og tekst får ett tegn per rute"><input type="checkbox" class="mt-snap"> Fest til ruter</label>' +
+          '<button class="tt mt-ruler" title="Vis/skjul linjal">📏<span class="lb"> Linjal</span></button><button class="tt mt-prot" title="Vis/skjul gradskive">◠<span class="lb"> Gradskive</span></button>' +
+          '<button class="tt mt-calcbtn" title="Vis/skjul kalkulator">🧮<span class="lb"> Kalkulator</span></button>' +
+          '<label class="chk" title="Rette linjer starter og slutter i et rutekryss, og tekst får ett tegn per rute"><input type="checkbox" class="mt-snap"><span class="lb"> Fest til ruter</span><span class="lb-s"> #</span></label>' +
         '</div>' +
         '<div class="dr-wrap mt-wrap"><canvas class="mt-bgc"></canvas><canvas class="dr-can"></canvas></div>' +
         '<div class="dr-tools">' +
@@ -1911,10 +1938,10 @@ var TYPES = {
         '</div>' +
         '<div class="em-view" hidden>' +
           '<div class="em-bar"><span class="em-kind"></span><span class="em-sp"></span>' +
-            '<span class="em-zoom"><button class="tt em-zout" title="Zoom ut – vis mer av siden">−</button><span class="em-zl">100 %</span><button class="tt em-zin" title="Zoom inn">+</button><button class="tt em-fit" title="Tilpass siden til vinduet">⤢ Tilpass</button></span>' +
-            '<button class="tt em-alt" title="Prøv en annen måte å vise innholdet på" hidden>⟳ Prøv annen visning</button>' +
-            '<button class="tt em-open" title="Åpne innholdet i en ny fane">↗ Åpne i ny fane</button>' +
-            '<button class="tt em-change" title="Bytt til en annen lenke">Bytt lenke</button></div>' +
+            '<span class="em-zoom"><button class="tt em-zout" title="Zoom ut – vis mer av siden">−</button><span class="em-zl">100 %</span><button class="tt em-zin" title="Zoom inn">+</button><button class="tt em-fit" title="Tilpass siden til vinduet">⤢<span class="lb"> Tilpass</span></button></span>' +
+            '<button class="tt em-alt" title="Prøv en annen måte å vise innholdet på" hidden></button>' +
+            '<button class="tt em-open" title="Åpne innholdet i en ny fane">↗<span class="lb"> Åpne i ny fane</span></button>' +
+            '<button class="tt em-change" title="Bytt til en annen lenke">🔗<span class="lb"> Bytt lenke</span></button></div>' +
           '<div class="em-frame"></div>' +
         '</div>';
       var q = function(x){ return body.querySelector(x); };
@@ -1929,7 +1956,7 @@ var TYPES = {
         q('.em-kind').textContent = r.label;
         var alts = r.alts || [r.src], vi = Math.max(0, Math.min(alts.length - 1, parseInt(w.data.variant, 10) || 0));
         var altBtn = q('.em-alt'); altBtn.hidden = alts.length < 2;
-        altBtn.textContent = '⟳ Prøv annen visning' + (alts.length > 1 ? ' (' + (vi + 1) + '/' + alts.length + ')' : '');
+        altBtn.innerHTML = '⟳<span class="lb"> Prøv annen visning</span>' + (alts.length > 1 ? '<span class="lb2"> ' + (vi + 1) + '/' + alts.length + '</span>' : '');
         var f = document.createElement('iframe');
         f.src = alts[vi];
         f.setAttribute('allow', 'autoplay; fullscreen; picture-in-picture; encrypted-media; clipboard-write');
@@ -2450,7 +2477,8 @@ function createWidgetEl(w){
   } else {
     el.className = 'widget';
     el.innerHTML = '<div class="w-head"><span class="w-grip" title="Dra for å flytte">⠿</span><span class="w-title"></span><span class="w-btns"><button class="w-hidehead" aria-label="Skjul eller vis tittellinjen"></button><button class="w-layer" title="Lag og kopi – flytt foran/bak eller lag en kopi" aria-label="Lag og kopi">⧉</button><button class="w-close" title="Fjern" aria-label="Fjern">×</button></span></div><div class="w-body t-' + w.type + '"></div>' + HANDLES;
-    el.querySelector('.w-title').textContent = T.title;
+    el.querySelector('.w-title').textContent = w.title || T.title;
+    el.querySelector('.w-title').title = 'Dobbeltklikk for å gi vinduet nytt navn';
   }
 
   clampWidget(w);
@@ -2479,8 +2507,12 @@ function createWidgetEl(w){
   layerBtn.onclick = function(e){ e.stopPropagation(); openLayerMenu(w, layerBtn); };
 
   var head = T.bare ? el : el.querySelector('.w-head');
+  if (!T.bare) head.addEventListener('dblclick', function(e){
+    if (e.target.closest('button') || e.target.closest('.w-rename')) return;
+    e.stopPropagation(); renameWidget(w, el);
+  });
   head.addEventListener('pointerdown', function(e){
-    if (e.target.closest('button') || e.target.closest('.w-resize')) return;
+    if (e.target.closest('button') || e.target.closest('.w-resize') || e.target.closest('.w-rename')) return;
     e.preventDefault();
     var sx = e.clientX, sy = e.clientY, ox = w.x, oy = w.y;
     document.body.classList.add('dragging');
@@ -2565,7 +2597,7 @@ function normWidgets(list){
       id: typeof w.id === 'string' ? w.id : uid(), type: w.type,
       x: Math.max(-3000, Math.min(5000, num(w.x, 40))), y: Math.max(-3000, Math.min(5000, num(w.y, 40))),
       w: Math.max((T.min||[130,100])[0], num(w.w, T.size[0])), h: Math.max((T.min||[130,100])[1], num(w.h, T.size[1])),
-      z: Math.max(1, num(w.z, 1)), hideHead: !!w.hideHead,
+      z: Math.max(1, num(w.z, 1)), hideHead: !!w.hideHead, title: typeof w.title === 'string' ? w.title.slice(0, 60) : '',
       data: Object.assign(T.init(), (w.data && typeof w.data === 'object' && !Array.isArray(w.data)) ? w.data : {})
     };
   });
@@ -3088,8 +3120,24 @@ function moveLayer(w, how){
   else o.splice(Math.max(0, i - 1), 0, w);
   restack(o);
 }
+function renameWidget(w, el){
+  var T = TYPES[w.type], t = el.querySelector('.w-title'); if (!t || el.querySelector('.w-rename')) return;
+  if (w.hideHead) { w.hideHead = false; el.classList.remove('nohead'); var hb = el.querySelector('.w-hidehead'); if (hb) hb.textContent = '▴'; }
+  var inp = document.createElement('input'); inp.className = 'w-rename'; inp.maxLength = 60; inp.value = w.title || T.title;
+  inp.placeholder = T.title; t.style.display = 'none'; t.parentNode.insertBefore(inp, t);
+  var done = false;
+  function finish(ok){
+    if (done) return; done = true;
+    if (ok) { var v = inp.value.trim(); w.title = (v && v !== T.title) ? v.slice(0, 60) : ''; save(); }
+    t.textContent = w.title || T.title; t.style.display = ''; inp.remove();
+  }
+  inp.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
+  inp.addEventListener('keydown', function(e){ e.stopPropagation(); if (e.key === 'Enter') finish(true); if (e.key === 'Escape') finish(false); });
+  inp.addEventListener('blur', function(){ finish(true); });
+  setTimeout(function(){ inp.focus(); inp.select(); }, 0);
+}
 function duplicateWidget(w, boardIdx){
-  var c = JSON.parse(JSON.stringify({type:w.type, x:w.x, y:w.y, w:w.w, h:w.h, hideHead:!!w.hideHead, data:w.data}));
+  var c = JSON.parse(JSON.stringify({type:w.type, x:w.x, y:w.y, w:w.w, h:w.h, hideHead:!!w.hideHead, title:w.title || '', data:w.data}));
   c.id = uid();
   // En kopi av timer/stoppeklokke starter på pause, så de ikke går i takt uten at du vil det
   if (c.data) {
@@ -3122,6 +3170,11 @@ function openLayerMenu(w, anchor){
     layerMenu.appendChild(b);
   });
   var sep = document.createElement('div'); sep.className = 'lm-sep'; layerMenu.appendChild(sep);
+  if (!TYPES[w.type].bare) {
+    var rn = document.createElement('button'); rn.className = 'lm-item'; rn.textContent = '✏️ Gi nytt navn';
+    rn.onclick = function(){ closeLayerMenu(); var el = widgetEls[w.id]; if (el) renameWidget(w, el); };
+    layerMenu.appendChild(rn);
+  }
   var cp = document.createElement('button'); cp.className = 'lm-item'; cp.textContent = '📄 Lag en kopi';
   cp.onclick = function(){ closeLayerMenu(); duplicateWidget(w, state.current); };
   layerMenu.appendChild(cp);
