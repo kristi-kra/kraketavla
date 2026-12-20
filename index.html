@@ -696,6 +696,11 @@ body.dragging iframe{pointer-events:none}
 .lib-acts .on{background:#efe2c2}
 .lib-acts .danger{color:#b71c1c;border-color:#b71c1c}
 .lib-foot{margin-top:8px;text-align:right}
+.lib-box h2 .ico{display:inline-block;width:26px;height:26px;vertical-align:-5px;color:#3a2414;--ico-f:#3a2414}
+.lib-filter .ico{display:inline-block;width:17px;height:17px;vertical-align:-3px;color:currentColor;--ico-f:currentColor}
+.lib-inl .ico{display:inline-block;width:16px;height:16px;vertical-align:-3px;color:#3a2414}
+.lib-badge .ico{display:inline-block;width:12px;height:12px;vertical-align:-1px;color:#fff;--ico-r:#e57361}
+.lib-acts .ii .ico{color:#3a2414}
 .lib-foot[hidden]{display:none}
 .m-box{background:#fbf8f1;border-radius:12px;padding:16px 18px;width:min(540px,96vw);max-height:94vh;overflow:auto;border-top:8px solid #6b4426}
 .m-box h2{margin:0 0 10px;font-size:19px;font-family:var(--chalk-font)}
@@ -3951,7 +3956,7 @@ function libPreview(it){
   var src = it.thumb || (it.type === 'draw' || it.type === 'math' ? it.data.img : it.type === 'image' ? (it.data.img || it.data.url) : '');
   if (src && (IMG_DATA_RE.test(src) || (it.type === 'image' && IMG_URL_RE.test(src)))) { var im = document.createElement('img'); im.referrerPolicy = 'no-referrer'; im.src = src; im.alt = ''; box.appendChild(im); }
   if (it.type === 'image' && Array.isArray(it.data.pins) && it.data.pins.length) {
-    var pb = document.createElement('span'); pb.className = 'lib-badge'; pb.textContent = '📍 ' + it.data.pins.length; box.appendChild(pb);
+    var pb = document.createElement('span'); pb.className = 'lib-badge'; pb.innerHTML = ico('nal') + ' ' + it.data.pins.length; box.appendChild(pb);
   }
   if (it.type === 'groups') {
     var gw = document.createElement('div'); gw.className = 'lib-grp';
@@ -3985,16 +3990,16 @@ function openLibrary(){
   closeDockMenu(); closeTplMenu(); closePicker(); closeLayerMenu();
   if (!Array.isArray(state.library)) state.library = [];
   var filter = 'all';
-  var d = div('<p class="small muted" style="margin:0 0 8px">Trykk 📚 øverst på et vindu med tekst, tegning, matte, bilde (med pins), turrekkefølge eller grupper for å lagre det her. Lagrer du samme vindu igjen, oppdateres den lagrede versjonen. ' +
+  var d = div('<p class="small muted" style="margin:0 0 8px">Trykk <span class="lib-inl">' + ico('bibliotek') + '</span> øverst på et vindu med tekst, tegning, matte, bilde (med pins), turrekkefølge eller grupper for å lagre det her. Lagrer du samme vindu igjen, oppdateres den lagrede versjonen. ' +
     'Biblioteket lagres med tavla og i «Lagre fil».</p>' +
-    '<div class="lib-filter"><button class="btn sm" data-f="all">Alle</button><button class="btn sm" data-f="text">📝 Tekst</button><button class="btn sm" data-f="draw">🖍️ Tegning</button><button class="btn sm" data-f="math">📐 Matte</button><button class="btn sm" data-f="image">🖼️ Bilde</button><button class="btn sm" data-f="tracker">🔄 Tur</button><button class="btn sm" data-f="groups">👥 Grupper</button></div>' +
+    '<div class="lib-filter"><button class="btn sm" data-f="all">Alle</button>' + [['text','Tekst'],['draw','Tegning'],['math','Matte'],['image','Bilde'],['tracker','Tur'],['groups','Grupper']].map(function(f){ return '<button class="btn sm" data-f="' + f[0] + '">' + typeIco(f[0]) + ' ' + f[1] + '</button>'; }).join('') + '</div>' +
     '<div class="lib-grid"></div>');
   var grid = d.querySelector('.lib-grid');
   function draw(){
     d.querySelectorAll('[data-f]').forEach(function(b){ b.classList.toggle('primary', b.getAttribute('data-f') === filter); });
     grid.innerHTML = '';
     var items = state.library.filter(function(it){ return filter === 'all' || it.type === filter; });
-    if (!items.length) { grid.innerHTML = '<div class="lib-empty">' + (state.library.length ? 'Ingenting her med dette valget.' : 'Biblioteket er tomt. Trykk 📚 øverst på et vindu for å lagre det her.') + '</div>'; }
+    if (!items.length) { grid.innerHTML = '<div class="lib-empty">' + (state.library.length ? 'Ingenting her med dette valget.' : 'Biblioteket er tomt. Trykk <span class="lib-inl">' + ico('bibliotek') + '</span> øverst på et vindu for å lagre det her.') + '</div>'; }
     items.forEach(function(it){
       var T = TYPES[it.type], card = document.createElement('div'); card.className = 'lib-card';
       card.appendChild(libPreview(it));
@@ -4019,8 +4024,9 @@ function openLibrary(){
   }
   d.querySelectorAll('[data-f]').forEach(function(b){ b.onclick = function(){ filter = b.getAttribute('data-f'); draw(); }; });
   draw();
-  openModal('📚 Bibliotek', d, [{label:'Lukk', primary:true}]);
+  openModal('Bibliotek', d, [{label:'Lukk', primary:true}]);
   modal.querySelector('.m-box').classList.add('lib-box');
+  var h2 = modal.querySelector('.m-box h2'); h2.innerHTML = ico('bibliotek') + ' Bibliotek';
 }
 
 function openClearModal(){
