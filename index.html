@@ -476,6 +476,8 @@ body.dragging iframe{pointer-events:none}
 .im-psz{display:none;align-items:center;gap:2px}
 .im-tools.pinmode .im-psz{display:inline-flex}
 .im-ps{width:70px;accent-color:var(--accent)}
+.im-ps-m{font-size:8px!important}
+.im-ps-p{font-size:16px!important}
 .il-item .pin-emoji{font-size:17px!important;line-height:24px!important}.il-item .pin-emoji{font-size:17px;line-height:24px}
 .il-item .pt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .il-empty{font-size:12px;padding:8px;color:#6b4a2a;line-height:1.4}
@@ -504,7 +506,21 @@ body.dragging iframe{pointer-events:none}
 .im-tools{position:absolute;left:0;right:0;bottom:6px;display:flex;gap:4px;justify-content:center;align-items:center;opacity:0;transition:opacity .15s}
 .widget:hover .im-tools{opacity:1}
 .im-size{font-size:11px;color:var(--ink);background:var(--board-color);border-radius:6px;padding:2px 6px;text-shadow:none}
-.im-tools .tt{background:var(--board-color)}
+.im-tools .tt{background:var(--board-color);white-space:nowrap;flex-shrink:0}
+.im-tools{flex-wrap:nowrap;overflow:hidden;padding:0 4px;white-space:nowrap}
+.im-tools > *{flex-shrink:0}
+.im-tools .im-size{flex-shrink:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+@container (max-width:640px){ .im-size{display:none} }
+@container (max-width:540px){ .im-tools .lb{display:none} }
+@container (max-width:440px){ .im-tools .im-zl,.im-tools .tt-sep{display:none} .im-ps{width:48px} }
+@container (max-width:360px){ .im-tools .im-zreset,.im-tools .im-fit{display:none} .im-ps{display:none} }
+@container (max-width:290px){ .im-tools .im-zin,.im-tools .im-zout,.im-tools .im-relink{display:none} }
+@container (max-width:210px){ .im-tools .im-labels,.im-tools .im-listbtn{display:none} }
+@container (max-height:330px){ .im-note{display:none} }
+@container (max-height:230px){ .im-empty .im-ic,.im-empty .small{display:none} .im-empty{gap:5px;padding:6px;justify-content:safe center} }
+@container (max-width:300px){ .im-empty .im-or{display:none} .im-err{font-size:12px;padding:8px;gap:5px} .im-err .small{display:none} }
+.im-empty .btn{white-space:nowrap}
+.im-link{min-width:0}
 
 /* Verktøygrupper */
 .dk.open{background:rgba(255,255,255,.2)}
@@ -1854,7 +1870,7 @@ var TYPES = {
         '<b>Bilde fra lenke:</b> vises i full oppløsning og tar nesten ingen plass i tavlefilen, men krever nett og at bildet fortsatt ligger på nettsiden. ' +
         'Google Disk-lenker gjøres om automatisk – bildet må være delt med dem som ser tavla. Ikke bruk lenker til bilder av elever på åpne nettsider.</p></div>' +
         '<div class="im-stage"><img class="im-img" alt="" draggable="false"><div class="im-pins"></div><div class="im-list" hidden><div class="il-head"><span>📍 Pins</span><button class="il-x" title="Lukk lista">×</button></div><div class="il-items"></div><div class="il-foot"><button class="il-clear">🗑 Fjern alle pins</button></div></div><div class="im-err" hidden><div>⚠️ Bildet kunne ikke hentes fra lenken.</div><div class="small">Sjekk at lenken går rett til et bilde, at det er delt, og at du er på nett. Noen nettsider tillater ikke at bildene vises andre steder.</div><button class="btn sm im-retry">Prøv en annen lenke</button></div></div>' +
-        '<div class="im-tools"><button class="tt im-zout" title="Zoom ut">−</button><span class="im-zl">100 %</span><button class="tt im-zin" title="Zoom inn">+</button><button class="tt im-zreset" title="Vis hele bildet">↺</button><span class="tt-sep"></span><button class="tt im-change" title="Last opp et annet bilde">Bytt bilde</button><button class="tt im-relink" title="Vis et bilde fra en lenke i stedet">🔗</button><button class="tt im-fit">Fyll</button><span class="tt-sep"></span><button class="tt im-pinmode" title="Pin-modus: klikk på bildet for å sette en pin">📍</button><button class="tt im-labels" title="Vis eller skjul navnene ved pinsene">🏷</button><button class="tt im-listbtn" title="Liste over alle pins – klikk for å zoome dit">☰</button><span class="im-psz" title="Størrelse på pinsene"><button class="tt im-ps-m" title="Mindre pins">−</button><input type="range" class="im-ps" min="0.4" max="2" step="0.1" aria-label="Størrelse på pinsene"><button class="tt im-ps-p" title="Større pins">+</button></span><span class="im-size"></span></div>' +
+        '<div class="im-tools"><button class="tt im-zout" title="Zoom ut">−</button><span class="im-zl">100 %</span><button class="tt im-zin" title="Zoom inn">+</button><button class="tt im-zreset" title="Vis hele bildet">↺</button><span class="tt-sep"></span><button class="tt im-change" title="Last opp et annet bilde">⬆<span class="lb"> Bytt bilde</span></button><button class="tt im-relink" title="Vis et bilde fra en lenke i stedet">🔗</button><button class="tt im-fit"></button><span class="tt-sep"></span><button class="tt im-pinmode" title="Pin-modus: klikk på bildet for å sette en pin">📍</button><button class="tt im-labels" title="Vis eller skjul navnene ved pinsene">🏷</button><button class="tt im-listbtn" title="Liste over alle pins – klikk for å zoome dit">☰</button><span class="im-psz" title="Størrelse på pinsene"><button class="tt im-ps-m" title="Mindre pins">●</button><input type="range" class="im-ps" min="0.4" max="2" step="0.1" aria-label="Størrelse på pinsene"><button class="tt im-ps-p" title="Større pins">●</button></span><span class="im-size"></span></div>' +
         '<input type="file" accept="image/*" class="im-file" hidden>';
       var q = function(x){ return body.querySelector(x); };
       var empty = q('.im-empty'), img = q('.im-img'), tools = q('.im-tools'), file = q('.im-file');
@@ -1877,7 +1893,8 @@ var TYPES = {
           img.src = src();
         }
         img.style.objectFit = w.data.fit === 'cover' ? 'cover' : 'contain';
-        q('.im-fit').textContent = w.data.fit === 'cover' ? 'Tilpass' : 'Fyll';
+        q('.im-fit').innerHTML = w.data.fit === 'cover' ? '⊡<span class="lb"> Tilpass</span>' : '⤢<span class="lb"> Fyll</span>';
+        q('.im-fit').title = w.data.fit === 'cover' ? 'Vis hele bildet i vinduet' : 'Fyll hele vinduet med bildet (kan beskjære kantene)';
         sizeLabel(); applyZoom(); renderPins();
       }
       function sizeLabel(){
