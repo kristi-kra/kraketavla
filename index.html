@@ -67,7 +67,20 @@ body.focus.awake #focusExit,body.focus #focusExit:hover,body.focus #focusExit:fo
 @media (hover:none){body.focus #focusExit{opacity:.55}}
 .dock-row{display:flex;flex-wrap:nowrap;gap:2px;overflow-x:auto;max-width:100%;padding:5px 14px 4px;background:var(--grain),linear-gradient(180deg,#8a5f3a,#5d3c21);border-radius:0 0 10px 10px;box-shadow:0 4px 8px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.12)}
 .dk{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--chalk-font);font-size:12px;color:#f8eedf;background:transparent;border:1px solid transparent;border-radius:8px;padding:4px 10px;cursor:pointer;min-width:72px;text-shadow:0 1px 1px rgba(0,0,0,.5)}
-.dk .i{font-size:22px;line-height:1}
+.dk .i{font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;height:28px}
+.ico{display:block;width:1em;height:1em;overflow:visible}
+.dk .ico{width:28px;height:28px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
+.dk:hover .ico{transform:translateY(-1px)}
+.ti{display:inline-flex;vertical-align:-3px}
+.ti .ico{width:17px;height:17px}
+.brand .ti .ico{width:22px;height:22px;--ico-f:#120c08}
+.brand .ti{vertical-align:-5px}
+#focusExit .ti .ico{width:20px;height:20px}
+#focusExit .ti{vertical-align:0}
+.dm-i .ico{width:30px;height:30px;color:#3a2414;margin:0 auto;--ico-f:#3a2414}
+.dm-head .ico{display:inline-block;width:20px;height:20px;vertical-align:-4px;color:#3a2414;--ico-f:#3a2414}
+.lib-title .ico{display:inline-block;width:17px;height:17px;vertical-align:-3px;color:#3a2414;--ico-f:#3a2414}
+.emo{font-size:22px;line-height:1}
 .dk:hover{background:rgba(255,255,255,.14)}
 
 /* Verktøy tegnet med kritt */
@@ -270,6 +283,18 @@ background:var(--note-bg);border-color:transparent;border-radius:4px;box-shadow:
 .sticker:hover .w-close,.sticker.sel .w-close,.sticker:hover .w-resize,.sticker.sel .w-resize{opacity:.85}
 .t-sticker{padding:0}
 .st-char{font-size:80cqmin;line-height:1;user-select:none;pointer-events:none;text-shadow:none}
+.st-ico{width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--ink);pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.st-ico svg{width:88%;height:88%;display:block;overflow:visible}
+.ii{display:inline-flex;vertical-align:-.22em;line-height:1}
+.ii .ico{width:1.25em;height:1.25em}
+.im-ic .ii .ico{width:1.6em;height:1.6em;color:var(--ink)}
+.ws-icon .ico{width:1em;height:1em;margin:0 auto}
+.ws-opt .ico{width:26px;height:26px;margin:0 auto}
+.pk-ico{color:#3a2414;--ico-f:#3a2414}
+.pk-ico svg{width:34px;height:34px;display:block;margin:0 auto;overflow:visible}
+.pk-sec{grid-column:1/-1;font-size:12px;font-weight:700;color:#6b4a2a;padding:6px 2px 0;font-family:var(--num-font)}
+.pk-tab-kt .ico{display:inline-block;width:16px;height:16px;vertical-align:-3px;--ico-f:#3a2414}
+.drag-ghost.ico-ghost svg{width:56px;height:56px;color:#f4e9d8}
 .st-img{width:100%;height:100%;object-fit:contain;user-select:none;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
 .pk-up{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;border:2px dashed #b9ae98!important;color:#6b4426;cursor:pointer!important}
 .pk-up span{font-size:20px;line-height:1}
@@ -698,26 +723,26 @@ body.dragging iframe{pointer-events:none}
 <body>
 <div id="app">
   <header id="topbar">
-    <span class="brand" title="Kråketavla">🐦‍⬛ Kråketavla</span>
+    <span class="brand" title="Kråketavla"><span class="ti" data-ico="krake">🐦‍⬛</span> Kråketavla</span>
     <input id="screenName" type="text" aria-label="Navn på tavla" maxlength="80">
     <span class="pager"><button class="pg" id="pgPrev" title="Forrige tavle (Page Up)">‹</button><span id="pgDots"></span><button class="pg" id="pgNext" title="Neste tavle (Page Down)">›</button></span>
-    <button class="tb" id="bSave" title="Lagre tavlene som fil">💾<span class="tl"> Lagre fil</span></button>
-    <button class="tb" id="bOpen" title="Åpne en lagret tavlefil">📂<span class="tl"> Åpne fil</span></button>
+    <button class="tb" id="bSave" title="Lagre tavlene som fil"><span class="ti" data-ico="lagre">💾</span><span class="tl"> Lagre fil</span></button>
+    <button class="tb" id="bOpen" title="Åpne en lagret tavlefil"><span class="ti" data-ico="apne">📂</span><span class="tl"> Åpne fil</span></button>
     <span class="sep"></span>
-    <button class="tb" id="bClass" title="Klasseliste">👥<span class="tl t2"> Klasseliste</span></button>
-    <button class="tb" id="bBg" title="Bakgrunnsfarge">🎨<span class="tl t2"> Bakgrunn</span></button>
-    <button class="tb" id="bTpl" title="Ferdige oppsett for tavla">🧩<span class="tl"> Maler</span> ▾</button>
-    <button class="tb" id="bTidy" title="Sett alle vinduene ryddig ved siden av hverandre">🧹<span class="tl t2"> Rydd</span></button>
+    <button class="tb" id="bClass" title="Klasseliste"><span class="ti" data-ico="protokoll">👥</span><span class="tl t2"> Klasseliste</span></button>
+    <button class="tb" id="bBg" title="Bakgrunnsfarge"><span class="ti" data-ico="palett">🎨</span><span class="tl t2"> Bakgrunn</span></button>
+    <button class="tb" id="bTpl" title="Ferdige oppsett for tavla"><span class="ti" data-ico="maler">🧩</span><span class="tl"> Maler</span> ▾</button>
+    <button class="tb" id="bTidy" title="Sett alle vinduene ryddig ved siden av hverandre"><span class="ti" data-ico="rydd">🧹</span><span class="tl t2"> Rydd</span></button>
     <span class="sep"></span>
-    <button class="tb" id="bTab" title="Åpne i egen fane (anbefalt i klasserommet)">↗<span class="tl t2"> Ny fane</span></button>
-    <button class="tb" id="bFocus" title="Bare tavla – skjul topp- og bunnlinja og bruk hele flaten (hurtigtast F)">⛶<span class="tl t2"> Bare tavla</span></button>
-    <button class="tb" id="bClear" title="Tøm tavla">🗑<span class="tl t2"> Tøm</span></button>
+    <button class="tb" id="bTab" title="Åpne i egen fane (anbefalt i klasserommet)"><span class="ti" data-ico="nyfane">↗</span><span class="tl t2"> Ny fane</span></button>
+    <button class="tb" id="bFocus" title="Bare tavla – skjul topp- og bunnlinja og bruk hele flaten (hurtigtast F)"><span class="ti" data-ico="baretavla">⛶</span><span class="tl t2"> Bare tavla</span></button>
+    <button class="tb" id="bClear" title="Tøm tavla"><span class="ti" data-ico="svamp">🗑</span><span class="tl t2"> Tøm</span></button>
   </header>
   <main id="board"><div id="hint" hidden>Legg til verktøy fra menyen nederst</div><div id="stage"></div><canvas id="annotCan"></canvas><canvas id="laserCan"></canvas></main>
   <nav id="dock"><div class="dock-row" id="dockRow"></div></nav>
   <div id="peekStrip" aria-hidden="true"></div>
   <div id="peekTopStrip" aria-hidden="true"></div>
-  <button id="focusExit" title="Vis topp- og bunnlinja igjen (F eller Esc)" aria-label="Vis topp- og bunnlinja igjen">⛶</button>
+  <button id="focusExit" title="Vis topp- og bunnlinja igjen (F eller Esc)" aria-label="Vis topp- og bunnlinja igjen"><span class="ti" data-ico="baretavla">⛶</span></button>
 </div>
 <input type="file" id="fileInput" accept=".json,application/json" hidden>
 <div id="modal" hidden></div>
@@ -893,6 +918,125 @@ function toast(msg, ms){
   clearTimeout(toastTimer);
   toastTimer = setTimeout(function(){ t.className=''; }, ms || 3200);
 }
+
+/* ---------- Ikoner: egne håndtegnede strekikoner (blekk, gull og rødt) ---------- */
+// Tegnes med currentColor, så de blir lyse på treramma og mørke i lyse menyer. A = gull, R = rød, F = mørk fyll
+var ICO = {
+  tid: '<path d="M-15 -24 H15 M-15 24 H15"/><path d="M-11 -24 Q-11 -6 0 0 Q-11 6 -11 24 M11 -24 Q11 -6 0 0 Q11 6 11 24"/><path d="M-6 -13 Q0 -6 6 -13 Z M-8 21 Q0 11 8 21 Z" fill="A" stroke="A" stroke-width="1.4"/><path d="M0 2 V11" stroke="A" stroke-width="1.8" stroke-dasharray="2 3"/>',
+  lommeur: '<circle cy="4" r="17"/><path d="M0 -13 V-19 M-4 -22 H4" /><circle cy="-23" r="3" stroke-width="2"/><path d="M0 4 V-6 M0 4 L7 8" stroke="A" stroke-width="2.6"/><path d="M0 -10 V-8 M14 4 H12 M0 18 V16 M-14 4 H-12" stroke-width="2"/><path d="M17 -2 Q26 -8 22 -18" stroke-width="1.8" stroke-dasharray="2.5 2.5"/>',
+  peisur: '<path d="M-18 22 V-4 Q-18 -22 0 -22 Q18 -22 18 -4 V22 Z"/><path d="M-22 22 H22" stroke-width="3"/><circle cy="-4" r="11" fill="A" fill-opacity=".18"/><path d="M0 -4 V-11 M0 -4 L6 -1" stroke-width="2.4"/><path d="M-6 12 Q0 18 6 12" stroke="A" stroke-width="2"/><path d="M0 8 V13" stroke="A" stroke-width="2"/>',
+  klasserom: '<path d="M0 -24 V-18"/><path d="M-6 -18 H6"/><path d="M-16 14 Q-16 -16 0 -16 Q16 -16 16 14 L20 19 H-20 Z" fill="A" fill-opacity=".25"/><path d="M-10 4 Q-10 -9 0 -11"/><circle cy="24" r="4" fill="currentColor"/><path d="M24 -9 Q29 -1 24 7 M-24 -9 Q-29 -1 -24 7" stroke-width="2" opacity=".7"/>',
+  hatt: '<path d="M-22 14 Q0 22 22 14" stroke-width="3"/><path d="M-13 14 V-12 Q0 -16 13 -12 V14" fill="F"/><path d="M-13 6 Q0 10 13 6" stroke="R" stroke-width="3.2"/><path d="M-3 -14 L3 -26 L12 -23 L7 -12" fill="currentColor" fill-opacity=".9" stroke-width="2"/><path d="M4 -21 L9 -19.5" stroke="F" stroke-width="1.4"/>',
+  grupper: '<circle cx="-13" cy="-9" r="6"/><circle cx="13" cy="-9" r="6"/><circle cy="-14" r="6.5" fill="A" fill-opacity=".3"/><path d="M-23 16 Q-23 1 -13 1 Q-7 1 -5 5 M23 16 Q23 1 13 1 Q7 1 5 5"/><path d="M-11 20 Q-11 -4 0 -4 Q11 -4 11 20 Z" fill="A" fill-opacity=".3"/>',
+  terning: '<path d="M0 -22 L20 -11 V12 L0 23 L-20 12 V-11 Z"/><path d="M-20 -11 L0 0 L20 -11 M0 0 V23"/><circle cx="0" cy="-11" r="2.8" fill="currentColor" stroke="none"/><circle cx="-10" cy="4" r="2.4" fill="currentColor" stroke="none"/><circle cx="-10" cy="13" r="2.4" fill="currentColor" stroke="none"/><circle cx="10" cy="3" r="2.4" fill="R" stroke="none"/><circle cx="10" cy="13" r="2.4" fill="R" stroke="none"/><circle cx="5" cy="8" r="2.4" fill="R" stroke="none"/>',
+  tur: '<path d="M-17 -6 A18 18 0 0 1 14 -13"/><path d="M8 -18 L15 -13 L9 -6" /><path d="M17 6 A18 18 0 0 1 -14 13"/><path d="M-8 18 L-15 13 L-9 6"/><circle cy="-5" r="4.2" fill="A" stroke="A"/><path d="M-6 9 Q-6 0 0 0 Q6 0 6 9 Z" fill="A" stroke="A"/>',
+  lykt: '<path d="M0 -26 V-21"/><path d="M-10 -21 H10 L13 -16 H-13 Z" fill="F"/><rect x="-11" y="-16" width="22" height="34" rx="3"/><circle cy="-9" r="4" fill="#c0392b" stroke="none"/><circle cy="1" r="4" fill="#d9a84a" stroke="none"/><circle cy="11" r="4" fill="#5a8f3a" stroke="none"/><path d="M-14 18 H14 L10 24 H-10 Z" fill="F"/>',
+  skilt: '<path d="M0 -24 V24" stroke-width="3"/><path d="M-6 24 H6" stroke-width="3"/><path d="M-2 -20 H18 L24 -14 L18 -8 H-2 Z" fill="A" fill-opacity=".3"/><path d="M2 -2 H-18 L-24 4 L-18 10 H2 Z" fill="R" fill-opacity=".35"/><path d="M4 -14 H14 M-14 4 H-4" stroke-width="1.8" opacity=".8"/>',
+  skriv: '<path d="M-14 24 H6 L8 13 H-16 Z" fill="F"/><path d="M-16 13 Q-4 9 8 13"/><path d="M-3 11 L22 -25 Q10 -25 2 -11 Q-2 -3 -3 11 Z" fill="currentColor" fill-opacity=".16"/><path d="M-3 11 L16 -17 M4 -1 L12 -3 M8 -9 L16 -11 M0 5 L8 4"/>',
+  rull: '<path d="M-14 -20 H18 Q22 -20 22 -16 V16"/><path d="M-14 -20 Q-20 -20 -20 -14 Q-20 -8 -14 -8 H-10"/><path d="M-14 -20 Q-10 -20 -10 -14 V20 Q-10 24 -14 24 H18 Q24 24 24 18 Q24 13 18 13 H14"/><path d="M-4 -10 H14 M-4 -2 H14 M-4 6 H10" stroke-width="2" opacity=".8"/>',
+  pensel: '<path d="M18 -24 L24 -18 L2 6 L-4 0 Z" fill="A" fill-opacity=".3"/><path d="M-4 0 L2 6"/><path d="M-6 2 Q-16 4 -18 14 Q-19 22 -24 24 Q-10 26 -4 18 Q0 12 0 8 Z" fill="R" fill-opacity=".75" stroke-width="2.2"/><path d="M8 -12 L12 -8" stroke-width="2"/>',
+  passer: '<circle cy="-18" r="4"/><path d="M0 -14 L-14 22 M0 -14 L13 18"/><path d="M13 18 L15 24" stroke="A" stroke-width="3"/><path d="M-8 6 Q0 10 8 6" stroke-width="2"/><path d="M-22 24 A28 28 0 0 1 -6 -2" stroke="A" stroke-width="1.8" stroke-dasharray="3 3"/>',
+  bilde: '<rect x="-23" y="-19" width="46" height="38" rx="2"/><rect x="-18" y="-14" width="36" height="28" stroke-width="1.8"/><path d="M-18 11 L-6 -2 L2 6 L8 0 L18 11" fill="A" fill-opacity=".35"/><circle cx="9" cy="-6" r="3.5" fill="A" stroke="A"/>',
+  globus: '<circle cy="-4" r="16"/><path d="M-16 -4 H16 M0 -20 Q-9 -4 0 12 Q9 -4 0 -20" stroke-width="2"/><path d="M-12 -14 Q0 -10 12 -14 M-12 6 Q0 2 12 6" stroke-width="1.6" opacity=".75"/><path d="M-20 -4 A20 20 0 0 0 16 12" stroke="A" stroke-width="2.6"/><path d="M0 16 V22 M-10 24 H10" stroke-width="3"/>',
+  krake: '<path d="M-17 9 L-27 7 L-26 12 L-15 13" fill="F"/><path d="M-19 6 Q-15 -9 1 -10 Q7 -10 10 -14 L25 -12 L13 -7 Q16 3 8 10 L-6 13 Q-15 13 -19 6 Z" fill="F"/><circle cx="8" cy="-11" r="1.8" fill="currentColor" stroke="none"/><path d="M-4 13 L-7 23 M4 12 L3 23 M-10 23 H-4 M0 23 H6" stroke-width="2.2"/><path d="M-11 1 Q-2 -4 7 1" stroke-width="1.6" opacity=".6"/>',
+  bibliotek: '<rect x="-22" y="4" width="44" height="10" rx="2" fill="R" fill-opacity=".5"/><rect x="-18" y="-6" width="38" height="10" rx="2" fill="A" fill-opacity=".4"/><rect x="-20" y="14" width="42" height="10" rx="2"/><path d="M-14 -6 L-6 -25 L2 -22 L-6 -4" fill="currentColor" fill-opacity=".2"/><path d="M-14 9 H10 M-10 19 H14 M-12 -1 H8" stroke-width="1.5" opacity=".7"/>',
+  kritt: '<path d="M-20 16 L10 -20 L20 -12 L-10 24 Z" fill="currentColor" fill-opacity=".85"/><path d="M-20 16 L-10 24 L-22 25 Z" fill="currentColor" fill-opacity=".5"/><path d="M-26 0 Q-20 -6 -14 0 T-2 0" stroke-width="2.2" opacity=".85"/><path d="M4 25 Q12 19 22 23" stroke-width="2.2" opacity=".85"/>',
+  ferdig: '<path d="M-20 2 L-6 16 L20 -16" stroke-width="4.5"/>',
+  oye: '<path d="M-24 0 Q0 -22 24 0 Q0 22 -24 0 Z"/><circle r="8" fill="A" fill-opacity=".5"/><circle r="3" fill="currentColor" stroke="none"/>',
+  oyelukket: '<path d="M-24 0 Q0 18 24 0"/><path d="M-16 7 L-20 14 M-6 11 L-7 18 M6 11 L7 18 M16 7 L20 14" stroke-width="2.2"/>',
+  lagre: '<path d="M-24 -16 H24 V18 H-24 Z" fill="currentColor" fill-opacity=".1"/><path d="M-24 -16 L0 4 L24 -16 M-24 18 L-6 2 M24 18 L6 2"/><circle cx="0" cy="6" r="8.5" fill="R" stroke="#7a2416" stroke-width="1.6"/><path d="M-3 3 L3 9 M3 3 L-3 9" stroke="#f1e4c8" stroke-width="1.5"/>',
+  apne: '<path d="M-22 -2 H22 V22 H-22 Z" fill="A" fill-opacity=".18"/><path d="M-22 -2 L-18 -22 H20 L24 -8" fill="F"/><path d="M-22 7 H22" stroke="A" stroke-width="2.6"/><rect x="-4" y="3" width="8" height="9" fill="A" stroke="A" stroke-width="1.2"/><path d="M-12 -14 l2 -5 M2 -15 l2 -6 M12 -13 l3 -5" stroke="A" stroke-width="1.8"/>',
+  protokoll: '<path d="M-18 -22 H16 Q20 -22 20 -18 V24 H-14 Q-18 24 -18 20 Z" fill="currentColor" fill-opacity=".1"/><path d="M-18 20 Q-18 16 -14 16 H20"/><path d="M-12 -22 V16" stroke-width="1.8" opacity=".6"/><path d="M-6 -12 H12 M-6 -5 H12 M-6 2 H8" stroke-width="2" opacity=".85"/><path d="M8 -22 V-10 L11 -13 L14 -10 V-22" fill="R" stroke="R" stroke-width="1.6"/>',
+  palett: '<path d="M0 -22 Q22 -22 23 -2 Q24 10 12 10 Q4 10 6 16 Q8 23 0 23 Q-23 23 -23 0 Q-23 -22 0 -22 Z" fill="currentColor" fill-opacity=".1"/><circle cx="-11" cy="-8" r="3.6" fill="R" stroke="none"/><circle cx="0" cy="-13" r="3.6" fill="A" stroke="none"/><circle cx="11" cy="-8" r="3.6" fill="#5a8f3a" stroke="none"/><circle cx="-13" cy="6" r="3.6" fill="#3f6b8a" stroke="none"/><circle cx="0" cy="6" r="4" stroke-width="2"/>',
+  maler: '<rect x="-23" y="-19" width="46" height="38" rx="2"/><path d="M-4 -19 V19 M-4 0 H23" stroke-width="2.2"/><rect x="-18" y="-14" width="9" height="9" fill="A" fill-opacity=".5" stroke="none"/><rect x="1" y="-14" width="17" height="9" fill="R" fill-opacity=".45" stroke="none"/><path d="M-18 6 H-9 M-18 12 H-11" stroke-width="1.8" opacity=".7"/>',
+  rydd: '<path d="M16 -24 L-2 6" stroke-width="3.2"/><path d="M-4 2 L4 10 L-8 24 Q-18 26 -24 20 Q-22 12 -18 8 Z" fill="A" fill-opacity=".45"/><path d="M-18 14 L-12 8 M-14 20 L-6 12 M-9 23 L-2 15" stroke-width="1.8"/><path d="M8 22 Q14 18 22 21" stroke-width="2" opacity=".7"/>',
+  nyfane: '<path d="M6 -20 H-20 V20 H20 V-6"/><path d="M-2 6 L22 -18" stroke="A" stroke-width="3"/><path d="M10 -20 H22 V-8" stroke="A" stroke-width="3"/>',
+  baretavla: '<rect x="-14" y="-10" width="28" height="20" rx="1.5" fill="currentColor" fill-opacity=".12" stroke-width="2"/><path d="M-24 -12 V-22 H-14 M14 -22 H24 V-12 M24 12 V22 H14 M-14 22 H-24 V12" stroke="A" stroke-width="3"/>',
+  svamp: '<path d="M-22 -4 H18 L22 6 H-18 Z" fill="F"/><rect x="-18" y="6" width="40" height="10" rx="2" fill="A" fill-opacity=".45"/><path d="M-26 -14 Q-20 -18 -14 -14 M-6 -18 Q0 -22 6 -18" stroke-width="2" opacity=".75"/><path d="M-20 22 h3 M-8 23 h3 M6 22 h3" stroke-width="2" opacity=".6"/>'
+};
+// Hvilket ikon hvert verktøy bruker
+var TYPE_ICO = {timer:'tid', stopwatch:'lommeur', clock:'peisur', namepicker:'hatt', groups:'grupper', dice:'terning', tracker:'tur', traffic:'lykt', symbols:'skilt',
+  text:'rull', draw:'pensel', math:'passer', image:'bilde', embed:'globus'};
+function ico(name, cls){
+  var g = ICO[name]; if (!g) return '';
+  g = g.replace(/"A"/g, '"var(--ico-a,#d9a84a)"').replace(/"R"/g, '"var(--ico-r,#b5432f)"').replace(/"F"/g, '"var(--ico-f,#1c1410)"');
+  return '<svg class="ico' + (cls ? ' ' + cls : '') + '" viewBox="-27 -27 54 54" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">' + g + '</g></svg>';
+}
+// Flere ikoner til knappene inne i verktøyene og Arbeidsmåte
+Object.assign(ICO, {
+  nal: '<path d="M0 25 C-11 7 -15 -1 -15 -8 A15 15 0 0 1 15 -8 C15 -1 11 7 0 25 Z" fill="R" fill-opacity=".85"/><circle cy="-8" r="5.5" fill="currentColor" stroke="none"/>',
+  blyant: '<path d="M-18 18 L-14 6 L10 -18 L18 -10 L-6 14 Z" fill="A" fill-opacity=".35"/><path d="M-18 18 L-6 14 M-14 6 L-6 14 M6 -14 L14 -6"/><path d="M-18 18 L-16 12 L-12 16 Z" fill="currentColor"/>',
+  soppel: '<path d="M-16 -12 H16"/><path d="M-6 -12 V-18 H6 V-12"/><path d="M-13 -12 L-11 22 H11 L13 -12" fill="currentColor" fill-opacity=".1"/><path d="M-5 -4 V15 M5 -4 V15" stroke-width="2"/>',
+  lenke: '<path d="M-4 6 L-11 13 Q-17 19 -22 13 Q-26 8 -20 2 L-12 -6 Q-6 -11 -1 -6"/><path d="M4 -6 L11 -13 Q17 -19 22 -13 Q26 -8 20 -2 L12 6 Q6 11 1 6"/><path d="M-7 7 L7 -7" stroke="A" stroke-width="3"/>',
+  kuleramme: '<rect x="-22" y="-20" width="44" height="40" rx="2"/><path d="M-22 -8 H22 M-22 4 H22 M-22 16 H22" stroke-width="1.6" opacity=".7"/><circle cx="-14" cy="-8" r="3.6" fill="R" stroke="none"/><circle cx="-7" cy="-8" r="3.6" fill="R" stroke="none"/><circle cx="8" cy="4" r="3.6" fill="A" stroke="none"/><circle cx="15" cy="4" r="3.6" fill="A" stroke="none"/><circle cx="-10" cy="16" r="3.6" fill="currentColor" stroke="none"/>',
+  boble: '<path d="M-22 -14 Q-22 -20 -16 -20 H16 Q22 -20 22 -14 V4 Q22 10 16 10 H-4 L-14 20 L-12 10 H-16 Q-22 10 -22 4 Z" fill="currentColor" fill-opacity=".1"/><path d="M-12 -8 H12 M-12 0 H6" stroke-width="2" opacity=".8"/>',
+  stokk: '<path d="M-22 -10 H-10 Q0 -10 6 0 Q12 10 20 10 H24"/><path d="M-22 10 H-10 Q-4 10 -1 5 M4 -5 Q10 -10 20 -10 H24"/><path d="M18 -15 L24 -10 L18 -5 M18 5 L24 10 L18 15" stroke="A" stroke-width="2.8"/>',
+  tusj: '<path d="M6 -24 L18 -12 L-2 8 L-14 -4 Z" fill="A" fill-opacity=".45"/><path d="M-14 -4 L-2 8 L-8 14 L-20 2 Z"/><path d="M-20 2 L-8 14 L-14 18 Z" fill="A"/><path d="M-26 24 H14" stroke="A" stroke-width="5" opacity=".6"/>',
+  linjal: '<path d="M-24 6 L6 -24 L24 -6 L-6 24 Z" fill="A" fill-opacity=".25"/><path d="M-16 -2 L-11 3 M-10 -8 L-7 -5 M-4 -14 L1 -9 M2 -20 L5 -17" stroke-width="2"/>',
+  gradskive: '<path d="M-24 14 A24 24 0 0 1 24 14 Z" fill="A" fill-opacity=".2"/><path d="M-14 14 A14 14 0 0 1 14 14"/><path d="M0 14 V-10 M0 14 L-17 -3 M0 14 L17 -3" stroke-width="1.6" opacity=".75"/>',
+  merkelapp: '<path d="M-22 -8 L-8 -22 H20 V6 L6 20 L-22 -8 Z" transform="rotate(0)" fill="A" fill-opacity=".3"/><circle cx="12" cy="-14" r="3.5"/><path d="M-6 -2 L6 -14 M-2 4 L8 -6" stroke-width="2" opacity=".8"/>',
+  kart: '<path d="M-24 -16 L-8 -22 L8 -16 L24 -22 V16 L8 22 L-8 16 L-24 22 Z" fill="A" fill-opacity=".22"/><path d="M-8 -22 V16 M8 -16 V22"/><path d="M-18 6 Q-12 -6 -2 0 T14 -6" stroke="R" stroke-width="2" stroke-dasharray="3 3"/><path d="M12 -10 l5 5 M17 -10 l-5 5" stroke="R" stroke-width="2.4"/>',
+  sovn: '<path d="M-6 -6 A16 16 0 1 0 14 14 A13 13 0 0 1 -6 -6 Z" fill="A" fill-opacity=".35"/><path d="M8 -22 H18 L8 -12 H18" stroke-width="2.2"/><path d="M-2 -24 H4 L-2 -18 H4" stroke-width="1.8"/>',
+  mynt: '<circle r="20" fill="A" fill-opacity=".35"/><circle r="14" stroke-width="1.8"/><path d="M-5 -7 Q0 -12 5 -7 Q8 -2 0 0 Q-8 2 -5 7 Q0 12 5 7 M0 -14 V14" stroke-width="2"/>',
+  opplast: '<path d="M0 12 V-20 M-12 -8 L0 -20 L12 -8" stroke-width="3"/><path d="M-22 10 V22 H22 V10"/>',
+  dokument: '<path d="M-16 -24 H8 L18 -14 V24 H-16 Z" fill="currentColor" fill-opacity=".08"/><path d="M8 -24 V-14 H18"/><path d="M-9 -6 H11 M-9 2 H11 M-9 10 H5" stroke-width="2" opacity=".8"/>',
+  kopi: '<rect x="-20" y="-14" width="28" height="36" rx="2" fill="currentColor" fill-opacity=".08"/><path d="M-12 -14 V-22 H20 V14 H8"/>',
+  advarsel: '<path d="M0 -22 L24 20 H-24 Z" fill="A" fill-opacity=".3"/><path d="M0 -8 V6" stroke-width="3.2"/><circle cy="13" r="2" fill="currentColor"/>',
+  lagreknapp: '<path d="M-20 -20 H14 L20 -14 V20 H-20 Z"/><rect x="-12" y="-20" width="20" height="12" stroke-width="2"/><rect x="-12" y="4" width="24" height="16" fill="A" fill-opacity=".3" stroke-width="2"/>',
+  stille: '<circle cy="-4" r="17"/><path d="M-6 -8 h0.5 M6 -8 h0.5" stroke-width="3.4"/><path d="M-5 5 H5" stroke-width="2.4"/><path d="M0 24 V-2" stroke="A" stroke-width="4"/>',
+  hviske: '<path d="M-16 -16 Q-16 -21 -11 -21 H11 Q16 -21 16 -16 V-2 Q16 3 11 3 H-2 L-10 11 L-9 3 H-11 Q-16 3 -16 -2 Z" fill="currentColor" fill-opacity=".1"/><circle cx="-6" cy="-9" r="1.8" fill="currentColor" stroke="none"/><circle cx="0" cy="-9" r="1.8" fill="currentColor" stroke="none"/><circle cx="6" cy="-9" r="1.8" fill="currentColor" stroke="none"/><path d="M12 14 Q18 18 22 14" stroke-width="1.8" opacity=".7"/>',
+  snakke: '<path d="M-24 -18 Q-24 -22 -20 -22 H2 Q6 -22 6 -18 V-6 Q6 -2 2 -2 H-10 L-17 5 L-16 -2 H-20 Q-24 -2 -24 -6 Z" fill="A" fill-opacity=".3"/><path d="M-4 4 Q-4 0 0 0 H20 Q24 0 24 4 V16 Q24 20 20 20 H16 L17 26 L10 20 H0 Q-4 20 -4 16 Z" fill="currentColor" fill-opacity=".1"/>',
+  alene: '<circle cy="-14" r="7"/><path d="M-12 24 V4 Q-12 -4 0 -4 Q12 -4 12 4 V24" fill="A" fill-opacity=".3"/>',
+  par: '<circle cx="-10" cy="-12" r="6.5"/><circle cx="10" cy="-12" r="6.5"/><path d="M-21 24 V6 Q-21 -2 -10 -2 Q-2 -2 0 4 Q2 -2 10 -2 Q21 -2 21 6 V24" fill="A" fill-opacity=".3"/><path d="M-4 12 H4" stroke-width="3"/>',
+  hand: '<path d="M-10 24 V2 L-16 -6 Q-19 -10 -15 -12 Q-12 -13 -9 -9 L-6 -5 V-20 Q-6 -24 -2 -24 Q2 -24 2 -20 V-8 V-22 Q2 -26 6 -26 Q10 -26 10 -22 V-6 V-18 Q10 -22 14 -22 Q18 -22 18 -18 V8 Q18 18 10 24 Z" fill="A" fill-opacity=".3"/>',
+  lytt: '<path d="M-10 4 Q-14 -24 6 -24 Q22 -24 18 -6 Q16 2 8 8 Q2 12 2 18 Q2 24 -6 24 Q-12 24 -12 18"/><path d="M-2 -6 Q-2 -14 6 -14 Q12 -14 10 -6 Q8 0 2 2" stroke-width="2.2"/><path d="M-22 -10 Q-26 -2 -22 6" stroke="A" stroke-width="2"/>',
+  pause: '<path d="M-18 -6 H12 V8 Q12 22 -3 22 Q-18 22 -18 8 Z" fill="A" fill-opacity=".3"/><path d="M12 -2 Q22 -2 22 6 Q22 12 12 12"/><path d="M-24 24 H18" stroke-width="2.4"/><path d="M-10 -14 Q-14 -20 -10 -24 M-2 -14 Q-6 -20 -2 -24 M6 -14 Q2 -20 6 -24" stroke-width="2" opacity=".75"/>'
+});
+Object.assign(ICO, {
+  spray: '<rect x="-10" y="-8" width="16" height="30" rx="3" fill="A" fill-opacity=".3"/><path d="M-8 -8 V-14 H4 V-8 M-2 -14 V-19 H6"/><path d="M12 -20 h1 M17 -16 h1 M12 -12 h1 M20 -22 h1 M19 -10 h1" stroke-width="3.2"/>',
+  botte: '<path d="M-18 -8 L-14 22 H12 L16 -8 Z" fill="A" fill-opacity=".3"/><path d="M-18 -8 Q-1 -16 16 -8"/><path d="M-16 -8 Q-16 -24 -1 -24 Q14 -24 14 -8" stroke-width="2"/><path d="M16 -6 Q24 0 22 10 Q21 16 18 14" fill="R" stroke="R" stroke-width="2"/>',
+  drape: '<path d="M0 -24 Q-16 -2 -16 8 A16 16 0 0 0 16 8 Q16 -2 0 -24 Z" fill="A" fill-opacity=".35"/><path d="M-7 8 Q-7 14 -1 16" stroke-width="2" opacity=".8"/>',
+  pipette: '<path d="M10 -22 L22 -10 L16 -4 L4 -16 Z" fill="currentColor" fill-opacity=".2"/><path d="M8 -12 L-16 12 L-20 22 L-10 18 L14 -6"/><circle cx="-18" cy="24" r="1.6" fill="A" stroke="A"/>'
+});
+var SYMBOL_ICO = {stille:'stille', hviske:'hviske', snakke:'snakke', alene:'alene', par:'par', gruppe:'grupper', hand:'hand', lytt:'lytt', pause:'pause'};
+// Emoji på knapper inne i verktøyene byttes automatisk mot de tegnede ikonene
+var EMO_ICO = {'🎲':'terning', '📍':'nal', '👥':'protokoll', '✏️':'blyant', '✏':'blyant', '🗑️':'soppel', '🗑':'soppel', '🔗':'lenke', '🧮':'kuleramme', '🖼️':'bilde',
+  '🔄':'tur', '💬':'boble', '🔀':'stokk', '🖍️':'tusj', '🖍':'tusj', '📏':'linjal', '🧽':'svamp', '🏷️':'merkelapp', '🏷':'merkelapp', '🗺️':'kart', '💤':'sovn', '🪙':'mynt',
+  '📚':'bibliotek', '⬆':'opplast', '⬆️':'opplast', '📕':'dokument', '📄':'dokument', '📑':'kopi', '📘':'dokument', '📃':'dokument', '📝':'rull', '📐':'passer', '🕐':'peisur', '💾':'lagreknapp', '🧹':'rydd', '⚠️':'advarsel', '💨':'spray', '🪣':'botte', '💧':'drape', '🧪':'pipette'};
+var EMO_RE = new RegExp('(' + Object.keys(EMO_ICO).sort(function(a, b){ return b.length - a.length; }).map(function(k){ return k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')\ufe0f?', 'g');
+var EMO_TEST = new RegExp(EMO_RE.source);
+var ICO_SKIP = '.txt,.pin,.pp-ic,.pin-emoji,#picker,.sticker,.lib-prev,.trk-name,.il-item .pi,input,textarea,[contenteditable="true"],.tpl-item,.ws-opt,.ws-icon,.emo,svg';
+var ICO_HOST = 'button,.lm-item,.lm-head,.ttl,.pk-tab,.im-ic';
+function icoizeText(tn){
+  var v = tn.nodeValue; if (!v || !EMO_TEST.test(v)) return; EMO_RE.lastIndex = 0;
+  var p = tn.parentNode; if (!p || !p.closest || !p.closest(ICO_HOST) || p.closest(ICO_SKIP)) return;
+  var frag = document.createDocumentFragment(), last = 0, m;
+  while ((m = EMO_RE.exec(v))) {
+    if (m.index > last) frag.appendChild(document.createTextNode(v.slice(last, m.index)));
+    var sp = document.createElement('span'); sp.className = 'ii'; sp.innerHTML = ico(EMO_ICO[m[1]]); frag.appendChild(sp);
+    last = m.index + m[0].length;
+  }
+  if (last < v.length) frag.appendChild(document.createTextNode(v.slice(last)));
+  p.replaceChild(frag, tn);
+}
+function icoize(root){
+  if (!root) return;
+  if (root.nodeType === 3) { icoizeText(root); return; }
+  if (root.nodeType !== 1) return;
+  var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), list = [], n;
+  while ((n = w.nextNode())) if (n.nodeValue && EMO_TEST.test(n.nodeValue)) list.push(n);
+  list.forEach(icoizeText);
+}
+if (window.MutationObserver) new MutationObserver(function(muts){
+  muts.forEach(function(m){
+    if (m.type === 'characterData') icoize(m.target);
+    else Array.prototype.forEach.call(m.addedNodes, icoize);
+  });
+}).observe(document.documentElement, {childList:true, subtree:true, characterData:true});
+icoize(document.body);
+
+var KT_ICONS = ['krake','tid','lommeur','peisur','klasserom','hatt','grupper','terning','mynt','tur','lykt','skilt','skriv','rull','pensel','tusj','blyant','passer','linjal','gradskive','kuleramme','bilde','globus','kart','nal','bibliotek','kritt','lagre','apne','protokoll','palett','rydd','svamp','boble','merkelapp','advarsel','sovn','stille','hviske','snakke','alene','par','hand','lytt','pause'];
+function typeIco(k){ return TYPE_ICO[k] ? ico(TYPE_ICO[k]) : '<span class="emo">' + (TYPES[k] ? TYPES[k].icon : '') + '</span>'; }
 
 /* ---------- Verktøy ---------- */
 var TYPES = {
@@ -1154,14 +1298,14 @@ var TYPES = {
       cur0.onclick = function(){ var i = 0; SYMBOLS.forEach(function(s, j){ if (s.id === w.data.active) i = j; }); w.data.active = SYMBOLS[(i + 1) % SYMBOLS.length].id; update(); save(); };
       var buttons = [];
       SYMBOLS.forEach(function(s){
-        var b = document.createElement('button'); b.className = 'ws-opt'; b.textContent = s.icon; b.title = s.label;
+        var b = document.createElement('button'); b.className = 'ws-opt'; b.innerHTML = SYMBOL_ICO[s.id] ? ico(SYMBOL_ICO[s.id]) : s.icon; b.title = s.label;
         b.onclick = function(){ w.data.active = s.id; update(); save(); };
         opts.appendChild(b); buttons.push({b:b, s:s});
       });
       function update(){
         var cur = SYMBOLS[0];
         SYMBOLS.forEach(function(s){ if (s.id === w.data.active) cur = s; });
-        icon.textContent = cur.icon; label.textContent = cur.label;
+        icon.innerHTML = SYMBOL_ICO[cur.id] ? ico(SYMBOL_ICO[cur.id]) : ''; if (!SYMBOL_ICO[cur.id]) icon.textContent = cur.icon; label.textContent = cur.label;
         buttons.forEach(function(x){ x.b.classList.toggle('on', x.s === cur); });
       }
       update();
@@ -2657,8 +2801,11 @@ var TYPES = {
 
   sticker: {
     title:'Klistremerke', icon:'🐦‍⬛', size:[110,110], min:[44,44], bare:true, hidden:true,
-    init:function(){ return {char:'⭐', text:false, img:''}; },
+    init:function(){ return {char:'⭐', text:false, img:'', ico:'', pin:''}; },
     render:function(body, w){
+      if (w.data.ico && ICO[w.data.ico]) { var si = document.createElement('div'); si.className = 'st-ico'; si.innerHTML = ico(w.data.ico); body.appendChild(si); return; }
+      if (w.data.pin && PIN_ALL[w.data.pin] && !PIN_ALL[w.data.pin].emoji) { var sp = document.createElement('div'); sp.className = 'st-ico st-pin'; sp.innerHTML = pinIconHtml(w.data.pin, '', 0); body.appendChild(sp); return; }
+      w.data.ico = ''; w.data.pin = '';
       if (typeof w.data.img === 'string' && w.data.img && IMG_DATA_RE.test(w.data.img)) {
         var im = document.createElement('img'); im.className = 'st-img'; im.alt = ''; im.draggable = false; im.src = w.data.img;
         body.appendChild(im); return;
@@ -3853,7 +4000,7 @@ function openLibrary(){
       card.appendChild(libPreview(it));
       var meta = document.createElement('div'); meta.className = 'lib-meta';
       meta.innerHTML = '<div class="lib-title"></div><div class="lib-sub"></div>';
-      meta.querySelector('.lib-title').textContent = T.icon + ' ' + (it.title || T.title);
+      meta.querySelector('.lib-title').innerHTML = typeIco(it.type) + '<span></span>'; meta.querySelector('.lib-title span').textContent = ' ' + (it.title || T.title);
       meta.querySelector('.lib-sub').textContent = 'Lagret ' + libWhen(it.at);
       card.appendChild(meta);
       var acts = document.createElement('div'); acts.className = 'lib-acts';
@@ -3957,11 +4104,25 @@ function openPicker(){
       grid.appendChild(b);
     });
   }
+  function showKt(){
+    tip.textContent = 'Kråketavlas egne tegnede symboler. Klikk for å legge på tavla, eller dra dit du vil ha dem.';
+    [['Verktøy og klasserom', KT_ICONS.map(function(n){ return {ico:n}; })], ['Gamle kart', PIN_OLD.map(function(p){ return {pin:p.id}; })]].forEach(function(sec){
+      var h = document.createElement('div'); h.className = 'pk-sec'; h.textContent = sec[0]; grid.appendChild(h);
+      sec[1].forEach(function(pl){
+        var b = document.createElement('button'); b.className = 'pk-item pk-ico';
+        b.innerHTML = pl.ico ? ico(pl.ico) : pinIconHtml(pl.pin, '', 0);
+        b.title = pl.ico ? pl.ico : PIN_ALL[pl.pin].name;
+        bindPickerItem(b, pl, null, null, b.innerHTML);
+        grid.appendChild(b);
+      });
+    });
+  }
   function showTab(i){
     pickerTab = i;
-    Array.prototype.forEach.call(tabs.children, function(t, j){ t.classList.toggle('on', j === i); });
+    Array.prototype.forEach.call(tabs.children, function(t, j){ var idx = j === 0 ? PICKER.length + 1 : j - 1; t.classList.toggle('on', idx === i); });
     grid.innerHTML = '';
     if (i === PICKER.length) { showOwn(); return; }
+    if (i === PICKER.length + 1) { showKt(); return; }
     tip.textContent = 'Klikk for å legge på tavla, eller dra dit du vil ha den.';
     var cat = PICKER[i];
     cat.items.split(' ').forEach(function(ch){
@@ -3972,10 +4133,11 @@ function openPicker(){
   }
   PICKER.forEach(function(c, i){ var t = document.createElement('button'); t.className = 'pk-tab'; t.textContent = c.name; t.onclick = function(){ showTab(i); }; tabs.appendChild(t); });
   var ownTab = document.createElement('button'); ownTab.className = 'pk-tab'; ownTab.textContent = '🖼️ Mine bilder'; ownTab.onclick = function(){ showTab(PICKER.length); }; tabs.appendChild(ownTab);
-  if (pickerTab > PICKER.length) pickerTab = 0;
+  var ktTab = document.createElement('button'); ktTab.className = 'pk-tab pk-tab-kt'; ktTab.innerHTML = ico('krake') + '<span> Kråketavla</span>'; ktTab.onclick = function(){ showTab(PICKER.length + 1); }; tabs.insertBefore(ktTab, tabs.firstChild);
+  if (pickerTab > PICKER.length + 1) pickerTab = 0;
   showTab(pickerTab);
 }
-function bindPickerItem(b, ch, isText, imgSrc){
+function bindPickerItem(b, ch, isText, imgSrc, ghostHtml){
   var payload = (typeof ch === 'object') ? ch : {char:ch, text:isText};
   b.addEventListener('pointerdown', function(e){
     e.preventDefault();
@@ -3984,7 +4146,7 @@ function bindPickerItem(b, ch, isText, imgSrc){
     function move(ev){
       if (!ghost && Math.abs(ev.clientX - sx) + Math.abs(ev.clientY - sy) > 6) {
         ghost = document.createElement('div'); ghost.className = 'drag-ghost';
-        if (imgSrc) { var gi = document.createElement('img'); gi.src = imgSrc; ghost.appendChild(gi); } else ghost.textContent = ch;
+        if (imgSrc) { var gi = document.createElement('img'); gi.src = imgSrc; ghost.appendChild(gi); } else if (ghostHtml) { ghost.innerHTML = ghostHtml; ghost.classList.add('ico-ghost'); } else ghost.textContent = ch;
         document.body.appendChild(ghost);
       }
       if (ghost) { ghost.style.left = ev.clientX + 'px'; ghost.style.top = ev.clientY + 'px'; }
@@ -4549,7 +4711,7 @@ function openLayerMenu(w, anchor){
     lb.onclick = function(){ closeLayerMenu(); var b2 = widgetEls[w.id] && widgetEls[w.id].querySelector('.w-lib'); if (b2) b2.click(); };
     layerMenu.appendChild(lb);
   }
-  var cp = document.createElement('button'); cp.className = 'lm-item'; cp.textContent = '📄 Lag en kopi';
+  var cp = document.createElement('button'); cp.className = 'lm-item'; cp.textContent = '📑 Lag en kopi';
   cp.onclick = function(){ closeLayerMenu(); duplicateWidget(w, state.current); };
   layerMenu.appendChild(cp);
   var row = document.createElement('div'); row.className = 'lm-boards';
@@ -4850,8 +5012,8 @@ function buildAnnotBar(){
 }
 function updateAnnotUI(){
   var b = document.getElementById('bAnnot'), eye = document.getElementById('bAnnotEye'), has = Array.isArray(state.annot) && state.annot.length > 0;
-  if (b) { b.classList.toggle('on', annotOn); b.innerHTML = annotOn ? '<span class="i">✓</span><span class="l">Ferdig</span>' : '<span class="i">🖊️</span><span class="l">Tegn over alt</span>'; }
-  if (eye) { eye.hidden = !has; eye.innerHTML = '<span class="i">' + (annotHidden ? '🙈' : '👁') + '</span><span class="l">' + (annotHidden ? 'Vis tegning' : 'Skjul tegning') + '</span>'; eye.title = annotHidden ? 'Vis tegningen over tavla' : 'Skjul tegningen over tavla (den slettes ikke)'; }
+  if (b) { b.classList.toggle('on', annotOn); b.innerHTML = annotOn ? '<span class="i">' + ico('ferdig') + '</span><span class="l">Ferdig</span>' : '<span class="i">' + ico('kritt') + '</span><span class="l">Tegn over alt</span>'; }
+  if (eye) { eye.hidden = !has; eye.innerHTML = '<span class="i">' + ico(annotHidden ? 'oyelukket' : 'oye') + '</span><span class="l">' + (annotHidden ? 'Vis tegning' : 'Skjul tegning') + '</span>'; eye.title = annotHidden ? 'Vis tegningen over tavla' : 'Skjul tegningen over tavla (den slettes ikke)'; }
   if (annotBar) {
     annotBar.hidden = !annotOn;
     if (annotOn) placeAnnotBar();
@@ -4880,12 +5042,12 @@ var dock = document.getElementById('dockRow');
 dock.innerHTML = '';
 // Verktøyene samlet i grupper som åpner seg oppover
 var DOCK_GROUPS = [
-  {icon:'⏱️', name:'Tid', items:['timer','stopwatch','clock']},
-  {icon:'🙋', name:'Klasserom', items:['namepicker','groups','dice','tracker','traffic','symbols']},
-  {icon:'✏️', name:'Skriv og tegn', items:['text','draw','math']},
-  {icon:'🖼️', name:'Bilde og innhold', items:['image','embed']}
+  {icon:'⏱️', ico:'tid', name:'Tid', items:['timer','stopwatch','clock']},
+  {icon:'🙋', ico:'klasserom', name:'Klasserom', items:['namepicker','groups','dice','tracker','traffic','symbols']},
+  {icon:'✏️', ico:'skriv', name:'Skriv og tegn', items:['text','draw','math']},
+  {icon:'🖼️', ico:'bilde', name:'Bilde og innhold', items:['image','embed']}
 ];
-var TOOL_DESC = {timer:'Nedtelling med tall eller kake', stopwatch:'Mål tid', clock:'Digital eller urskive', namepicker:'Trekk et tilfeldig navn',
+var TOOL_DESC = {tracker:'Hvem har tur? Runder, initiativ og poeng', timer:'Nedtelling med tall eller kake', stopwatch:'Mål tid', clock:'Digital eller urskive', namepicker:'Trekk et tilfeldig navn',
   groups:'Lag tilfeldige grupper', dice:'d4–d100 og myntkast', traffic:'Rødt, gult eller grønt', symbols:'Vis hvordan elevene skal jobbe',
   text:'Tekst og post-it-lapper', draw:'Tegn med penn eller finger', math:'Ruter, linjal, gradskive og kalkulator',
   image:'Vis et bilde fra maskinen', embed:'Presentasjoner, dokumenter og PDF fra Google'};
@@ -4897,12 +5059,12 @@ function openDockMenu(g, btn){
   if (same) return;
   dockMenu = document.createElement('div'); dockMenu.id = 'dockMenu';
   dockMenu.innerHTML = '<div class="dm-head"></div>';
-  dockMenu.querySelector('.dm-head').textContent = g.icon + ' ' + g.name;
+  dockMenu.querySelector('.dm-head').innerHTML = ico(g.ico) + '<span></span>'; dockMenu.querySelector('.dm-head span').textContent = ' ' + g.name;
   g.items.forEach(function(k){
     var T = TYPES[k]; if (!T) return;
     var it = document.createElement('button'); it.className = 'dm-item';
     it.innerHTML = '<span class="dm-i"></span><span class="dm-t"><b></b><small></small></span>';
-    it.querySelector('.dm-i').textContent = T.icon; it.querySelector('b').textContent = T.title; it.querySelector('small').textContent = TOOL_DESC[k] || '';
+    it.querySelector('.dm-i').innerHTML = typeIco(k); it.querySelector('b').textContent = T.title; it.querySelector('small').textContent = TOOL_DESC[k] || '';
     it.onclick = function(){ closeDockMenu(); addWidget(k); };
     dockMenu.appendChild(it);
   });
@@ -4916,7 +5078,7 @@ function openDockMenu(g, btn){
 DOCK_GROUPS.forEach(function(g){
   var b = document.createElement('button'); b.className = 'dk dk-group';
   b.innerHTML = '<span class="i"></span><span class="l"></span>';
-  b.querySelector('.i').textContent = g.icon; b.querySelector('.l').textContent = g.name + ' ▴';
+  b.querySelector('.i').innerHTML = ico(g.ico); b.querySelector('.l').textContent = g.name + ' ▴';
   b.title = g.items.map(function(k){ return TYPES[k].title; }).join(', ');
   b.onclick = function(){ openDockMenu(g, b); };
   dock.appendChild(b);
@@ -4926,11 +5088,11 @@ document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeD
 window.addEventListener('resize', closeDockMenu);
 (function(){
   var b = document.createElement('button'); b.className = 'dk';
-  b.innerHTML = '<span class="i">🐦‍⬛</span><span class="l">Symboler</span>';
+  b.innerHTML = '<span class="i">' + ico('krake') + '</span><span class="l">Symboler</span>';
   b.onclick = function(){ closeDockMenu(); togglePicker(); };
   dock.appendChild(b);
   var lb = document.createElement('button'); lb.className = 'dk'; lb.id = 'bLib'; lb.title = 'Bibliotek: hent fram tekster, tegninger, matteark, bilder, turrekkefølger og grupper du har lagret';
-  lb.innerHTML = '<span class="i">📚</span><span class="l">Bibliotek</span>';
+  lb.innerHTML = '<span class="i">' + ico('bibliotek') + '</span><span class="l">Bibliotek</span>';
   lb.onclick = function(){ closeDockMenu(); openLibrary(); };
   dock.appendChild(lb);
   var sep = document.createElement('span'); sep.className = 'dk-sep'; dock.appendChild(sep);
@@ -4957,6 +5119,7 @@ window.addEventListener('resize', closeDockMenu);
     if (e.key === 'PageUp') { e.preventDefault(); switchBoard(state.current - 1); }
   });
 })();
+Array.prototype.forEach.call(document.querySelectorAll('.ti[data-ico]'), function(el){ var h = ico(el.getAttribute('data-ico')); if (h) el.innerHTML = h; });
 document.getElementById('bSave').onclick = saveFile;
 /* ---------- Bare tavla ---------- */
 (function(){
