@@ -30,10 +30,10 @@ html,body{margin:0;height:100%;font-family:var(--num-font);color:#1d2433}
 .pgd.on{background:#f4e9d8;color:#3a2514;border:1.5px solid #f4e9d8}
 .widget.anim{transition:left .35s ease,top .35s ease,width .35s ease,height .35s ease}
 .tb{white-space:nowrap}
-@media (max-width:1380px){#topbar .tl.t2{display:none}}
+@media (max-width:1560px){#topbar .tl.t2{display:none}}
 @media (max-width:1100px){#topbar .tl{display:none}}
 #topbar{flex-wrap:nowrap;overflow-x:auto}
-@media (max-width:760px){#topbar{flex-wrap:wrap}}
+@media (max-width:880px){#topbar{flex-wrap:wrap}}
 .sep{width:1px;height:22px;background:rgba(255,255,255,.18);margin:0 2px}
 
 /* Tavla */
@@ -99,6 +99,10 @@ background:linear-gradient(var(--fill),var(--fill)),var(--board-color);border:2p
 .widget.nohead:hover .w-head,.widget.nohead:focus-within .w-head,.widget.nohead.headopen .w-head{opacity:1}
 @media (hover:none){.widget.nohead .w-head{opacity:.7}}
 
+.w-lib{border:none;background:transparent;font-size:14px;line-height:1;cursor:pointer;border-radius:6px;width:26px;height:28px;opacity:.6;filter:grayscale(.4)}
+.w-lib:hover{opacity:1;filter:none;background:rgba(255,255,255,.1)}
+.w-lib.saved{opacity:1;filter:none;animation:libSaved .8s}
+@keyframes libSaved{30%{transform:scale(1.4)}}
 .w-layer{border:none;background:transparent;color:var(--ink-soft);font-size:15px;line-height:1;cursor:pointer;border-radius:6px;width:26px;height:28px;opacity:.75}
 .w-layer:hover{background:var(--fill2);opacity:1}
 .sticker .w-layer{position:absolute;top:10px;left:10px;z-index:3;opacity:0;width:24px;height:24px;font-size:13px;background:var(--board-color);border-radius:50%}
@@ -640,6 +644,31 @@ body.dragging iframe{pointer-events:none}
 
 /* Dialoger */
 #modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:5000;padding:10px}
+.lib-box{width:min(880px,96vw)!important}
+.lib-filter{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.lib-sp{flex:1}
+.lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;max-height:58vh;overflow:auto;padding:2px}
+.lib-empty{grid-column:1/-1;color:#6b5a45;font-size:14px;padding:24px 8px;text-align:center}
+.lib-card{display:flex;flex-direction:column;border:1px solid #d9cdb6;border-radius:10px;background:#fff;overflow:hidden}
+.lib-card.kept{border-color:#6b4426;box-shadow:0 0 0 1px #6b4426}
+.lib-prev{height:110px;background:#2f3437;color:#f4e9d8;font-family:"Segoe Print","Chalkboard SE","Comic Sans MS",system-ui,sans-serif;font-size:13px;line-height:1.35;padding:8px 10px;overflow:hidden;white-space:pre-wrap;position:relative;display:flex;align-items:center;justify-content:center}
+.lib-prev.lib-text{align-items:flex-start;justify-content:flex-start}
+.lib-prev.note{color:#2b2b2b}
+.lib-prev img{max-width:100%;max-height:100%;object-fit:contain;image-rendering:auto}
+.lib-prev.lib-math{background:#2f3437 repeating-linear-gradient(0deg,transparent 0 15px,rgba(255,255,255,.07) 15px 16px),repeating-linear-gradient(90deg,transparent 0 15px,rgba(255,255,255,.07) 15px 16px)}
+.lib-prev.lib-tracker{align-items:flex-start;justify-content:flex-start;font-family:"Segoe UI",system-ui,sans-serif}
+.lib-trk{font-size:13px;line-height:1.45;white-space:nowrap;overflow:hidden}
+.lib-badge{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.6);color:#fff;font:600 12px "Segoe UI",system-ui,sans-serif;padding:2px 7px;border-radius:999px}
+.lib-mtx{position:absolute;left:8px;right:8px;bottom:6px;font-size:12px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lib-meta{padding:7px 9px 2px}
+.lib-title{font-weight:700;font-size:14px;color:#2b2b2b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lib-sub{font-size:12px;color:#7a6a55}
+.lib-acts{display:flex;gap:5px;padding:6px 8px 8px}
+.lib-acts .primary{flex:1}
+.lib-acts .on{background:#efe2c2}
+.lib-acts .danger{color:#b71c1c;border-color:#b71c1c}
+.lib-foot{margin-top:8px;text-align:right}
+.lib-foot[hidden]{display:none}
 .m-box{background:#fbf8f1;border-radius:12px;padding:16px 18px;width:min(540px,96vw);max-height:94vh;overflow:auto;border-top:8px solid #6b4426}
 .m-box h2{margin:0 0 10px;font-size:19px;font-family:var(--chalk-font)}
 .m-box p{margin:6px 0}
@@ -676,6 +705,7 @@ body.dragging iframe{pointer-events:none}
     <button class="tb" id="bBg" title="Bakgrunnsfarge">🎨<span class="tl t2"> Bakgrunn</span></button>
     <button class="tb" id="bTpl" title="Ferdige oppsett for tavla">🧩<span class="tl"> Maler</span> ▾</button>
     <button class="tb" id="bTidy" title="Sett alle vinduene ryddig ved siden av hverandre">🧹<span class="tl t2"> Rydd</span></button>
+    <button class="tb" id="bLib" title="Bibliotek: tekster, tegninger og matteark du har lagret eller lukket">📚<span class="tl t2"> Bibliotek</span></button>
     <span class="sep"></span>
     <button class="tb" id="bTab" title="Åpne i egen fane (anbefalt i klasserommet)">↗<span class="tl t2"> Ny fane</span></button>
     <button class="tb" id="bFocus" title="Bare tavla – skjul topp- og bunnlinja og bruk hele flaten (hurtigtast F)">⛶<span class="tl t2"> Bare tavla</span></button>
@@ -811,7 +841,7 @@ var BOARD_COUNT = 5;
 function emptyBoard(){ return {background:'skifer', area:null, widgets:[], annot:[]}; }
 function defaultState(){
   var boards = []; for (var i=0;i<BOARD_COUNT;i++) boards.push(emptyBoard());
-  return {version:3, name:'Min tavle', className:'', classList:[], stickers:[], current:0, boards:boards, background:'skifer', area:null, widgets:boards[0].widgets, annot:boards[0].annot};
+  return {version:3, name:'Min tavle', className:'', classList:[], stickers:[], library:[], current:0, boards:boards, background:'skifer', area:null, widgets:boards[0].widgets, annot:boards[0].annot};
 }
 // Den aktive tavla ligger i state.widgets / state.background; lagres tilbake i state.boards
 function syncCurrent(){ state.boards[state.current] = {background:state.background, area:state.area || null, widgets:state.widgets, annot:state.annot || []}; }
@@ -832,7 +862,7 @@ function packBoard(b){
 }
 function serialize(){
   syncCurrent();
-  return {version:3, name:state.name, className:state.className, classList:state.classList, stickers:state.stickers, current:state.current, boards:state.boards.map(packBoard)};
+  return {version:3, name:state.name, className:state.className, classList:state.classList, stickers:state.stickers, library:state.library || [], current:state.current, boards:state.boards.map(packBoard)};
 }
 function uid(){ return 'w' + Math.random().toString(36).slice(2,10); }
 function num(v,d){ return (typeof v==='number' && isFinite(v)) ? v : d; }
@@ -3398,7 +3428,7 @@ function createWidgetEl(w){
     el.innerHTML = '<button class="w-layer" title="Lag og kopi – flytt foran/bak eller lag en kopi" aria-label="Lag og kopi">⧉</button><button class="w-close" title="Fjern" aria-label="Fjern">×</button><div class="w-body t-' + w.type + '"></div>' + HANDLES;
   } else {
     el.className = 'widget';
-    el.innerHTML = '<div class="w-head"><span class="w-grip" title="Dra for å flytte">⠿</span><span class="w-title"></span><button class="w-more" title="Flere valg" aria-label="Flere valg">›</button><span class="w-btns"><button class="w-hidehead" aria-label="Skjul eller vis tittellinjen"></button><button class="w-layer" title="Lag og kopi – flytt foran/bak eller lag en kopi" aria-label="Lag og kopi">⧉</button><button class="w-close" title="Fjern" aria-label="Fjern">×</button></span></div><div class="w-body t-' + w.type + '"></div>' + HANDLES;
+    el.innerHTML = '<div class="w-head"><span class="w-grip" title="Dra for å flytte">⠿</span><span class="w-title"></span><button class="w-more" title="Flere valg" aria-label="Flere valg">›</button><span class="w-btns">' + (LIB_TYPES[w.type] ? '<button class="w-lib" title="Lagre i biblioteket" aria-label="Lagre i biblioteket">📚</button>' : '') + '<button class="w-hidehead" aria-label="Skjul eller vis tittellinjen"></button><button class="w-layer" title="Lag og kopi – flytt foran/bak eller lag en kopi" aria-label="Lag og kopi">⧉</button><button class="w-close" title="Fjern" aria-label="Fjern">×</button></span></div><div class="w-body t-' + w.type + '"></div>' + HANDLES;
     el.querySelector('.w-title').textContent = w.title || T.title;
     el.querySelector('.w-title').title = 'Dobbeltklikk for å gi vinduet nytt navn';
   }
@@ -3482,6 +3512,13 @@ function createWidgetEl(w){
     });
   });
 
+  var libBtn = el.querySelector('.w-lib');
+  if (libBtn) libBtn.onclick = function(e){
+    e.stopPropagation();
+    if (!libHasContent(w)) { toast(w.type === 'image' ? 'Legg inn et bilde først' : w.type === 'tracker' ? 'Legg til noen i turrekkefølgen først' : 'Vinduet er tomt – skriv, tegn eller regn noe først'); return; }
+    var it = libAdd(w, true);
+    if (it) { toast(it.updated ? '📚 Den lagrede versjonen i biblioteket er oppdatert' : '📚 Lagret i biblioteket – hent det fram igjen under 📚 Bibliotek i topplinja', 3500); libBtn.classList.add('saved'); setTimeout(function(){ libBtn.classList.remove('saved'); }, 900); }
+  };
   el.querySelector('.w-close').onclick = function(){
     if (runtime[w.id]) runtime[w.id]();
     delete runtime[w.id];
@@ -3591,6 +3628,7 @@ function normalize(raw){
   if (Array.isArray(raw.classList)) s.classList = raw.classList.filter(function(x){ return typeof x === 'string'; }).map(function(x){ return x.trim().slice(0,80); }).filter(Boolean).slice(0,500);
   if (Array.isArray(raw.stickers)) s.stickers = raw.stickers.filter(function(x){ return x && typeof x.src === 'string' && IMG_DATA_RE.test(x.src); }).slice(0, MAX_STICKERS).map(function(x){ return {id:typeof x.id === 'string' ? x.id : uid(), src:x.src}; });
   s.boards = boards;
+  s.library = normLibrary(raw.library);
   var c = parseInt(raw.current, 10);
   s.current = (c >= 0 && c < BOARD_COUNT) ? c : 0;
   s.widgets = boards[s.current].widgets; s.background = boards[s.current].background; s.area = boards[s.current].area; s.annot = boards[s.current].annot || [];
@@ -3701,13 +3739,141 @@ function importText(text){
   toast('Åpnet: ' + s.name);
 }
 
+/* ---------- Bibliotek: tekster, tegninger og matteark som kan hentes fram igjen ---------- */
+var LIB_TYPES = {text:1, draw:1, math:1, image:1, tracker:1}, LIB_MAX = 60;
+function libHasContent(w){
+  if (!w || !LIB_TYPES[w.type] || !w.data) return false;
+  var d = w.data;
+  if (w.type === 'text') return !!((d.text || '').trim());
+  if (w.type === 'draw') return !!(d.img || (d.pix && Array.isArray(d.pix.data) && d.pix.data.some(function(v){ return v; })));
+  if (w.type === 'image') return !!(d.img || d.url);
+  if (w.type === 'tracker') return Array.isArray(d.rows) && d.rows.length > 0;
+  if (w.type === 'math') return !!(d.img || (Array.isArray(d.texts) && d.texts.some(function(t){ return t && String(t.t || '').trim(); })));
+  return false;
+}
+function libPixThumb(d){
+  var P = d.pix; if (!P || !P.cols || !P.rows) return '';
+  try {
+    var c = document.createElement('canvas'), s = Math.max(1, Math.floor(120 / Math.max(P.cols, P.rows)));
+    c.width = P.cols * s; c.height = P.rows * s; var x = c.getContext('2d');
+    P.data.forEach(function(v, i){ if (v) { x.fillStyle = v; x.fillRect((i % P.cols) * s, Math.floor(i / P.cols) * s, s, s); } });
+    return c.toDataURL('image/png');
+  } catch(e) { return ''; }
+}
+function libAdd(w, kept){
+  if (!libHasContent(w)) return null;
+  if (!Array.isArray(state.library)) state.library = [];
+  var json = JSON.stringify(w.data), lib = state.library;
+  var same = lib.filter(function(it){ return it.src === w.id && it.type === w.type; })[0];
+  if (same) {   // samme vindu lagret før: oppdater den lagrede versjonen
+    same.at = Date.now(); same.title = w.title || ''; same.w = Math.round(w.w); same.h = Math.round(w.h); same.data = JSON.parse(json);
+    same.thumb = w.type === 'draw' && w.data.mode === 'pixel' ? libPixThumb(w.data) : '';
+    lib.splice(lib.indexOf(same), 1); lib.unshift(same); save(); same.updated = true; return same;
+  }
+  if (lib.length >= LIB_MAX) { toast('Biblioteket er fullt (' + LIB_MAX + '). Slett noe du ikke trenger først.', 4500); return null; }
+  var it = {id:'L' + Math.random().toString(36).slice(2, 10), src:w.id, type:w.type, title:w.title || '', at:Date.now(), w:Math.round(w.w), h:Math.round(w.h), kept:true, data:JSON.parse(json)};
+  if (w.type === 'draw' && w.data.mode === 'pixel') it.thumb = libPixThumb(w.data);
+  lib.unshift(it);
+  save(); return it;
+}
+function normLibrary(raw){
+  return (Array.isArray(raw) ? raw : []).filter(function(it){ return it && LIB_TYPES[it.type] && it.data && typeof it.data === 'object' && !Array.isArray(it.data); }).slice(0, LIB_MAX).map(function(it){
+    var T = TYPES[it.type];
+    return {id: /^L[a-z0-9]{1,16}$/i.test(it.id || '') ? it.id : 'L' + Math.random().toString(36).slice(2, 10), src: typeof it.src === 'string' ? it.src.slice(0, 20) : '',
+      type: it.type, title: typeof it.title === 'string' ? it.title.slice(0, 60) : '', at: isFinite(it.at) ? Number(it.at) : Date.now(),
+      w: Math.max((T.min || [130, 100])[0], Math.min(3000, num(it.w, T.size[0]))), h: Math.max((T.min || [130, 100])[1], Math.min(3000, num(it.h, T.size[1]))),
+      kept: true, thumb: typeof it.thumb === 'string' && IMG_DATA_RE.test(it.thumb) ? it.thumb : '', data: Object.assign(T.init(), it.data)};
+  });
+}
+function libRestore(it){
+  if (!state.area) state.area = {w:STAGE_W, h:STAGE_H};
+  var B = bounds(), ww = Math.min(it.w, B.x1 - B.x0 - 16), hh = Math.min(it.h, B.y1 - B.y0 - 16), n = state.widgets.length;
+  var x = (B.x0 + B.x1 - ww) / 2 + ((n % 7) - 3) * 24, y = (B.y0 + B.y1 - hh) / 2 + ((n % 7) - 3) * 18;
+  var w = {id:uid(), type:it.type, x:Math.max(B.x0 + 8, Math.min(B.x1 - ww - 8, x)), y:Math.max(B.y0 + 8, Math.min(B.y1 - hh - 8, y)), w:ww, h:hh, z:topZ() + 1,
+    title:it.title || '', data:Object.assign(TYPES[it.type].init(), JSON.parse(JSON.stringify(it.data)))};
+  state.widgets.push(w); createWidgetEl(w); updateHint();
+  it.src = w.id;
+  save();
+  return w;
+}
+function libPreview(it){
+  var box = document.createElement('div'); box.className = 'lib-prev lib-' + it.type;
+  var src = it.thumb || (it.type === 'draw' || it.type === 'math' ? it.data.img : it.type === 'image' ? (it.data.img || it.data.url) : '');
+  if (src && (IMG_DATA_RE.test(src) || (it.type === 'image' && IMG_URL_RE.test(src)))) { var im = document.createElement('img'); im.referrerPolicy = 'no-referrer'; im.src = src; im.alt = ''; box.appendChild(im); }
+  if (it.type === 'image' && Array.isArray(it.data.pins) && it.data.pins.length) {
+    var pb = document.createElement('span'); pb.className = 'lib-badge'; pb.textContent = '📍 ' + it.data.pins.length; box.appendChild(pb);
+  }
+  if (it.type === 'tracker') {
+    var ul = document.createElement('div'); ul.className = 'lib-trk';
+    (it.data.rows || []).slice(0, 6).forEach(function(r){ var li = document.createElement('div'); li.textContent = (r.init !== '' && r.init !== undefined ? r.init + '  ' : '') + (r.name || '–'); ul.appendChild(li); });
+    if ((it.data.rows || []).length > 6) { var more = document.createElement('div'); more.textContent = '+ ' + (it.data.rows.length - 6) + ' til'; more.style.opacity = '.7'; ul.appendChild(more); }
+    box.appendChild(ul);
+  }
+  if (it.type === 'text') { box.textContent = (it.data.text || '').slice(0, 220); var nc = noteColor(it.data.bg); if (nc) { box.style.background = nc; box.classList.add('note'); } }
+  if (it.type === 'math' && Array.isArray(it.data.texts) && it.data.texts.length) {
+    var t = document.createElement('div'); t.className = 'lib-mtx';
+    t.textContent = it.data.texts.slice(0, 6).map(function(x){ return x && (x.t || x.text || '') ; }).filter(Boolean).join('  ·  ').slice(0, 120);
+    box.appendChild(t);
+  }
+  if (!box.childNodes.length) box.textContent = '(tom)';
+  return box;
+}
+function libWhen(ts){
+  var d = new Date(ts), now = new Date(), hm = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+  if (d.toDateString() === now.toDateString()) return 'i dag ' + hm;
+  var y = new Date(now); y.setDate(now.getDate() - 1);
+  if (d.toDateString() === y.toDateString()) return 'i går ' + hm;
+  return d.getDate() + '.' + (d.getMonth() + 1) + '. ' + hm;
+}
+function openLibrary(){
+  closeDockMenu(); closeTplMenu(); closePicker(); closeLayerMenu();
+  if (!Array.isArray(state.library)) state.library = [];
+  var filter = 'all';
+  var d = div('<p class="small muted" style="margin:0 0 8px">Trykk 📚 øverst på et vindu med tekst, tegning, matte, bilde (med pins) eller turrekkefølge for å lagre det her. Lagrer du samme vindu igjen, oppdateres den lagrede versjonen. ' +
+    'Biblioteket lagres med tavla og i «Lagre fil».</p>' +
+    '<div class="lib-filter"><button class="btn sm" data-f="all">Alle</button><button class="btn sm" data-f="text">📝 Tekst</button><button class="btn sm" data-f="draw">🖍️ Tegning</button><button class="btn sm" data-f="math">📐 Matte</button><button class="btn sm" data-f="image">🖼️ Bilde</button><button class="btn sm" data-f="tracker">🔄 Tur</button></div>' +
+    '<div class="lib-grid"></div>');
+  var grid = d.querySelector('.lib-grid');
+  function draw(){
+    d.querySelectorAll('[data-f]').forEach(function(b){ b.classList.toggle('primary', b.getAttribute('data-f') === filter); });
+    grid.innerHTML = '';
+    var items = state.library.filter(function(it){ return filter === 'all' || it.type === filter; });
+    if (!items.length) { grid.innerHTML = '<div class="lib-empty">' + (state.library.length ? 'Ingenting her med dette valget.' : 'Biblioteket er tomt. Trykk 📚 øverst på et vindu for å lagre det her.') + '</div>'; }
+    items.forEach(function(it){
+      var T = TYPES[it.type], card = document.createElement('div'); card.className = 'lib-card';
+      card.appendChild(libPreview(it));
+      var meta = document.createElement('div'); meta.className = 'lib-meta';
+      meta.innerHTML = '<div class="lib-title"></div><div class="lib-sub"></div>';
+      meta.querySelector('.lib-title').textContent = T.icon + ' ' + (it.title || T.title);
+      meta.querySelector('.lib-sub').textContent = 'Lagret ' + libWhen(it.at);
+      card.appendChild(meta);
+      var acts = document.createElement('div'); acts.className = 'lib-acts';
+      var get = document.createElement('button'); get.className = 'btn sm primary'; get.textContent = 'Hent fram';
+      get.onclick = function(){ libRestore(it); closeModal(); toast('«' + (it.title || T.title) + '» er hentet fram på tavle ' + (state.current + 1)); };
+      var del = document.createElement('button'); del.className = 'btn sm'; del.textContent = '🗑'; del.title = 'Slett fra biblioteket';
+      var arm = false;
+      del.onclick = function(){
+        if (!arm) { arm = true; del.textContent = 'Slette?'; del.classList.add('danger'); setTimeout(function(){ arm = false; del.textContent = '🗑'; del.classList.remove('danger'); }, 3000); return; }
+        state.library.splice(state.library.indexOf(it), 1); save(); draw();
+      };
+      acts.appendChild(get); acts.appendChild(del);
+      card.appendChild(acts);
+      grid.appendChild(card);
+    });
+  }
+  d.querySelectorAll('[data-f]').forEach(function(b){ b.onclick = function(){ filter = b.getAttribute('data-f'); draw(); }; });
+  draw();
+  openModal('📚 Bibliotek', d, [{label:'Lukk', primary:true}]);
+  modal.querySelector('.m-box').classList.add('lib-box');
+}
+
 function openClearModal(){
   var d = div('<p>Alle verktøy fjernes fra tavle ' + (state.current+1) + '.</p><label class="chk"><input type="checkbox" class="cl-boards"> Tøm alle ' + BOARD_COUNT + ' tavlene</label><label class="chk" style="margin-top:6px"><input type="checkbox" class="cl-all"> Slett også klasselisten</label>');
   openModal('Tømme tavla?', d, [{label:'Avbryt'}, {label:'Tøm', primary:true, onClick:function(){
     var all = d.querySelector('.cl-boards').checked;
     if (all) {
       var s = defaultState();
-      s.name = state.name; s.classList = state.classList; s.className = state.className; s.stickers = state.stickers;
+      s.name = state.name; s.classList = state.classList; s.className = state.className; s.stickers = state.stickers; s.library = state.library;
       state = s;
     } else {
       cleanupAll(); state.widgets = []; state.area = null; state.annot = [];
@@ -4369,6 +4535,11 @@ function openLayerMenu(w, anchor){
     rn.onclick = function(){ closeLayerMenu(); var el = widgetEls[w.id]; if (el) renameWidget(w, el); };
     layerMenu.appendChild(rn);
   }
+  if (LIB_TYPES[w.type]) {
+    var lb = document.createElement('button'); lb.className = 'lm-item'; lb.textContent = '📚 Legg i biblioteket';
+    lb.onclick = function(){ closeLayerMenu(); var b2 = widgetEls[w.id] && widgetEls[w.id].querySelector('.w-lib'); if (b2) b2.click(); };
+    layerMenu.appendChild(lb);
+  }
   var cp = document.createElement('button'); cp.className = 'lm-item'; cp.textContent = '📄 Lag en kopi';
   cp.onclick = function(){ closeLayerMenu(); duplicateWidget(w, state.current); };
   layerMenu.appendChild(cp);
@@ -4774,6 +4945,7 @@ window.addEventListener('resize', closeDockMenu);
   });
 })();
 document.getElementById('bSave').onclick = saveFile;
+document.getElementById('bLib').onclick = openLibrary;
 /* ---------- Bare tavla ---------- */
 (function(){
   var btn = document.getElementById('bFocus'), exitBtn = document.getElementById('focusExit'), strip = document.getElementById('peekStrip'), dock = document.getElementById('dock');
