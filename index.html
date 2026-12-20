@@ -4317,7 +4317,7 @@ board.addEventListener('drop', function(e){
 
 var initial = null;
 try { if (window.__INITIAL_STATE__) initial = normalize(window.__INITIAL_STATE__); } catch(e) {}
-if (!initial) { try { var stored = sessionStorage.getItem(STORAGE_KEY); if (stored) { initial = normalize(JSON.parse(stored)); initial.boards.forEach(function(b){ b.background = 'skifer'; }); initial.background = 'skifer'; } } catch(e) {} }
+if (!initial) { try { var stored = sessionStorage.getItem(STORAGE_KEY); if (stored) { initial = normalize(JSON.parse(stored)); } } catch(e) {} }
 if (!initial) initial = defaultState();
 fitStage();
 state = initial;
