@@ -47,6 +47,24 @@ border:12px solid #6b4426;border-image:var(--grain),var(--wood);border-image-sli
 
 /* Krittholder med verktøy */
 #dock{display:flex;justify-content:center;padding:0 6px 8px}
+/* «Bare tavla»: topp- og bunnlinja skjules, og tavla bruker hele flaten */
+#peekStrip,#focusExit{display:none}
+body.focus #focusExit{top:16px}
+body.focus #topbar{position:fixed;left:0;right:0;top:0;z-index:4400;padding:7px 12px 12px;background:linear-gradient(0deg,rgba(58,37,20,0),rgba(58,37,20,.94) 28%);transform:translateY(-105%);transition:transform .18s ease;pointer-events:none}
+body.focus.peektop #topbar{transform:none;pointer-events:auto}
+.pager{flex-shrink:0}
+#pgDots{display:inline-flex;gap:3px;white-space:nowrap}
+#peekTopStrip{display:none}
+body.focus #peekTopStrip{display:block;position:fixed;left:0;right:0;top:0;height:10px;z-index:4300}
+body.focus.peektop #peekTopStrip,body.focus.peektop #focusExit{display:none}
+body.focus #board{margin:0;border-width:0;box-shadow:inset 0 0 50px rgba(0,0,0,.35)}
+body.focus #dock{position:fixed;left:0;right:0;bottom:0;z-index:4400;padding:8px 6px 10px;background:linear-gradient(180deg,rgba(58,37,20,.0),rgba(58,37,20,.92) 30%);transform:translateY(105%);transition:transform .18s ease;pointer-events:none}
+body.focus.peek #dock{transform:none;pointer-events:auto}
+body.focus #peekStrip{display:block;position:fixed;left:0;right:0;bottom:0;height:12px;z-index:4300}
+body.focus.peek #peekStrip{display:none}
+body.focus #focusExit{display:block;position:fixed;right:10px;top:10px;z-index:4450;width:34px;height:34px;border-radius:9px;border:1px solid rgba(255,255,255,.25);background:rgba(20,22,24,.55);color:#f4e9d8;font-size:17px;line-height:1;cursor:pointer;opacity:0;transition:opacity .25s}
+body.focus.awake #focusExit,body.focus #focusExit:hover,body.focus #focusExit:focus-visible{opacity:1}
+@media (hover:none){body.focus #focusExit{opacity:.55}}
 .dock-row{display:flex;flex-wrap:nowrap;gap:2px;overflow-x:auto;max-width:100%;padding:5px 14px 4px;background:var(--grain),linear-gradient(180deg,#8a5f3a,#5d3c21);border-radius:0 0 10px 10px;box-shadow:0 4px 8px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.12)}
 .dk{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--chalk-font);font-size:12px;color:#f8eedf;background:transparent;border:1px solid transparent;border-radius:8px;padding:4px 10px;cursor:pointer;min-width:72px;text-shadow:0 1px 1px rgba(0,0,0,.5)}
 .dk .i{font-size:22px;line-height:1}
@@ -528,10 +546,14 @@ body.dragging iframe{pointer-events:none}
     <button class="tb" id="bTidy" title="Sett alle vinduene ryddig ved siden av hverandre">🧹<span class="tl t2"> Rydd</span></button>
     <span class="sep"></span>
     <button class="tb" id="bTab" title="Åpne i egen fane (anbefalt i klasserommet)">↗<span class="tl t2"> Ny fane</span></button>
+    <button class="tb" id="bFocus" title="Bare tavla – skjul topp- og bunnlinja og bruk hele flaten (hurtigtast F)">⛶<span class="tl t2"> Bare tavla</span></button>
     <button class="tb" id="bClear" title="Tøm tavla">🗑<span class="tl t2"> Tøm</span></button>
   </header>
   <main id="board"><div id="hint" hidden>Legg til verktøy fra menyen nederst</div><div id="stage"></div><canvas id="annotCan"></canvas><canvas id="laserCan"></canvas></main>
   <nav id="dock"><div class="dock-row" id="dockRow"></div></nav>
+  <div id="peekStrip" aria-hidden="true"></div>
+  <div id="peekTopStrip" aria-hidden="true"></div>
+  <button id="focusExit" title="Vis topp- og bunnlinja igjen (F eller Esc)" aria-label="Vis topp- og bunnlinja igjen">⛶</button>
 </div>
 <input type="file" id="fileInput" accept=".json,application/json" hidden>
 <div id="modal" hidden></div>
@@ -3087,6 +3109,7 @@ function buildStandaloneHtml(){
   Array.prototype.slice.call(clone.querySelectorAll('#board .widget')).forEach(function(n){ n.remove(); });
   var dr = clone.querySelector('#dockRow'); if (dr) dr.innerHTML = '';
   Array.prototype.slice.call(clone.querySelectorAll('#picker,#tplMenu,#layerMenu,#dockMenu,#dlMenu,#annPop,#modPop,#annotBar,.drag-ghost')).forEach(function(n){ n.remove(); });
+  if (clone.body) { clone.body.classList.remove('focus', 'peek', 'awake'); }
   var m = clone.querySelector('#modal'); m.innerHTML = ''; m.setAttribute('hidden', '');
   var t = clone.querySelector('#toast'); t.className = ''; t.textContent = '';
   var old = clone.querySelector('#initial-state'); if (old) old.remove();
@@ -4136,6 +4159,61 @@ window.addEventListener('resize', closeDockMenu);
   });
 })();
 document.getElementById('bSave').onclick = saveFile;
+/* ---------- Bare tavla ---------- */
+(function(){
+  var btn = document.getElementById('bFocus'), exitBtn = document.getElementById('focusExit'), strip = document.getElementById('peekStrip'), dock = document.getElementById('dock');
+  var awakeT = null, told = false;
+  function on(){ return document.body.classList.contains('focus'); }
+  function menusOpen(){ return !!document.querySelector('#dockMenu,#picker,#tplMenu') || (typeof dockMenu !== 'undefined' && !!dockMenu); }
+  function wake(){
+    document.body.classList.add('awake');
+    clearTimeout(awakeT); awakeT = setTimeout(function(){ document.body.classList.remove('awake'); }, 2500);
+  }
+  function setFocus(v){
+    document.body.classList.toggle('focus', v);
+    document.body.classList.remove('peek', 'peektop');
+    btn.classList.toggle('on', v);
+    try { if (v) sessionStorage.setItem('kt-focus', '1'); else sessionStorage.removeItem('kt-focus'); } catch(e) {}
+    closeDockMenu(); closeTplMenu(); closePicker();
+    fitStage(); if (typeof placeAnnotBar === 'function') placeAnnotBar();
+    if (v) { wake(); if (!told) { told = true; toast('Bare tavla: trykk ⛶ øverst til høyre, F eller Esc for å få linjene tilbake. Før musa helt opp eller helt ned for å hente fram linjene. ← → bytter tavle.', 5500); } }
+  }
+  window.setFocusMode = setFocus;
+  btn.onclick = function(){ setFocus(!on()); };
+  exitBtn.onclick = function(){ setFocus(false); };
+  var top = document.getElementById('topbar'), tstrip = document.getElementById('peekTopStrip');
+  function topBusy(){ return !modal.hidden || !!document.querySelector('#tplMenu,#picker,#dlMenu') || (top.contains(document.activeElement) && document.activeElement.tagName === 'INPUT'); }
+  tstrip.addEventListener('pointerenter', function(){ if (on()) document.body.classList.add('peektop'); });
+  tstrip.addEventListener('pointerdown', function(e){ if (on()) { e.preventDefault(); document.body.classList.add('peektop'); } });
+  strip.addEventListener('pointerenter', function(){ if (on()) document.body.classList.add('peek'); });
+  strip.addEventListener('pointerdown', function(e){ if (on()) { e.preventDefault(); document.body.classList.add('peek'); } });
+  document.addEventListener('pointermove', function(e){
+    if (!on()) return;
+    wake();
+    if (e.clientY <= 10) document.body.classList.add('peektop');
+    else if (document.body.classList.contains('peektop') && !topBusy() && e.clientY > top.getBoundingClientRect().bottom + 40) document.body.classList.remove('peektop');
+    if (e.clientY >= window.innerHeight - 12) { document.body.classList.add('peek'); return; }
+    if (document.body.classList.contains('peek') && !menusOpen()) {
+      var dockTop = dock.getBoundingClientRect().top;
+      if (e.clientY < dockTop - 40) document.body.classList.remove('peek');
+    }
+  });
+  // Trykk på tavla (f.eks. på berøringsskjerm) lukker verktøylinja igjen
+  document.getElementById('board').addEventListener('pointerdown', function(){ if (on() && !menusOpen()) document.body.classList.remove('peek'); if (on() && !topBusy()) document.body.classList.remove('peektop'); });
+  window.addEventListener('keydown', function(e){
+    if (!on() && e.key !== 'f' && e.key !== 'F') return;
+    var t = e.target;
+    if (!modal.hidden || e.ctrlKey || e.metaKey || e.altKey || (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))) return;
+    if (e.key === 'f' || e.key === 'F') { e.preventDefault(); setFocus(!on()); return; }
+    if (e.key === 'Escape') {
+      if (menusOpen() || document.querySelector('#layerMenu,#dlMenu,#annPop,#modPop') || (typeof annotOn !== 'undefined' && annotOn)) return;
+      setFocus(false); return;
+    }
+    if (e.key === 'ArrowRight') { e.preventDefault(); switchBoard(state.current + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); switchBoard(state.current - 1); }
+  }, true);
+  try { if (sessionStorage.getItem('kt-focus') === '1') { told = true; setFocus(true); } } catch(e) {}
+})();
 function applyGeom(list){
   list.forEach(function(g){
     var w = g.w, el = widgetEls[w.id]; if (!el) return;
