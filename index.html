@@ -357,6 +357,15 @@ background:var(--note-bg);border-color:transparent;border-radius:4px;box-shadow:
 @container (max-width:460px){ .t-groups > .row:first-child .lb{display:none} }
 @container (max-width:300px){ .t-groups > .row:first-child select{max-width:90px} .t-groups .g-n{width:46px} }
 .dc-ctrl{overflow:hidden;max-width:100%}
+.dc-modbtn{display:none;flex-shrink:0;font-weight:700;min-width:30px}
+@container (max-width:330px){ .dc-modbtn{display:inline-block} }
+@container (max-height:190px){ .dc-modbtn{display:inline-block} }
+#modPop{position:fixed;z-index:4600;--ink:#1d2433;--line:rgba(29,36,51,.45);--accent:#2f4a3a;color:#1d2433;text-shadow:none;background:#fbf8f1;border-radius:10px;border-top:5px solid #6b4426;box-shadow:0 10px 26px rgba(0,0,0,.45);padding:6px;min-width:220px;display:flex;flex-direction:column;gap:6px}
+#modPop .mp-row{display:flex;gap:6px;align-items:center;justify-content:center}
+#modPop .mp-row[hidden]{display:none}
+#modPop .mp-in{width:72px;font-size:20px;text-align:center;padding:4px;border:1px solid #c9bfae;border-radius:8px;background:#fff;color:#1d2433}
+#modPop .mp-m,#modPop .mp-p{font-size:20px;min-width:42px}
+#modPop .btn.primary{background:#2f4a3a;color:#fff;border-color:#2f4a3a}
 @container (max-width:330px){ .dc-modw{display:none} .dc-x{display:none} .widget input.dc-n{width:40px} }
 @container (max-width:250px){ .dc-cnt .dc-minus,.dc-cnt .dc-plus{display:none} }
 @container (max-width:420px){.em-kind{display:none}}
@@ -1867,6 +1876,7 @@ var TYPES = {
           '<span class="dc-cnt"><button class="btn sm dc-minus" title="Færre">−</button><input type="number" class="dc-n" min="1" max="100" title="Antall terninger (1–100)"><span class="dc-x">×</span><button class="btn sm dc-plus" title="Flere">+</button></span>' +
           '<button class="btn primary dc-roll" title="Kast"><span class="bl">Kast</span><span class="ic">🎲</span></button>' +
           '<span class="dc-modw" title="Legg til eller trekk fra (modifikator)">± <input type="number" class="dc-mod" min="-99" max="99"><button class="tt dc-modmode" title="Velg om modifikatoren legges til summen eller til hvert kast"></button></span>' +
+          '<button class="tt dc-modbtn" title="Modifikator – legg til eller trekk fra"></button>' +
         '</div>' +
         '<div class="dc-hist"></div>';
       var q = function(x){ return body.querySelector(x); };
@@ -1919,6 +1929,8 @@ var TYPES = {
         q('.dc-modw').style.visibility = d.die === 'coin' ? 'hidden' : '';
         var mm = q('.dc-modmode'); mm.textContent = d.modEach ? 'på hvert kast' : 'på summen'; mm.classList.toggle('on', !!d.modEach);
         mm.hidden = d.count < 2;
+        var mb = q('.dc-modbtn'); mb.textContent = d.mod ? (d.mod > 0 ? '+' : '−') + Math.abs(d.mod) + (d.modEach && d.count > 1 ? ' hver' : '') : '±';
+        mb.classList.toggle('on', !!d.mod); mb.style.visibility = d.die === 'coin' ? 'hidden' : '';
         drawDice(d.last, false); showSum(); showHist();
       }
       function roll(){
@@ -1948,6 +1960,7 @@ var TYPES = {
       nIn.onchange = function(){ d.count = Math.max(1, Math.min(MAX_DICE, parseInt(nIn.value, 10) || 1)); d.last = []; update(); save(); };
       nIn.addEventListener('keydown', function(e){ if (e.key === 'Enter') { nIn.blur(); } e.stopPropagation(); });
       q('.dc-modmode').onclick = function(){ d.modEach = !d.modEach; update(); save(); };
+      q('.dc-modbtn').onclick = function(e){ e.stopPropagation(); openModPop(this, d, function(){ update(); save(); }); };
       modIn.onchange = function(){ d.mod = Math.max(-99, Math.min(99, parseInt(modIn.value, 10) || 0)); update(); save(); };
       modIn.addEventListener('keydown', function(e){ e.stopPropagation(); });
       q('.dc-roll').onclick = roll;
@@ -2242,6 +2255,42 @@ var TYPES = {
 };
 
 /* ---------- Terninger ---------- */
+// Liten meny for modifikatoren, brukes når terningvinduet er for lite til å vise feltet
+var modPop = null;
+function closeModPop(){ if (modPop) { modPop.remove(); modPop = null; } }
+function openModPop(anchor, d, changed){
+  if (modPop) { closeModPop(); return; }
+  closeDlMenu(); closeLayerMenu();
+  modPop = document.createElement('div'); modPop.id = 'modPop'; modPop.className = 'popmenu';
+  modPop.innerHTML = '<div class="lm-head">Modifikator – legg til eller trekk fra</div>' +
+    '<div class="mp-row"><button class="btn mp-m" title="Trekk fra 1">−</button><input type="number" class="mp-in" min="-99" max="99"><button class="btn mp-p" title="Legg til 1">+</button></div>' +
+    '<div class="mp-row mp-mode"><button class="btn sm" data-each="0">på summen</button><button class="btn sm" data-each="1">på hvert kast</button></div>' +
+    '<button class="lm-item mp-zero">↺ Ingen modifikator</button>';
+  var inp = modPop.querySelector('.mp-in');
+  function sync(){
+    if (document.activeElement !== inp) inp.value = d.mod || 0;
+    modPop.querySelector('.mp-mode').hidden = d.count < 2;
+    modPop.querySelectorAll('[data-each]').forEach(function(b){ b.classList.toggle('primary', (b.getAttribute('data-each') === '1') === !!d.modEach); });
+  }
+  function set(v){ d.mod = Math.max(-99, Math.min(99, v | 0)); sync(); changed(); }
+  modPop.querySelector('.mp-m').onclick = function(){ inp.blur(); set((d.mod || 0) - 1); };
+  modPop.querySelector('.mp-p').onclick = function(){ inp.blur(); set((d.mod || 0) + 1); };
+  modPop.querySelector('.mp-zero').onclick = function(){ inp.blur(); set(0); closeModPop(); };
+  inp.addEventListener('input', function(){ if (inp.value !== '' && inp.value !== '-') set(parseInt(inp.value, 10) || 0); });
+  inp.addEventListener('blur', function(){ inp.value = d.mod || 0; });
+  inp.addEventListener('keydown', function(e){ e.stopPropagation(); if (e.key === 'Enter' || e.key === 'Escape') closeModPop(); });
+  modPop.querySelectorAll('[data-each]').forEach(function(b){ b.onclick = function(){ d.modEach = b.getAttribute('data-each') === '1'; sync(); changed(); }; });
+  sync();
+  document.body.appendChild(modPop);
+  var r = anchor.getBoundingClientRect();
+  var left = Math.max(6, Math.min(window.innerWidth - modPop.offsetWidth - 6, r.right - modPop.offsetWidth));
+  var top = r.top - modPop.offsetHeight - 6; if (top < 6) top = r.bottom + 6;
+  modPop.style.left = left + 'px'; modPop.style.top = top + 'px';
+  inp.focus(); inp.select();
+}
+document.addEventListener('pointerdown', function(e){ if (modPop && !modPop.contains(e.target) && !(e.target.closest && e.target.closest('.dc-modbtn'))) closeModPop(); }, true);
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeModPop(); });
+
 var DICE_TYPES = [4, 6, 8, 10, 12, 20, 100], MAX_DICE = 100;
 function rnd(n){   // rettferdig tilfeldig tall 1..n
   try {
@@ -2996,7 +3045,7 @@ function buildStandaloneHtml(){
   var clone = document.documentElement.cloneNode(true);
   Array.prototype.slice.call(clone.querySelectorAll('#board .widget')).forEach(function(n){ n.remove(); });
   var dr = clone.querySelector('#dockRow'); if (dr) dr.innerHTML = '';
-  Array.prototype.slice.call(clone.querySelectorAll('#picker,#tplMenu,#layerMenu,#dockMenu,#dlMenu,#annPop,#annotBar,.drag-ghost')).forEach(function(n){ n.remove(); });
+  Array.prototype.slice.call(clone.querySelectorAll('#picker,#tplMenu,#layerMenu,#dockMenu,#dlMenu,#annPop,#modPop,#annotBar,.drag-ghost')).forEach(function(n){ n.remove(); });
   var m = clone.querySelector('#modal'); m.innerHTML = ''; m.setAttribute('hidden', '');
   var t = clone.querySelector('#toast'); t.className = ''; t.textContent = '';
   var old = clone.querySelector('#initial-state'); if (old) old.remove();
