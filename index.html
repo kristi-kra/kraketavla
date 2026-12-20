@@ -30,7 +30,7 @@ html,body{margin:0;height:100%;font-family:var(--num-font);color:#1d2433}
 .pgd.on{background:#f4e9d8;color:#3a2514;border:1.5px solid #f4e9d8}
 .widget.anim{transition:left .35s ease,top .35s ease,width .35s ease,height .35s ease}
 .tb{white-space:nowrap}
-@media (max-width:1560px){#topbar .tl.t2{display:none}}
+@media (max-width:1440px){#topbar .tl.t2{display:none}}
 @media (max-width:1100px){#topbar .tl{display:none}}
 #topbar{flex-wrap:nowrap;overflow-x:auto}
 @media (max-width:880px){#topbar{flex-wrap:wrap}}
@@ -705,7 +705,6 @@ body.dragging iframe{pointer-events:none}
     <button class="tb" id="bBg" title="Bakgrunnsfarge">🎨<span class="tl t2"> Bakgrunn</span></button>
     <button class="tb" id="bTpl" title="Ferdige oppsett for tavla">🧩<span class="tl"> Maler</span> ▾</button>
     <button class="tb" id="bTidy" title="Sett alle vinduene ryddig ved siden av hverandre">🧹<span class="tl t2"> Rydd</span></button>
-    <button class="tb" id="bLib" title="Bibliotek: tekster, tegninger og matteark du har lagret eller lukket">📚<span class="tl t2"> Bibliotek</span></button>
     <span class="sep"></span>
     <button class="tb" id="bTab" title="Åpne i egen fane (anbefalt i klasserommet)">↗<span class="tl t2"> Ny fane</span></button>
     <button class="tb" id="bFocus" title="Bare tavla – skjul topp- og bunnlinja og bruk hele flaten (hurtigtast F)">⛶<span class="tl t2"> Bare tavla</span></button>
@@ -3517,7 +3516,7 @@ function createWidgetEl(w){
     e.stopPropagation();
     if (!libHasContent(w)) { toast(w.type === 'image' ? 'Legg inn et bilde først' : w.type === 'tracker' ? 'Legg til noen i turrekkefølgen først' : 'Vinduet er tomt – skriv, tegn eller regn noe først'); return; }
     var it = libAdd(w, true);
-    if (it) { toast(it.updated ? '📚 Den lagrede versjonen i biblioteket er oppdatert' : '📚 Lagret i biblioteket – hent det fram igjen under 📚 Bibliotek i topplinja', 3500); libBtn.classList.add('saved'); setTimeout(function(){ libBtn.classList.remove('saved'); }, 900); }
+    if (it) { toast(it.updated ? '📚 Den lagrede versjonen i biblioteket er oppdatert' : '📚 Lagret i biblioteket – hent det fram igjen under 📚 Bibliotek nederst', 3500); libBtn.classList.add('saved'); setTimeout(function(){ libBtn.classList.remove('saved'); }, 900); }
   };
   el.querySelector('.w-close').onclick = function(){
     if (runtime[w.id]) runtime[w.id]();
@@ -4920,6 +4919,10 @@ window.addEventListener('resize', closeDockMenu);
   b.innerHTML = '<span class="i">🐦‍⬛</span><span class="l">Symboler</span>';
   b.onclick = function(){ closeDockMenu(); togglePicker(); };
   dock.appendChild(b);
+  var lb = document.createElement('button'); lb.className = 'dk'; lb.id = 'bLib'; lb.title = 'Bibliotek: hent fram tekster, tegninger, matteark, bilder og turrekkefølger du har lagret';
+  lb.innerHTML = '<span class="i">📚</span><span class="l">Bibliotek</span>';
+  lb.onclick = function(){ closeDockMenu(); openLibrary(); };
+  dock.appendChild(lb);
   var sep = document.createElement('span'); sep.className = 'dk-sep'; dock.appendChild(sep);
   var a = document.createElement('button'); a.className = 'dk'; a.id = 'bAnnot'; a.title = 'Tegn oppå alle vinduene (hurtigtast D)';
   a.onclick = function(){ closeDockMenu(); setAnnot(!annotOn); };
@@ -4945,7 +4948,6 @@ window.addEventListener('resize', closeDockMenu);
   });
 })();
 document.getElementById('bSave').onclick = saveFile;
-document.getElementById('bLib').onclick = openLibrary;
 /* ---------- Bare tavla ---------- */
 (function(){
   var btn = document.getElementById('bFocus'), exitBtn = document.getElementById('focusExit'), strip = document.getElementById('peekStrip'), dock = document.getElementById('dock');
