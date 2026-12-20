@@ -66,11 +66,18 @@ background:linear-gradient(var(--fill),var(--fill)),var(--board-color);border:2p
 .w-hidehead:hover{background:var(--fill2);opacity:1}
 .w-grip{display:none;font-size:15px;color:var(--ink);padding:0 4px 0 2px;cursor:move}
 /* Skjult tittellinje: innholdet fyller vinduet, en liten knapperad vises ved musepeker */
-.widget.nohead .w-head{position:absolute;top:5px;left:14px;right:auto;z-index:6;padding:1px 3px;border:1px solid var(--line);border-radius:9px;background:var(--board-color);opacity:0;transition:opacity .15s;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.widget.nohead .w-head{position:absolute;top:0;left:0;right:auto;z-index:6;padding:0;gap:0;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:var(--wr,12px) 0 9px 0;background:var(--board-color);opacity:.45;transition:opacity .15s;box-shadow:2px 2px 6px rgba(0,0,0,.3);height:auto;min-height:0;opacity:0}
+.w-more{display:none}
+.widget.nohead .w-more{display:inline-flex;align-items:center;justify-content:center;width:16px;height:22px;padding:0;margin:0;border:0;background:none;color:var(--ink);font-size:12px;line-height:1;cursor:pointer;opacity:.8;border-radius:0 0 9px 0}
+.widget.nohead .w-more:hover{opacity:1;background:rgba(255,255,255,.1)}
+.widget.nohead .w-btns{display:none}
+.widget.nohead.headopen .w-btns{display:inline-flex;padding-right:3px}
+.widget.nohead.headopen .w-more{border-radius:0}
+.widget.nohead .w-resize.tl{display:none}
 .widget.nohead .w-title{display:none}
-.widget.nohead .w-grip{display:inline-block}
-.widget.nohead:hover .w-head,.widget.nohead:focus-within .w-head{opacity:1}
-@media (hover:none){.widget.nohead .w-head{opacity:.55}}
+.widget.nohead .w-grip{display:inline-flex;align-items:center;height:22px;padding:0 1px 0 6px}
+.widget.nohead:hover .w-head,.widget.nohead:focus-within .w-head,.widget.nohead.headopen .w-head{opacity:1}
+@media (hover:none){.widget.nohead .w-head{opacity:.7}}
 
 .w-layer{border:none;background:transparent;color:var(--ink-soft);font-size:15px;line-height:1;cursor:pointer;border-radius:6px;width:26px;height:28px;opacity:.75}
 .w-layer:hover{background:var(--fill2);opacity:1}
@@ -2476,7 +2483,7 @@ function createWidgetEl(w){
     el.innerHTML = '<button class="w-layer" title="Lag og kopi – flytt foran/bak eller lag en kopi" aria-label="Lag og kopi">⧉</button><button class="w-close" title="Fjern" aria-label="Fjern">×</button><div class="w-body t-' + w.type + '"></div>' + HANDLES;
   } else {
     el.className = 'widget';
-    el.innerHTML = '<div class="w-head"><span class="w-grip" title="Dra for å flytte">⠿</span><span class="w-title"></span><span class="w-btns"><button class="w-hidehead" aria-label="Skjul eller vis tittellinjen"></button><button class="w-layer" title="Lag og kopi – flytt foran/bak eller lag en kopi" aria-label="Lag og kopi">⧉</button><button class="w-close" title="Fjern" aria-label="Fjern">×</button></span></div><div class="w-body t-' + w.type + '"></div>' + HANDLES;
+    el.innerHTML = '<div class="w-head"><span class="w-grip" title="Dra for å flytte">⠿</span><span class="w-title"></span><button class="w-more" title="Flere valg" aria-label="Flere valg">›</button><span class="w-btns"><button class="w-hidehead" aria-label="Skjul eller vis tittellinjen"></button><button class="w-layer" title="Lag og kopi – flytt foran/bak eller lag en kopi" aria-label="Lag og kopi">⧉</button><button class="w-close" title="Fjern" aria-label="Fjern">×</button></span></div><div class="w-body t-' + w.type + '"></div>' + HANDLES;
     el.querySelector('.w-title').textContent = w.title || T.title;
     el.querySelector('.w-title').title = 'Dobbeltklikk for å gi vinduet nytt navn';
   }
@@ -2493,8 +2500,15 @@ function createWidgetEl(w){
     if (T.bare) el.classList.add('sel');
   });
   var hhBtn = el.querySelector('.w-hidehead');
+  var moreBtn = el.querySelector('.w-more');
+  function setOpen(o){ el.classList.toggle('headopen', o); if (moreBtn) { moreBtn.textContent = o ? '‹' : '›'; moreBtn.title = o ? 'Skjul valg' : 'Flere valg'; } }
+  if (moreBtn) {
+    moreBtn.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
+    moreBtn.onclick = function(e){ e.stopPropagation(); setOpen(!el.classList.contains('headopen')); moreBtn.blur(); };
+    el.addEventListener('mouseleave', function(){ if (!layerMenu) setOpen(false); });
+  }
   function applyHead(){
-    el.classList.toggle('nohead', !!w.hideHead);
+    el.classList.toggle('nohead', !!w.hideHead); setOpen(false);
     if (hhBtn) { hhBtn.textContent = w.hideHead ? '▾' : '▴'; hhBtn.title = w.hideHead ? 'Vis tittellinjen igjen' : 'Skjul tittellinjen – innholdet fyller hele vinduet'; }
   }
   if (hhBtn) {
