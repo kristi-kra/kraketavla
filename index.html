@@ -443,6 +443,13 @@ body.dragging iframe{pointer-events:none}
 .im-empty .im-ic{font-size:34px;text-shadow:none}
 .im-note{font-size:12px;line-height:1.4;color:var(--ink-soft);max-width:360px;margin:2px 0 0}
 .im-empty.over{background:var(--fill2)}
+.im-or{margin-top:4px}
+.im-link{display:flex;gap:6px;width:100%;max-width:380px}
+.im-url{flex:1;min-width:0;font-family:var(--num-font);font-size:13px;padding:6px 9px;border-radius:8px;border:1.5px solid var(--line);background:var(--fill2);color:var(--ink);outline:none}
+.im-url:focus{border-color:var(--accent)}
+.im-err{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:14px;color:var(--ink);font-size:14px;line-height:1.4}
+.im-err[hidden]{display:none}
+.im-img[hidden]{display:none}
 .im-tools{position:absolute;left:0;right:0;bottom:6px;display:flex;gap:4px;justify-content:center;align-items:center;opacity:0;transition:opacity .15s}
 .widget:hover .im-tools{opacity:1}
 .im-size{font-size:11px;color:var(--ink);background:var(--board-color);border-radius:6px;padding:2px 6px;text-shadow:none}
@@ -1784,24 +1791,63 @@ var TYPES = {
 
   image: {
     title:'Bilde', icon:'🖼️', size:[440,330], min:[160,120],
-    init:function(){ return {img:'', kb:0, fit:'contain', zoom:1, px:0, py:0}; },
+    init:function(){ return {img:'', url:'', kb:0, fit:'contain', zoom:1, px:0, py:0}; },
     render:function(body, w){
       body.classList.add('t-image');
       body.innerHTML =
         '<div class="im-empty"><div class="im-ic">🖼️</div><button class="btn primary im-pick">Velg bilde</button><div class="small muted">eller dra et bilde hit</div>' +
-        '<p class="im-note">ℹ️ <b>Begrenset størrelse:</b> Bildet krympes automatisk til maks 1600 piksler og lagres inne i tavlefilen, vanligvis 150–400 kB per bilde. Bilder over 15 MB kan ikke lastes opp. ' +
-        'Bruk gjerne få bilder per tavle – nettleseren husker bare ca. 5 MB til fanen lukkes, men «Lagre fil» tar alltid vare på alt.</p></div>' +
-        '<div class="im-stage"><img class="im-img" alt="" draggable="false"></div>' +
-        '<div class="im-tools"><button class="tt im-zout" title="Zoom ut">−</button><span class="im-zl">100 %</span><button class="tt im-zin" title="Zoom inn">+</button><button class="tt im-zreset" title="Vis hele bildet">↺</button><span class="tt-sep"></span><button class="tt im-change">Bytt bilde</button><button class="tt im-fit">Fyll</button><span class="im-size"></span></div>' +
+        '<div class="im-or small muted">– eller vis et bilde fra en lenke, i full oppløsning –</div>' +
+        '<div class="im-link"><input class="im-url" type="url" spellcheck="false" placeholder="Lim inn bildelenke (https://…)"><button class="btn im-go">Vis</button></div>' +
+        '<button class="btn sm im-cancel" hidden>Avbryt</button>' +
+        '<p class="im-note">ℹ️ <b>Opplastet bilde:</b> krympes til maks 1600 piksler og lagres inne i tavlefilen (vanligvis 150–400 kB). Bilder over 15 MB kan ikke lastes opp. ' +
+        '<b>Bilde fra lenke:</b> vises i full oppløsning og tar nesten ingen plass i tavlefilen, men krever nett og at bildet fortsatt ligger på nettsiden. ' +
+        'Google Disk-lenker gjøres om automatisk – bildet må være delt med dem som ser tavla. Ikke bruk lenker til bilder av elever på åpne nettsider.</p></div>' +
+        '<div class="im-stage"><img class="im-img" alt="" draggable="false"><div class="im-err" hidden><div>⚠️ Bildet kunne ikke hentes fra lenken.</div><div class="small">Sjekk at lenken går rett til et bilde, at det er delt, og at du er på nett. Noen nettsider tillater ikke at bildene vises andre steder.</div><button class="btn sm im-retry">Prøv en annen lenke</button></div></div>' +
+        '<div class="im-tools"><button class="tt im-zout" title="Zoom ut">−</button><span class="im-zl">100 %</span><button class="tt im-zin" title="Zoom inn">+</button><button class="tt im-zreset" title="Vis hele bildet">↺</button><span class="tt-sep"></span><button class="tt im-change" title="Last opp et annet bilde">Bytt bilde</button><button class="tt im-relink" title="Vis et bilde fra en lenke i stedet">🔗</button><button class="tt im-fit">Fyll</button><span class="im-size"></span></div>' +
         '<input type="file" accept="image/*" class="im-file" hidden>';
       var q = function(x){ return body.querySelector(x); };
       var empty = q('.im-empty'), img = q('.im-img'), tools = q('.im-tools'), file = q('.im-file');
       if (!(typeof w.data.img === 'string' && IMG_DATA_RE.test(w.data.img))) w.data.img = '';
+      if (!(typeof w.data.url === 'string' && IMG_URL_RE.test(w.data.url))) w.data.url = '';
+      if (w.data.img) w.data.url = '';
+      var changing = false, errBox = q('.im-err'), urlIn = q('.im-url');
+      function src(){ return w.data.img || w.data.url; }
       function show(){
-        var has = !!w.data.img;
+        var has = !!src() && !changing;
         empty.hidden = has; stageEl.hidden = !has; tools.hidden = !has;
-        if (has) { img.src = w.data.img; img.style.objectFit = w.data.fit === 'cover' ? 'cover' : 'contain'; q('.im-fit').textContent = w.data.fit === 'cover' ? 'Tilpass' : 'Fyll'; q('.im-size').textContent = (Number(w.data.kb) || Math.round(w.data.img.length*0.75/1024)) + ' kB'; applyZoom(); }
+        q('.im-cancel').hidden = !(changing && src());
+        if (!has) return;
+        if (img.getAttribute('data-src') !== src()) {
+          errBox.hidden = true; img.hidden = false;
+          img.setAttribute('data-src', src());
+          img.referrerPolicy = 'no-referrer';
+          img.src = src();
+        }
+        img.style.objectFit = w.data.fit === 'cover' ? 'cover' : 'contain';
+        q('.im-fit').textContent = w.data.fit === 'cover' ? 'Tilpass' : 'Fyll';
+        sizeLabel(); applyZoom();
       }
+      function sizeLabel(){
+        if (w.data.img) q('.im-size').textContent = (Number(w.data.kb) || Math.round(w.data.img.length*0.75/1024)) + ' kB';
+        else q('.im-size').textContent = '🔗 ' + (img.naturalWidth ? img.naturalWidth + '×' + img.naturalHeight + ' px' : 'lenke');
+        q('.im-size').title = w.data.url ? w.data.url : '';
+      }
+      img.addEventListener('load', function(){ errBox.hidden = true; img.hidden = false; sizeLabel(); });
+      img.addEventListener('error', function(){ if (!w.data.url) return; img.hidden = true; errBox.hidden = false; sizeLabel(); });
+      function useLink(){
+        var u = normImageUrl(urlIn.value);
+        if (!u) { toast('Lim inn en lenke som starter med https://'); urlIn.focus(); return; }
+        w.data.url = u; w.data.img = ''; w.data.kb = 0; w.data.zoom = 1; w.data.px = 0; w.data.py = 0;
+        changing = false; show(); save();
+      }
+      q('.im-go').onclick = useLink;
+      urlIn.addEventListener('keydown', function(e){ e.stopPropagation(); if (e.key === 'Enter') useLink(); if (e.key === 'Escape' && src()) { changing = false; show(); } });
+      urlIn.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
+      q('.im-cancel').onclick = function(){ changing = false; show(); };
+      function relink(){ changing = true; urlIn.value = w.data.url || ''; show(); setTimeout(function(){ urlIn.focus(); urlIn.select(); }, 0); }
+      q('.im-relink').onclick = relink;
+      q('.im-retry').onclick = relink;
+      errBox.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
       // ---- zoom og panorering ----
       var stageEl = q('.im-stage');
       function zs(){ var z = Number(w.data.zoom); return (z >= 1 && z <= 10) ? z : 1; }
@@ -1828,14 +1874,14 @@ var TYPES = {
       }
       var zSaveT = null;
       stageEl.addEventListener('wheel', function(e){
-        if (!w.data.img) return;
+        if (!src() || img.hidden) return;
         e.preventDefault();
         var p = local(e), f = Math.exp(-e.deltaY * (e.deltaMode === 1 ? 0.05 : 0.0018));
         zoomAt(zs() * f, p.x, p.y);
       }, {passive:false});
       var ptrs = {}, panStart = null, pinch = null;
       stageEl.addEventListener('pointerdown', function(e){
-        if (!w.data.img) return;
+        if (!src() || img.hidden) return;
         e.stopPropagation();
         e.preventDefault();   // hindrer at nettleseren markerer tekst eller drar bildet ut som fil
         ptrs[e.pointerId] = local(e);
@@ -1861,20 +1907,27 @@ var TYPES = {
       stageEl.addEventListener('pointerup', ptrUp); stageEl.addEventListener('pointercancel', ptrUp); stageEl.addEventListener('lostpointercapture', ptrUp);
       stageEl.addEventListener('dragstart', function(e){ e.preventDefault(); });
       img.addEventListener('dragstart', function(e){ e.preventDefault(); });
-      stageEl.addEventListener('dblclick', function(e){ if (!w.data.img) return; var p = local(e); if (zs() > 1.05) { w.data.zoom = 1; applyZoom(); save(); } else zoomAt(2.5, p.x, p.y); });
+      stageEl.addEventListener('dblclick', function(e){ if (!src() || img.hidden) return; var p = local(e); if (zs() > 1.05) { w.data.zoom = 1; applyZoom(); save(); } else zoomAt(2.5, p.x, p.y); });
       q('.im-zin').onclick = function(){ zoomAt(zs()*1.4, 0.5, 0.5); };
       q('.im-zout').onclick = function(){ zoomAt(zs()/1.4, 0.5, 0.5); };
       q('.im-zreset').onclick = function(){ w.data.zoom = 1; applyZoom(); save(); };
       q('.im-tools').addEventListener('pointerdown', function(e){ e.stopPropagation(); });
       var imRo = window.ResizeObserver ? new ResizeObserver(applyZoom) : null; if (imRo) imRo.observe(stageEl);
-      function take(f){ processImage(f, function(url, kb){ w.data.img = url; w.data.kb = kb; w.data.zoom = 1; w.data.px = 0; w.data.py = 0; show(); save(); toast('Bildet er lagt inn (' + kb + ' kB)'); }); }
+      function take(f){ processImage(f, function(url, kb){ w.data.img = url; w.data.url = ''; w.data.kb = kb; w.data.zoom = 1; w.data.px = 0; w.data.py = 0; changing = false; show(); save(); toast('Bildet er lagt inn (' + kb + ' kB)'); }); }
       q('.im-pick').onclick = function(){ file.click(); };
       q('.im-change').onclick = function(){ file.click(); };
       q('.im-fit').onclick = function(){ w.data.fit = w.data.fit === 'cover' ? 'contain' : 'cover'; show(); save(); };
       file.onchange = function(){ take(file.files[0]); file.value = ''; };
       body.addEventListener('dragover', function(e){ e.preventDefault(); e.stopPropagation(); empty.classList.add('over'); });
       body.addEventListener('dragleave', function(){ empty.classList.remove('over'); });
-      body.addEventListener('drop', function(e){ e.preventDefault(); e.stopPropagation(); empty.classList.remove('over'); if (e.dataTransfer && e.dataTransfer.files.length) take(e.dataTransfer.files[0]); });
+      body.addEventListener('drop', function(e){
+        e.preventDefault(); e.stopPropagation(); empty.classList.remove('over');
+        var dt = e.dataTransfer; if (!dt) return;
+        if (dt.files.length) { take(dt.files[0]); return; }
+        var u = (dt.getData('text/uri-list') || dt.getData('text/plain') || '').split(/\s+/)[0];
+        if (u) { urlIn.value = u; useLink(); }
+      });
+      urlIn.addEventListener('paste', function(){ setTimeout(function(){ if (normImageUrl(urlIn.value)) useLink(); }, 0); });
       show();
       return function(){ if (imRo) imRo.disconnect(); };
     }
@@ -2569,6 +2622,20 @@ var PALETTE = ['#000000','#ffffff','#7f7f7f','#c3c3c3','#8b4513','#f1c27d','#e53
 
 /* ---------- Bilder ---------- */
 var IMG_DATA_RE = /^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+\/=]+$/;
+var IMG_URL_RE = /^https:\/\/[^\s"'<>\\]{3,2000}$/;
+// Gjør vanlige delingslenker om til en direkte bildelenke
+function normImageUrl(raw){
+  var u = String(raw || '').trim();
+  if (!u) return '';
+  u = u.replace(/ /g, '%20');
+  if (/^http:\/\//i.test(u)) u = 'https://' + u.slice(7);
+  if (!/^https:\/\//i.test(u)) { if (/^[\w-]+(\.[\w-]+)+\//.test(u)) u = 'https://' + u; else return ''; }
+  var m = u.match(/^https:\/\/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=|thumbnail\?(?:[^#]*&)?id=)([\w-]{10,})/i) ||
+          u.match(/^https:\/\/docs\.google\.com\/uc\?(?:[^#]*&)?id=([\w-]{10,})/i);
+  if (m) u = 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w4000';
+  if (/^https:\/\/(www\.)?dropbox\.com\//i.test(u)) u = u.replace(/([?&])dl=0\b/, '$1raw=1') + (/[?&](raw|dl)=/.test(u) ? '' : (u.indexOf('?') >= 0 ? '&' : '?') + 'raw=1');
+  return IMG_URL_RE.test(u) ? u : '';
+}
 var MAX_UPLOAD = 15*1024*1024, MAX_PX = 1600, STICKER_PX = 300, MAX_STICKERS = 40;
 function processImage(file, done, maxPx, maxPngChars){
   maxPx = maxPx || MAX_PX; maxPngChars = maxPngChars || 600000;
