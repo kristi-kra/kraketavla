@@ -696,6 +696,7 @@ body.dragging iframe{pointer-events:none}
 .lib-acts .on{background:#efe2c2}
 .lib-acts .danger{color:#b71c1c;border-color:#b71c1c}
 .lib-foot{margin-top:8px;text-align:right}
+.tpl-txt b .ico{display:inline-block;width:18px;height:18px;vertical-align:-4px;color:#3a2414;--ico-f:#3a2414}
 .lib-box h2 .ico{display:inline-block;width:26px;height:26px;vertical-align:-5px;color:#3a2414;--ico-f:#3a2414}
 .lib-filter .ico{display:inline-block;width:17px;height:17px;vertical-align:-3px;color:currentColor;--ico-f:currentColor}
 .lib-inl .ico{display:inline-block;width:16px;height:16px;vertical-align:-3px;color:#3a2414}
@@ -962,9 +963,17 @@ var ICO = {
 // Hvilket ikon hvert verktøy bruker
 var TYPE_ICO = {timer:'tid', stopwatch:'lommeur', clock:'peisur', namepicker:'hatt', groups:'grupper', dice:'terning', tracker:'tur', traffic:'lykt', symbols:'skilt',
   text:'rull', draw:'pensel', math:'passer', image:'bilde', embed:'globus'};
-function ico(name, cls){
+function icoInner(name){
   var g = ICO[name]; if (!g) return '';
-  g = g.replace(/"A"/g, '"var(--ico-a,#d9a84a)"').replace(/"R"/g, '"var(--ico-r,#b5432f)"').replace(/"F"/g, '"var(--ico-f,#1c1410)"');
+  return g.replace(/"A"/g, '"var(--ico-a,#d9a84a)"').replace(/"R"/g, '"var(--ico-r,#b5432f)"').replace(/"F"/g, '"var(--ico-f,#1c1410)"');
+}
+// Ikonet som en gruppe inne i en annen SVG (brukes i forhåndsvisningen av maler)
+function icoGroup(name, cx, cy, size, color){
+  var g = icoInner(name); if (!g) return '';
+  return '<g transform="translate(' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ') scale(' + (size / 54).toFixed(3) + ')" style="color:' + color + '" fill="none" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">' + g + '</g>';
+}
+function ico(name, cls){
+  var g = icoInner(name); if (!g) return '';
   return '<svg class="ico' + (cls ? ' ' + cls : '') + '" viewBox="-27 -27 54 54" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">' + g + '</g></svg>';
 }
 // Flere ikoner til knappene inne i verktøyene og Arbeidsmåte
@@ -1003,6 +1012,11 @@ Object.assign(ICO, {
   drape: '<path d="M0 -24 Q-16 -2 -16 8 A16 16 0 0 0 16 8 Q16 -2 0 -24 Z" fill="A" fill-opacity=".35"/><path d="M-7 8 Q-7 14 -1 16" stroke-width="2" opacity=".8"/>',
   pipette: '<path d="M10 -22 L22 -10 L16 -4 L4 -16 Z" fill="currentColor" fill-opacity=".2"/><path d="M8 -12 L-16 12 L-20 22 L-10 18 L14 -6"/><circle cx="-18" cy="24" r="1.6" fill="A" stroke="A"/>'
 });
+Object.assign(ICO, {
+  lapp: '<path d="M-20 -20 H20 V8 L8 20 H-20 Z" fill="A" fill-opacity=".45"/><path d="M20 8 H8 V20" fill="A" fill-opacity=".8"/><path d="M-12 -10 H10 M-12 -2 H6" stroke-width="2" opacity=".75"/>',
+  staffeli: '<rect x="-20" y="-22" width="40" height="28" rx="1.5" fill="currentColor" fill-opacity=".08"/><path d="M-12 -2 L-4 -12 L4 -6 L12 -16" stroke="A" stroke-width="2.6"/><path d="M-10 6 L-16 24 M10 6 L16 24 M0 6 V20"/>'
+});
+var TPL_ICO = {matte:'passer', tekst:'rull', tegning:'pensel', postit:'lapp', gruppe:'grupper', start:'klasserom', bilde:'bilde', innhold:'globus', video:'staffeli', stille:'stille'};
 var SYMBOL_ICO = {stille:'stille', hviske:'hviske', snakke:'snakke', alene:'alene', par:'par', gruppe:'grupper', hand:'hand', lytt:'lytt', pause:'pause'};
 // Emoji på knapper inne i verktøyene byttes automatisk mot de tegnede ikonene
 var EMO_ICO = {'🎲':'terning', '📍':'nal', '👥':'protokoll', '✏️':'blyant', '✏':'blyant', '🗑️':'soppel', '🗑':'soppel', '🔗':'lenke', '🧮':'kuleramme', '🖼️':'bilde',
@@ -4771,7 +4785,7 @@ function tplPreview(t){
     var x = 3 + it[1]*(W-6) + G/2, y = 3 + it[2]*(H-6) + G/2, w = it[3]*(W-6) - G, h = it[4]*(H-6) - G;
     var fill = (it[5] && it[5].bg && TPL_COLORS[it[5].bg]) || 'rgba(255,255,255,.12)';
     svg += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="2" fill="' + fill + '" stroke="rgba(255,255,255,.7)" stroke-width="1"/>';
-    if (!(it[5] && it[5].bg) && w > 12 && h > 10) svg += '<text x="' + (x + w/2).toFixed(1) + '" y="' + (y + h/2 + 3.5).toFixed(1) + '" font-size="' + Math.min(11, h*0.55).toFixed(1) + '" text-anchor="middle">' + TYPES[it[0]].icon + '</text>';
+    if (!(it[5] && it[5].bg) && w > 12 && h > 10) svg += TYPE_ICO[it[0]] ? icoGroup(TYPE_ICO[it[0]], x + w/2, y + h/2, Math.min(14, h*0.7, w*0.7), '#f1e4c8') : '';
   });
   return svg + '</svg>';
 }
@@ -4815,8 +4829,8 @@ function toggleTplMenu(){
   TEMPLATES.forEach(function(t){
     var b = document.createElement('button'); b.className = 'tpl-item';
     b.innerHTML = '<span class="tpl-prev">' + tplPreview(t) + '</span><span class="tpl-txt"><b></b><span></span></span>';
-    b.querySelector('b').textContent = t.icon + ' ' + t.name;
-    b.querySelector('.tpl-txt span').textContent = t.desc;
+    b.querySelector('b').innerHTML = (TPL_ICO[t.id] ? ico(TPL_ICO[t.id]) : '') + '<span></span>'; b.querySelector('b span').textContent = ' ' + t.name;
+    b.querySelector('.tpl-txt > span').textContent = t.desc;
     b.onclick = function(){ closeTplMenu(); useTemplate(t); };
     list.appendChild(b);
   });
