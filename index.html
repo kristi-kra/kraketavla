@@ -437,6 +437,8 @@ body.dragging iframe{pointer-events:none}
 #laserCan{z-index:51}
 #annotCan.drawing{pointer-events:auto;cursor:crosshair;touch-action:none}
 #annotBar{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:60;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;max-width:96%;background:#fbf8f1;border-radius:12px;border-top:5px solid #6b4426;box-shadow:0 8px 24px rgba(0,0,0,.45);padding:6px 8px}
+.ab-grip{cursor:move;font-size:18px;color:#6b4426;padding:0 4px 0 0;touch-action:none;-webkit-user-select:none;user-select:none;line-height:1}
+#annotBar.moving{opacity:.85;box-shadow:0 14px 32px rgba(0,0,0,.55)}
 .ab-title{font-family:var(--chalk-font);font-weight:700;font-size:13px;color:#1d2433;margin-right:4px;white-space:nowrap}
 .ab-b{min-width:30px;height:30px;border:1px solid #cfc6b4;background:#fff;border-radius:8px;cursor:pointer;font-size:15px;display:inline-flex;align-items:center;justify-content:center;color:#1d2433;padding:0 6px}
 .ab-b:hover{background:#eee7d8}
@@ -3875,11 +3877,22 @@ if (annotCan) {
   annotCan.addEventListener('pointermove', annotMove);
   annotCan.addEventListener('pointerup', annotUp); annotCan.addEventListener('pointercancel', annotUp);
 }
-var annotBar = null;
+var annotBar = null, annotBarPos = null;
+try { var _abp = JSON.parse(sessionStorage.getItem('kt-annotbar') || 'null'); if (_abp && isFinite(_abp.x) && isFinite(_abp.y)) annotBarPos = {x:Math.min(1, Math.max(0, _abp.x)), y:Math.min(1, Math.max(0, _abp.y))}; } catch(e) {}
+// Plasseringen lagres som andel av tavla, så linja havner på samme sted på alle skjermstørrelser
+function placeAnnotBar(){
+  if (!annotBar) return;
+  if (!annotBarPos) { annotBar.style.left = ''; annotBar.style.top = ''; annotBar.style.transform = ''; return; }
+  var maxX = Math.max(0, board.clientWidth - annotBar.offsetWidth), maxY = Math.max(0, board.clientHeight - annotBar.offsetHeight);
+  annotBar.style.transform = 'none';
+  annotBar.style.left = Math.round(annotBarPos.x * maxX) + 'px'; annotBar.style.top = Math.round(annotBarPos.y * maxY) + 'px';
+}
+window.addEventListener('resize', function(){ placeAnnotBar(); });
 function buildAnnotBar(){
   if (annotBar) annotBar.remove();
   annotBar = document.createElement('div'); annotBar.id = 'annotBar';
   annotBar.innerHTML =
+    '<span class="ab-grip" title="Dra for å flytte verktøylinja (dobbeltklikk: tilbake til toppen)">⠿</span>' +
     '<span class="ab-title">🖊️ Tegn over alt</span>' +
     [['pen','✏️','Penn'],['marker','🖍️','Tusj (gjennomsiktig)'],['laser','🔴','Laserpeker – forsvinner av seg selv'],['erase','🧽','Viskelær']].map(function(t){ return '<button class="ab-b" data-at="' + t[0] + '" title="' + t[2] + '">' + t[1] + '</button>'; }).join('') +
     '<span class="ab-sep"></span>' +
@@ -3891,6 +3904,26 @@ function buildAnnotBar(){
     '<button class="ab-done" title="Slå av tegning (D eller Esc) – tegningen blir liggende">✓ Ferdig</button>';
   board.appendChild(annotBar);
   annotBar.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
+  var grip = annotBar.querySelector('.ab-grip');
+  grip.addEventListener('pointerdown', function(e){
+    e.preventDefault(); e.stopPropagation();
+    var br = board.getBoundingClientRect(), r = annotBar.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
+    try { grip.setPointerCapture(e.pointerId); } catch(err) {}
+    annotBar.classList.add('moving');
+    function move(ev){
+      var maxX = Math.max(1, br.width - annotBar.offsetWidth), maxY = Math.max(1, br.height - annotBar.offsetHeight);
+      var x = Math.max(0, Math.min(maxX, ev.clientX - br.left - dx)), y = Math.max(0, Math.min(maxY, ev.clientY - br.top - dy));
+      annotBarPos = {x:x / maxX, y:y / maxY}; placeAnnotBar();
+    }
+    function up(){
+      annotBar.classList.remove('moving');
+      grip.removeEventListener('pointermove', move); grip.removeEventListener('pointerup', up); grip.removeEventListener('pointercancel', up);
+      try { sessionStorage.setItem('kt-annotbar', JSON.stringify(annotBarPos)); } catch(err) {}
+    }
+    grip.addEventListener('pointermove', move); grip.addEventListener('pointerup', up); grip.addEventListener('pointercancel', up);
+  });
+  grip.addEventListener('dblclick', function(){ annotBarPos = null; try { sessionStorage.removeItem('kt-annotbar'); } catch(err) {} placeAnnotBar(); });
+  placeAnnotBar();
   annotBar.querySelectorAll('[data-at]').forEach(function(b){ b.onclick = function(){ annotTool = b.getAttribute('data-at'); updateAnnotUI(); }; });
   annotBar.querySelectorAll('[data-ac]').forEach(function(b){ b.onclick = function(){ annotColor = b.getAttribute('data-ac'); if (annotTool === 'erase' || annotTool === 'laser') annotTool = 'pen'; updateAnnotUI(); }; });
   annotBar.querySelectorAll('[data-as]').forEach(function(b){ b.onclick = function(){ annotSize = Number(b.getAttribute('data-as')); updateAnnotUI(); }; });
@@ -3913,6 +3946,7 @@ function updateAnnotUI(){
   if (eye) { eye.hidden = !has; eye.innerHTML = '<span class="i">' + (annotHidden ? '🙈' : '👁') + '</span><span class="l">' + (annotHidden ? 'Vis tegning' : 'Skjul tegning') + '</span>'; eye.title = annotHidden ? 'Vis tegningen over tavla' : 'Skjul tegningen over tavla (den slettes ikke)'; }
   if (annotBar) {
     annotBar.hidden = !annotOn;
+    if (annotOn) placeAnnotBar();
     annotBar.querySelectorAll('[data-at]').forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-at') === annotTool); });
     annotBar.querySelectorAll('[data-ac]').forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-ac') === annotCurColor() && annotTool !== 'erase' && annotTool !== 'laser'); });
     annotBar.querySelectorAll('[data-as]').forEach(function(x){ x.classList.toggle('on', Number(x.getAttribute('data-as')) === annotSize); });
