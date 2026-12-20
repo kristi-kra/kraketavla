@@ -450,6 +450,57 @@ body.dragging iframe{pointer-events:none}
 .im-err{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:14px;color:var(--ink);font-size:14px;line-height:1.4}
 .im-err[hidden]{display:none}
 .im-img[hidden]{display:none}
+.im-pins{position:absolute;inset:0;pointer-events:none;z-index:2}
+.im-pins[hidden]{display:none}
+.im-stage.pinmode{cursor:crosshair}
+.im-stage{--ps:1}
+.pin{position:absolute;width:calc(40px * var(--ps));height:calc(42px * var(--ps));margin:calc(-21px * var(--ps)) 0 0 calc(-20px * var(--ps));pointer-events:auto;cursor:pointer;touch-action:none;filter:drop-shadow(0 0 1.2px #f6eedb) drop-shadow(0 2px 2px rgba(0,0,0,.55));transition:transform .1s}
+.pin:hover{transform:scale(1.12)}
+.pin.a-b{margin-top:calc(-41px * var(--ps))}
+.pin.dragging{cursor:grabbing;transform:scale(1.2)}
+.pin svg{width:100%;height:100%;display:block;overflow:visible}
+.pin-emoji{font-size:calc(30px * var(--ps));line-height:calc(42px * var(--ps));display:block;text-align:center;text-shadow:none}
+.pin-lab{position:absolute;left:calc(39px * var(--ps));font-size:calc(14px * max(0.75, var(--ps))) !important;top:50%;transform:translateY(-50%);white-space:nowrap;max-width:230px;overflow:hidden;text-overflow:ellipsis;font-size:14px;line-height:1.25;padding:3px 10px;pointer-events:none;text-shadow:none}
+.pin.a-b .pin-lab{top:32%}
+.pin-lab.old{font-family:Georgia,"Palatino Linotype","Book Antiqua",serif;font-style:italic;color:#3a2414;background:#f6eedb;border:1px solid #8a6a3a;border-radius:2px 12px 2px 12px}
+.pin-lab.new{font-family:var(--num-font);font-weight:600;color:#1d2433;background:#fff;border-radius:8px}
+.im-list{position:absolute;left:6px;top:6px;bottom:46px;width:min(240px,50%);background:rgba(246,238,219,.97);color:#3a2414;border-radius:8px;border:1px solid #8a6a3a;display:flex;flex-direction:column;overflow:hidden;z-index:3;text-shadow:none;cursor:default}
+.im-list[hidden]{display:none}
+.il-head{font-family:Georgia,serif;font-weight:700;font-size:14px;padding:5px 6px 5px 10px;border-bottom:1px solid #d3c19a;display:flex;justify-content:space-between;align-items:center}
+.il-x{border:0;background:none;font-size:18px;cursor:pointer;color:#3a2414;line-height:1}
+.il-items{flex:1;overflow:auto;padding:4px}
+.il-item{display:flex;gap:6px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:3px 6px;border-radius:6px;cursor:pointer;font-family:Georgia,serif;font-size:13px;color:inherit}
+.il-item:hover{background:rgba(138,106,58,.16)}
+.il-item .pi{width:22px;height:24px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center}
+.il-item svg{width:22px;height:24px}
+.im-psz{display:none;align-items:center;gap:2px}
+.im-tools.pinmode .im-psz{display:inline-flex}
+.im-ps{width:70px;accent-color:var(--accent)}
+.il-item .pin-emoji{font-size:17px!important;line-height:24px!important}.il-item .pin-emoji{font-size:17px;line-height:24px}
+.il-item .pt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.il-empty{font-size:12px;padding:8px;color:#6b4a2a;line-height:1.4}
+.il-foot{border-top:1px solid #d3c19a;padding:3px}
+.il-foot[hidden]{display:none}
+.il-clear{border:0;background:none;font:inherit;font-size:12px;color:#8a2a1b;cursor:pointer;padding:3px 6px}
+#pinPop{position:fixed;z-index:4600;--ink:#3a2414;--line:rgba(58,36,20,.5);--accent:#2f4a3a;color:#3a2414;text-shadow:none;background:#fbf6ea;border-radius:10px;border-top:5px solid #6b4426;box-shadow:0 10px 26px rgba(0,0,0,.45);padding:8px;width:300px;max-width:calc(100vw - 12px);display:flex;flex-direction:column;gap:7px}
+#pinPop .btn.primary{background:#2f4a3a;color:#fff;border-color:#2f4a3a}
+#pinPop .pp-tabs,#pinPop .pp-btns{display:flex;gap:6px;flex-wrap:wrap}
+#pinPop .pp-icons{display:grid;grid-template-columns:repeat(8,1fr);gap:2px}
+#pinPop .pp-ic{height:34px;padding:0;border:1.5px solid transparent;border-radius:6px;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#pinPop .pp-ic:hover{background:#efe2c2}
+#pinPop .pp-ic.on{border-color:#3a2414;background:#e9dbb8}
+#pinPop .pp-ic svg{width:28px;height:30px}
+#pinPop .pp-ic .pin-emoji{font-size:20px;line-height:30px}
+#pinPop .pp-cols{display:flex;gap:6px;flex-wrap:wrap}
+#pinPop .pp-cols[hidden]{display:none}
+#pinPop .pp-col{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #8a6a3a;cursor:pointer;padding:0}
+#pinPop .pp-col.on{box-shadow:0 0 0 2.5px #3a2414}
+#pinPop .pp-title,#pinPop .pp-text{font-family:Georgia,serif;font-size:15px;border:1px solid #c9bfae;border-radius:6px;padding:6px 8px;background:#fff;color:#3a2414}
+#pinPop .pp-text{min-height:64px;resize:vertical;font-size:14px}
+#pinPop .pv-title{font-family:Georgia,serif;font-size:20px;font-weight:700;padding:2px 4px}
+#pinPop .pv-text{font-family:Georgia,serif;font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere;padding:0 4px}
+#pinPop .pv-text[hidden]{display:none}
+#pinPop.pv-new .pv-title,#pinPop.pv-new .pv-text{font-family:var(--num-font)}
 .im-tools{position:absolute;left:0;right:0;bottom:6px;display:flex;gap:4px;justify-content:center;align-items:center;opacity:0;transition:opacity .15s}
 .widget:hover .im-tools{opacity:1}
 .im-size{font-size:11px;color:var(--ink);background:var(--board-color);border-radius:6px;padding:2px 6px;text-shadow:none}
@@ -1791,7 +1842,7 @@ var TYPES = {
 
   image: {
     title:'Bilde', icon:'🖼️', size:[440,330], min:[160,120],
-    init:function(){ return {img:'', url:'', kb:0, fit:'contain', zoom:1, px:0, py:0}; },
+    init:function(){ return {img:'', url:'', kb:0, fit:'contain', zoom:1, px:0, py:0, pins:[], pinLabels:'all', pinList:false, pinSize:1}; },
     render:function(body, w){
       body.classList.add('t-image');
       body.innerHTML =
@@ -1802,14 +1853,16 @@ var TYPES = {
         '<p class="im-note">ℹ️ <b>Opplastet bilde:</b> krympes til maks 1600 piksler og lagres inne i tavlefilen (vanligvis 150–400 kB). Bilder over 15 MB kan ikke lastes opp. ' +
         '<b>Bilde fra lenke:</b> vises i full oppløsning og tar nesten ingen plass i tavlefilen, men krever nett og at bildet fortsatt ligger på nettsiden. ' +
         'Google Disk-lenker gjøres om automatisk – bildet må være delt med dem som ser tavla. Ikke bruk lenker til bilder av elever på åpne nettsider.</p></div>' +
-        '<div class="im-stage"><img class="im-img" alt="" draggable="false"><div class="im-err" hidden><div>⚠️ Bildet kunne ikke hentes fra lenken.</div><div class="small">Sjekk at lenken går rett til et bilde, at det er delt, og at du er på nett. Noen nettsider tillater ikke at bildene vises andre steder.</div><button class="btn sm im-retry">Prøv en annen lenke</button></div></div>' +
-        '<div class="im-tools"><button class="tt im-zout" title="Zoom ut">−</button><span class="im-zl">100 %</span><button class="tt im-zin" title="Zoom inn">+</button><button class="tt im-zreset" title="Vis hele bildet">↺</button><span class="tt-sep"></span><button class="tt im-change" title="Last opp et annet bilde">Bytt bilde</button><button class="tt im-relink" title="Vis et bilde fra en lenke i stedet">🔗</button><button class="tt im-fit">Fyll</button><span class="im-size"></span></div>' +
+        '<div class="im-stage"><img class="im-img" alt="" draggable="false"><div class="im-pins"></div><div class="im-list" hidden><div class="il-head"><span>📍 Pins</span><button class="il-x" title="Lukk lista">×</button></div><div class="il-items"></div><div class="il-foot"><button class="il-clear">🗑 Fjern alle pins</button></div></div><div class="im-err" hidden><div>⚠️ Bildet kunne ikke hentes fra lenken.</div><div class="small">Sjekk at lenken går rett til et bilde, at det er delt, og at du er på nett. Noen nettsider tillater ikke at bildene vises andre steder.</div><button class="btn sm im-retry">Prøv en annen lenke</button></div></div>' +
+        '<div class="im-tools"><button class="tt im-zout" title="Zoom ut">−</button><span class="im-zl">100 %</span><button class="tt im-zin" title="Zoom inn">+</button><button class="tt im-zreset" title="Vis hele bildet">↺</button><span class="tt-sep"></span><button class="tt im-change" title="Last opp et annet bilde">Bytt bilde</button><button class="tt im-relink" title="Vis et bilde fra en lenke i stedet">🔗</button><button class="tt im-fit">Fyll</button><span class="tt-sep"></span><button class="tt im-pinmode" title="Pin-modus: klikk på bildet for å sette en pin">📍</button><button class="tt im-labels" title="Vis eller skjul navnene ved pinsene">🏷</button><button class="tt im-listbtn" title="Liste over alle pins – klikk for å zoome dit">☰</button><span class="im-psz" title="Størrelse på pinsene"><button class="tt im-ps-m" title="Mindre pins">−</button><input type="range" class="im-ps" min="0.4" max="2" step="0.1" aria-label="Størrelse på pinsene"><button class="tt im-ps-p" title="Større pins">+</button></span><span class="im-size"></span></div>' +
         '<input type="file" accept="image/*" class="im-file" hidden>';
       var q = function(x){ return body.querySelector(x); };
       var empty = q('.im-empty'), img = q('.im-img'), tools = q('.im-tools'), file = q('.im-file');
       if (!(typeof w.data.img === 'string' && IMG_DATA_RE.test(w.data.img))) w.data.img = '';
       if (!(typeof w.data.url === 'string' && IMG_URL_RE.test(w.data.url))) w.data.url = '';
       if (w.data.img) w.data.url = '';
+      w.data.pinSize = Math.max(0.4, Math.min(2, Number(w.data.pinSize) || 1));
+      w.data.pins = normPins(w.data.pins); w.data.pinLabels = w.data.pinLabels === 'click' ? 'click' : 'all'; w.data.pinList = !!w.data.pinList;
       var changing = false, errBox = q('.im-err'), urlIn = q('.im-url');
       function src(){ return w.data.img || w.data.url; }
       function show(){
@@ -1825,15 +1878,15 @@ var TYPES = {
         }
         img.style.objectFit = w.data.fit === 'cover' ? 'cover' : 'contain';
         q('.im-fit').textContent = w.data.fit === 'cover' ? 'Tilpass' : 'Fyll';
-        sizeLabel(); applyZoom();
+        sizeLabel(); applyZoom(); renderPins();
       }
       function sizeLabel(){
         if (w.data.img) q('.im-size').textContent = (Number(w.data.kb) || Math.round(w.data.img.length*0.75/1024)) + ' kB';
         else q('.im-size').textContent = '🔗 ' + (img.naturalWidth ? img.naturalWidth + '×' + img.naturalHeight + ' px' : 'lenke');
         q('.im-size').title = w.data.url ? w.data.url : '';
       }
-      img.addEventListener('load', function(){ errBox.hidden = true; img.hidden = false; sizeLabel(); });
-      img.addEventListener('error', function(){ if (!w.data.url) return; img.hidden = true; errBox.hidden = false; sizeLabel(); });
+      img.addEventListener('load', function(){ errBox.hidden = true; img.hidden = false; sizeLabel(); layoutPins(); });
+      img.addEventListener('error', function(){ if (!w.data.url) return; img.hidden = true; errBox.hidden = false; sizeLabel(); layoutPins(); });
       function useLink(){
         var u = normImageUrl(urlIn.value);
         if (!u) { toast('Lim inn en lenke som starter med https://'); urlIn.focus(); return; }
@@ -1863,6 +1916,7 @@ var TYPES = {
         stageEl.classList.toggle('zoomed', z > 1);
         stageEl.title = z > 1 ? 'Dra for å flytte rundt i bildet · scroll for å zoome · dobbeltklikk for å vise hele' : 'Scroll eller dobbeltklikk for å zoome inn';
         q('.im-zreset').hidden = z === 1;
+        layoutPins();
       }
       function local(e){ var r = stageEl.getBoundingClientRect(); return {x:(e.clientX - r.left)/r.width, y:(e.clientY - r.top)/r.height}; }
       function zoomAt(nz, fx, fy){   // fx, fy: punkt i vinduet (0–1) som skal ligge i ro
@@ -1885,6 +1939,7 @@ var TYPES = {
         e.stopPropagation();
         e.preventDefault();   // hindrer at nettleseren markerer tekst eller drar bildet ut som fil
         ptrs[e.pointerId] = local(e);
+        tapStart = Object.keys(ptrs).length === 1 ? {x:e.clientX, y:e.clientY} : null;
         try { stageEl.setPointerCapture(e.pointerId); } catch(err) {}
         var ids = Object.keys(ptrs);
         if (ids.length === 2) {
@@ -1903,15 +1958,195 @@ var TYPES = {
           var p = local(e); w.data.px = panStart.px + (p.x - panStart.p.x); w.data.py = panStart.py + (p.y - panStart.p.y); applyZoom();
         }
       });
-      function ptrUp(e){ delete ptrs[e.pointerId]; if (Object.keys(ptrs).length < 2) pinch = null; if (!Object.keys(ptrs).length) { if (panStart) save(); panStart = null; } }
+      var tapStart = null;
+      function ptrUp(e){
+        if (e.type === 'pointerup' && pinMode && tapStart && Math.abs(e.clientX - tapStart.x) + Math.abs(e.clientY - tapStart.y) < 6 && Object.keys(ptrs).length === 1) addPinAt(e);
+        if (Object.keys(ptrs).length <= 1) tapStart = null;
+        delete ptrs[e.pointerId]; if (Object.keys(ptrs).length < 2) pinch = null; if (!Object.keys(ptrs).length) { if (panStart) save(); panStart = null; } }
       stageEl.addEventListener('pointerup', ptrUp); stageEl.addEventListener('pointercancel', ptrUp); stageEl.addEventListener('lostpointercapture', ptrUp);
       stageEl.addEventListener('dragstart', function(e){ e.preventDefault(); });
       img.addEventListener('dragstart', function(e){ e.preventDefault(); });
-      stageEl.addEventListener('dblclick', function(e){ if (!src() || img.hidden) return; var p = local(e); if (zs() > 1.05) { w.data.zoom = 1; applyZoom(); save(); } else zoomAt(2.5, p.x, p.y); });
+      stageEl.addEventListener('dblclick', function(e){ if (!src() || img.hidden || pinMode) return; var p = local(e); if (zs() > 1.05) { w.data.zoom = 1; applyZoom(); save(); } else zoomAt(2.5, p.x, p.y); });
       q('.im-zin').onclick = function(){ zoomAt(zs()*1.4, 0.5, 0.5); };
       q('.im-zout').onclick = function(){ zoomAt(zs()/1.4, 0.5, 0.5); };
       q('.im-zreset').onclick = function(){ w.data.zoom = 1; applyZoom(); save(); };
       q('.im-tools').addEventListener('pointerdown', function(e){ e.stopPropagation(); });
+      // ---- pins ----
+      var pinsEl = q('.im-pins'), listEl = q('.im-list'), pinMode = false;
+      function geo(){
+        var W = stageEl.clientWidth, H = stageEl.clientHeight, nw = img.naturalWidth, nh = img.naturalHeight;
+        if (!nw || !nh || !W || !H || img.hidden) return null;
+        var s = w.data.fit === 'cover' ? Math.max(W / nw, H / nh) : Math.min(W / nw, H / nh);
+        return {W:W, H:H, s:s, nw:nw, nh:nh, dx:(W - nw * s) / 2, dy:(H - nh * s) / 2, z:zs(), tx:(Number(w.data.px) || 0) * W, ty:(Number(w.data.py) || 0) * H};
+      }
+      function toLocal(p, g){ return {x:g.tx + g.z * (g.dx + p.x * g.nw * g.s), y:g.ty + g.z * (g.dy + p.y * g.nh * g.s)}; }
+      function evLocal(e){ var r = stageEl.getBoundingClientRect(); return {x:(e.clientX - r.left) * stageEl.clientWidth / r.width, y:(e.clientY - r.top) * stageEl.clientHeight / r.height}; }
+      function fromLocal(l, g){ return {x:((l.x - g.tx) / g.z - g.dx) / (g.nw * g.s), y:((l.y - g.ty) / g.z - g.dy) / (g.nh * g.s)}; }
+      function pinNum(p){ var n = 0; for (var i = 0; i < w.data.pins.length; i++) { var q2 = w.data.pins[i]; if (PIN_ALL[q2.icon] && PIN_ALL[q2.icon].n) n++; if (q2 === p) return n; } return 0; }
+      function renderPins(){
+        pinsEl.innerHTML = '';
+        w.data.pins.forEach(function(p){
+          var def = PIN_ALL[p.icon] || PIN_ALL.nal, el = document.createElement('div');
+          el.className = 'pin' + (def.a === 'b' ? ' a-b' : ''); el.setAttribute('data-id', p.id);
+          el.innerHTML = pinIconHtml(p.icon, p.color, pinNum(p));
+          el.title = p.title || def.name;
+          if (w.data.pinLabels === 'all' && p.title) {
+            var lab = document.createElement('div'); lab.className = 'pin-lab ' + (/^(m-|e\d)/.test(p.icon) ? 'new' : 'old'); lab.textContent = p.title; el.appendChild(lab);
+          }
+          bindPin(el, p); pinsEl.appendChild(el);
+        });
+        layoutPins(); renderList();
+        q('.im-labels').classList.toggle('on', w.data.pinLabels === 'all');
+      }
+      function layoutPins(){
+        var g = geo();
+        pinsEl.hidden = !g;
+        if (!g) return;
+        Array.prototype.forEach.call(pinsEl.children, function(el){
+          var p = w.data.pins.filter(function(x){ return x.id === el.getAttribute('data-id'); })[0]; if (!p) return;
+          var l = toLocal(p, g); el.style.left = l.x + 'px'; el.style.top = l.y + 'px';
+        });
+      }
+      function setPinMode(v){
+        pinMode = v; stageEl.classList.toggle('pinmode', v); q('.im-pinmode').classList.toggle('on', v); tools.classList.toggle('pinmode', v);
+        if (v) toast('Pin-modus: klikk på bildet for å sette en pin. Dra en pin for å flytte den. Trykk 📍 igjen når du er ferdig.', 4500);
+      }
+      q('.im-pinmode').onclick = function(){ setPinMode(!pinMode); };
+      var psIn = q('.im-ps');
+      function applyPinSize(){ stageEl.style.setProperty('--ps', w.data.pinSize); psIn.value = w.data.pinSize; }
+      function setPinSize(v){ w.data.pinSize = Math.round(Math.max(0.4, Math.min(2, v)) * 10) / 10; applyPinSize(); save(); }
+      var psT = null;
+      psIn.addEventListener('input', function(){ setPinSize(Number(psIn.value)); });
+      psIn.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
+      q('.im-ps-m').onclick = function(){ setPinSize(w.data.pinSize - 0.1); };
+      q('.im-ps-p').onclick = function(){ setPinSize(w.data.pinSize + 0.1); };
+      applyPinSize();
+      q('.im-labels').onclick = function(){ w.data.pinLabels = w.data.pinLabels === 'all' ? 'click' : 'all'; renderPins(); save(); toast(w.data.pinLabels === 'all' ? 'Navnene vises ved pinsene' : 'Navnene er skjult – klikk på en pin for å se teksten'); };
+      function addPinAt(e){
+        var g = geo(); if (!g) return;
+        var f = fromLocal(evLocal(e), g);
+        if (f.x < 0 || f.x > 1 || f.y < 0 || f.y > 1) { toast('Sett pinnen på selve bildet'); return; }
+        var p = {id:'p' + Math.random().toString(36).slice(2, 9), x:f.x, y:f.y, icon:lastPin.icon, color:lastPin.color, title:'', text:''};
+        w.data.pins.push(p); renderPins(); save();
+        openPinEditor(p, true);
+      }
+      function pinEl(p){ return pinsEl.querySelector('.pin[data-id="' + p.id + '"]'); }
+      function bindPin(el, p){
+        el.addEventListener('pointerdown', function(e){
+          e.stopPropagation(); e.preventDefault();
+          var start = {x:e.clientX, y:e.clientY}, moved = false;
+          try { el.setPointerCapture(e.pointerId); } catch(err) {}
+          function mv(ev){
+            if (!pinMode) return;
+            if (!moved && Math.abs(ev.clientX - start.x) + Math.abs(ev.clientY - start.y) < 5) return;
+            moved = true; el.classList.add('dragging'); closePinPop();
+            var g = geo(); if (!g) return;
+            var f = fromLocal(evLocal(ev), g);
+            p.x = Math.max(0, Math.min(1, f.x)); p.y = Math.max(0, Math.min(1, f.y));
+            var l = toLocal(p, g); el.style.left = l.x + 'px'; el.style.top = l.y + 'px';
+          }
+          function up(){
+            el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up);
+            el.classList.remove('dragging');
+            if (moved) save();
+            else if (pinMode) openPinEditor(p, false); else openPinView(p);
+          }
+          el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+        });
+        el.addEventListener('dblclick', function(e){ e.stopPropagation(); });
+      }
+      function placePop(p){
+        var el = pinEl(p); if (!el || !pinPop) return;
+        var r = el.getBoundingClientRect();
+        var left = Math.max(6, Math.min(window.innerWidth - pinPop.offsetWidth - 6, r.right + 8));
+        var top = Math.max(6, Math.min(window.innerHeight - pinPop.offsetHeight - 6, r.top - 20));
+        pinPop.style.left = left + 'px'; pinPop.style.top = top + 'px';
+      }
+      function newPop(){ closePinPop(); closeDlMenu(); closeLayerMenu(); closeAnnPop(); pinPop = document.createElement('div'); pinPop.id = 'pinPop'; pinPop.className = 'popmenu'; pinPop.__owner = w.id; return pinPop; }
+      function openPinView(p){
+        var pop = newPop(), def = PIN_ALL[p.icon] || PIN_ALL.nal;
+        pop.classList.add(/^(m-|e\d)/.test(p.icon) ? 'pv-new' : 'pv-old');
+        pop.innerHTML = '<div class="pv-title"></div><div class="pv-text"></div><div class="pp-btns"><button class="btn sm pv-edit">✏️ Endre</button></div>';
+        pop.querySelector('.pv-title').textContent = p.title || def.name;
+        pop.querySelector('.pv-text').textContent = p.text || '';
+        pop.querySelector('.pv-text').hidden = !p.text;
+        pop.querySelector('.pv-edit').onclick = function(){ openPinEditor(p, false); };
+        document.body.appendChild(pop); placePop(p);
+      }
+      function openPinEditor(p, isNew){
+        var pop = newPop(), set = /^(m-|e\d)/.test(p.icon) ? 'new' : 'old';
+        pop.innerHTML = '<div class="lm-head">📍 ' + (isNew ? 'Ny pin' : 'Endre pin') + '</div>' +
+          '<div class="pp-tabs"><button class="btn sm" data-set="old">🗺️ Gammelt kart</button><button class="btn sm" data-set="new">Moderne</button></div>' +
+          '<div class="pp-icons"></div><div class="pp-cols"></div>' +
+          '<input class="pp-title" maxlength="80" placeholder="Navn (vises ved pinnen)">' +
+          '<textarea class="pp-text" maxlength="1000" placeholder="Kommentar eller mer tekst (valgfritt)"></textarea>' +
+          '<div class="pp-btns"><button class="btn primary pp-ok">Ferdig</button><button class="btn pp-del">🗑 Slett pin</button></div>';
+        var ti = pop.querySelector('.pp-title'), tx = pop.querySelector('.pp-text');
+        ti.value = p.title; tx.value = p.text;
+        function changed(){ lastPin.icon = p.icon; lastPin.color = p.color; renderPins(); save(); }
+        function drawIcons(){
+          pop.querySelectorAll('[data-set]').forEach(function(b){ b.classList.toggle('primary', b.getAttribute('data-set') === set); });
+          var box = pop.querySelector('.pp-icons'); box.innerHTML = '';
+          (set === 'old' ? PIN_OLD : PIN_NEW).forEach(function(d){
+            var b = document.createElement('button'); b.className = 'pp-ic' + (d.id === p.icon ? ' on' : ''); b.title = d.name;
+            b.innerHTML = pinIconHtml(d.id, d.id === p.icon ? p.color : '', d.n ? 1 : 0);
+            b.onclick = function(){ p.icon = d.id; if (p.color && set === 'old' && PIN_COLORS.slice(0, 6).every(function(c){ return c.c !== p.color; })) p.color = ''; drawIcons(); drawCols(); changed(); };
+            box.appendChild(b);
+          });
+        }
+        function drawCols(){
+          var box = pop.querySelector('.pp-cols'); box.innerHTML = '';
+          var d = PIN_ALL[p.icon]; box.hidden = !!(d && d.emoji);
+          (set === 'old' ? PIN_COLORS.slice(0, 6) : PIN_COLORS.slice(6)).forEach(function(c){
+            var b = document.createElement('button'); b.className = 'pp-col' + (p.color === c.c ? ' on' : ''); b.title = c.name; b.style.background = c.c;
+            b.onclick = function(){ p.color = c.c; drawCols(); drawIcons(); changed(); };
+            box.appendChild(b);
+          });
+        }
+        pop.querySelectorAll('[data-set]').forEach(function(b){ b.onclick = function(){ set = b.getAttribute('data-set'); drawIcons(); drawCols(); }; });
+        drawIcons(); drawCols();
+        ti.addEventListener('input', function(){ p.title = ti.value.slice(0, 80); renderPins(); save(); });
+        tx.addEventListener('input', function(){ p.text = tx.value.slice(0, 1000); renderList(); save(); });
+        [ti, tx].forEach(function(f){ f.addEventListener('keydown', function(e){ e.stopPropagation(); if (e.key === 'Escape') closePinPop(); if (e.key === 'Enter' && f === ti) closePinPop(); }); });
+        pop.querySelector('.pp-ok').onclick = closePinPop;
+        pop.querySelector('.pp-del').onclick = function(){ w.data.pins = w.data.pins.filter(function(x){ return x !== p; }); closePinPop(); renderPins(); save(); };
+        document.body.appendChild(pop); placePop(p);
+        setTimeout(function(){ ti.focus(); }, 0);
+      }
+      function focusPin(p){
+        var g = geo(); if (!g) return;
+        var z = Math.min(10, Math.max(zs(), 2.5));
+        w.data.zoom = z;
+        w.data.px = (g.W / 2 - z * (g.dx + p.x * g.nw * g.s)) / g.W;
+        w.data.py = (g.H / 2 - z * (g.dy + p.y * g.nh * g.s)) / g.H;
+        applyZoom(); save();
+        setTimeout(function(){ openPinView(p); }, 30);
+      }
+      function renderList(){
+        listEl.hidden = !w.data.pinList || !src();
+        q('.im-listbtn').classList.toggle('on', !!w.data.pinList);
+        if (listEl.hidden) return;
+        var box = listEl.querySelector('.il-items'); box.innerHTML = '';
+        if (!w.data.pins.length) { box.innerHTML = '<div class="il-empty">Ingen pins ennå. Trykk 📍 og klikk på bildet for å sette en.</div>'; }
+        w.data.pins.forEach(function(p){
+          var def = PIN_ALL[p.icon] || PIN_ALL.nal, b = document.createElement('button'); b.className = 'il-item';
+          b.innerHTML = '<span class="pi">' + pinIconHtml(p.icon, p.color, pinNum(p)) + '</span><span class="pt"></span>';
+          b.querySelector('.pt').textContent = p.title || def.name;
+          b.onclick = function(){ focusPin(p); };
+          box.appendChild(b);
+        });
+        listEl.querySelector('.il-foot').hidden = !w.data.pins.length;
+      }
+      listEl.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
+      listEl.addEventListener('wheel', function(e){ e.stopPropagation(); }, {passive:true});
+      listEl.addEventListener('dblclick', function(e){ e.stopPropagation(); });
+      q('.im-listbtn').onclick = function(){ w.data.pinList = !w.data.pinList; renderList(); save(); };
+      q('.il-x').onclick = function(){ w.data.pinList = false; renderList(); save(); };
+      var clearArm = false;
+      q('.il-clear').onclick = function(){
+        if (!clearArm) { clearArm = true; this.textContent = 'Trykk igjen for å slette alle'; var b = this; setTimeout(function(){ clearArm = false; b.textContent = '🗑 Fjern alle pins'; }, 3000); return; }
+        clearArm = false; w.data.pins = []; closePinPop(); renderPins(); save();
+      };
       var imRo = window.ResizeObserver ? new ResizeObserver(applyZoom) : null; if (imRo) imRo.observe(stageEl);
       function take(f){ processImage(f, function(url, kb){ w.data.img = url; w.data.url = ''; w.data.kb = kb; w.data.zoom = 1; w.data.px = 0; w.data.py = 0; changing = false; show(); save(); toast('Bildet er lagt inn (' + kb + ' kB)'); }); }
       q('.im-pick').onclick = function(){ file.click(); };
@@ -1929,7 +2164,7 @@ var TYPES = {
       });
       urlIn.addEventListener('paste', function(){ setTimeout(function(){ if (normImageUrl(urlIn.value)) useLink(); }, 0); });
       show();
-      return function(){ if (imRo) imRo.disconnect(); };
+      return function(){ if (imRo) imRo.disconnect(); if (pinPop && pinPop.__owner === w.id) closePinPop(); };
     }
   },
 
@@ -2331,6 +2566,67 @@ var TYPES = {
   }
 };
 
+/* ---------- Pins i bildeverktøyet ---------- */
+var PIN_INK = '#4a3018';
+var PIN_COLORS = [
+  {c:'#a3271b', name:'Blodrød'}, {c:'#4a3018', name:'Blekkbrun'}, {c:'#2f5d6b', name:'Havgrønn'},
+  {c:'#c9962e', name:'Gull'}, {c:'#3b3f7a', name:'Indigo'}, {c:'#55682c', name:'Mosegrønn'},
+  {c:'#e53935', name:'Rød'}, {c:'#1e88e5', name:'Blå'}, {c:'#43a047', name:'Grønn'}, {c:'#fdd835', name:'Gul'}, {c:'#8e24aa', name:'Lilla'}, {c:'#fb8c00', name:'Oransje'}
+];
+// Gammelt kart: egne tegninger i blekk og sepia. a = forankring ('b' = spissen nederst, ellers midten), n = viser nummer
+var PIN_OLD = [
+  {id:'nal', name:'Kartnål', a:'b', n:1, def:'#a3271b', g:'<path d="M0 26 C-13 6 -17 -2 -17 -10 A17 17 0 0 1 17 -10 C17 -2 13 6 0 26 Z" fill="P" stroke="#3a2414" stroke-width="1.8"/><circle cy="-10" r="9.5" fill="#f6eedb" stroke="#3a2414" stroke-width="1.3"/>'},
+  {id:'segl', name:'Voksegl', n:1, def:'#a3271b', g:'<path d="M0 -22 L6 -19 L12 -20 L14 -14 L20 -10 L18 -4 L22 2 L17 7 L18 14 L12 15 L8 21 L2 18 L-4 22 L-8 17 L-15 17 L-16 11 L-22 6 L-18 0 L-21 -7 L-15 -10 L-14 -17 L-8 -17 Z" fill="P" stroke="#3a1a10" stroke-width="1.5"/><circle r="12" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="1.3"/>'},
+  {id:'kryss', name:'Kryss', def:'#a3271b', g:'<path d="M-15 -15 L15 15 M15 -15 L-15 15" stroke="P" stroke-width="6.5" stroke-linecap="round"/>'},
+  {id:'kompass', name:'Kompassrose', def:'#a3271b', g:'<circle r="17" fill="#f6eedb" stroke="I" stroke-width="1.5"/><path d="M0 -25 L5 0 L0 25 L-5 0 Z" fill="I"/><path d="M-25 0 L0 4 L25 0 L0 -4 Z" fill="#efe2c2" stroke="I" stroke-width="1.4"/><path d="M0 -25 L5 0 L-5 0 Z" fill="P"/>'},
+  {id:'taarn', name:'Tårn', def:'#a3271b', g:'<path d="M-13 22 V-6 H-16 V-16 H-10 V-11 H-4 V-16 H4 V-11 H10 V-16 H16 V-6 H13 V22 Z" fill="#d9c49a" stroke="I" stroke-width="2"/><path d="M-4 22 V13 A4 4 0 0 1 4 13 V22" fill="none" stroke="I" stroke-width="2"/><path d="M0 -16 V-27 L11 -23 L0 -19" fill="P" stroke="I" stroke-width="1.4"/>'},
+  {id:'by', name:'By', def:'#a3271b', g:'<path d="M-22 22 V2 L-15 -5 L-8 2 V22 Z M-8 22 V-10 L0 -20 L8 -10 V22 Z M8 22 V0 L15 -7 L22 0 V22 Z" fill="#d9c49a" stroke="I" stroke-width="1.9" stroke-linejoin="round"/><path d="M0 -20 V-27" stroke="I" stroke-width="1.8"/><path d="M0 -27 L7 -25 L0 -23" fill="P"/><rect x="-3" y="10" width="6" height="12" fill="I"/>'},
+  {id:'ruin', name:'Ruin', def:'#a3271b', g:'<path d="M-20 22 V-8 L-15 -12 L-12 -6 V22 M-4 22 V-16 L2 -20 L4 -12 V22 M12 22 V-2 L18 -6 L20 0 V22" fill="#d9c49a" stroke="I" stroke-width="2" stroke-linejoin="round"/><path d="M-24 22 H24" stroke="I" stroke-width="2"/><path d="M-10 18 l4 -3 l3 3 z M7 19 l3 -2 l2 2 z" fill="I"/>'},
+  {id:'leir', name:'Leir', def:'#c9962e', g:'<path d="M-20 18 L0 -18 L20 18 Z" fill="#d9c49a" stroke="I" stroke-width="2" stroke-linejoin="round"/><path d="M0 -18 V18 M0 -18 L-4 -25 M0 -18 L4 -25" stroke="I" stroke-width="1.8"/><path d="M-6 18 L0 6 L6 18 Z" fill="I"/><path d="M-24 22 H24" stroke="I" stroke-width="1.6"/><path d="M15 22 q2 -8 5 -6 q-1 3 2 6 z" fill="P"/>'},
+  {id:'fyr', name:'Fyr', def:'#c9962e', g:'<path d="M-9 22 L-6 -10 H6 L9 22 Z" fill="#f6eedb" stroke="I" stroke-width="2"/><path d="M-7.5 6 H7.5 M-8.5 14 H8.5 M-7 -2 H7" stroke="#a3271b" stroke-width="3"/><rect x="-6" y="-19" width="12" height="9" fill="P" stroke="I" stroke-width="1.6"/><path d="M-8 -19 L0 -26 L8 -19 Z" fill="I"/><path d="M-10 -15 L-24 -20 M-10 -14 L-24 -9 M10 -15 L24 -20 M10 -14 L24 -9" stroke="P" stroke-width="1.6"/>'},
+  {id:'anker', name:'Anker', def:'#2f5d6b', g:'<g fill="none" stroke="I" stroke-width="2.4" stroke-linecap="round"><circle cy="-19" r="5"/><path d="M0 -14 V21 M-10 -6 H10 M-19 6 Q-16 22 0 22 Q16 22 19 6"/><path d="M-22 10 L-19 4 L-14 9 M22 10 L19 4 L14 9"/></g>'},
+  {id:'skip', name:'Skip', def:'#a3271b', g:'<path d="M-22 6 H22 L15 18 H-15 Z" fill="#8a5a2b" stroke="I" stroke-width="2"/><path d="M0 6 V-24" stroke="I" stroke-width="2"/><path d="M2 -22 Q17 -11 2 3 Z M-2 -18 Q-16 -8 -2 3 Z" fill="#f6eedb" stroke="I" stroke-width="1.6"/><path d="M0 -24 L9 -27 L0 -21" fill="P"/><path d="M-26 24 q6 -4 12 0 t12 0 t12 0 t12 0" fill="none" stroke="#2f5d6b" stroke-width="1.8"/>'},
+  {id:'sjoorm', name:'Sjøorm', def:'#2f5d6b', g:'<path d="M-24 10 Q-18 -10 -10 8 M-4 8 Q2 -14 10 6" fill="none" stroke="P" stroke-width="5.5" stroke-linecap="round"/><path d="M12 6 Q14 -12 22 -10 Q26 -8 22 -4 Q18 -2 18 6" fill="P" stroke="I" stroke-width="1.3"/><circle cx="20" cy="-8" r="1.3" fill="#f6eedb"/><path d="M-26 16 q6 -4 12 0 t12 0 t12 0 t12 0" fill="none" stroke="I" stroke-width="1.6"/>'},
+  {id:'fjell', name:'Fjell', def:'#d9c49a', g:'<path d="M-24 20 L-6 -14 L4 2 L12 -8 L26 20 Z" fill="P" stroke="I" stroke-width="2" stroke-linejoin="round"/><path d="M-10 -6 L-6 -14 L-2 -6 L-5 -8 Z M9 -3 L12 -8 L15 -3 Z" fill="#f6eedb" stroke="I" stroke-width="1.2"/><path d="M-4 20 L2 10 M8 20 L14 10" stroke="I" stroke-width="1.3"/>'},
+  {id:'vulkan', name:'Vulkan', def:'#c2471f', g:'<path d="M-24 20 L-8 -8 H8 L24 20 Z" fill="#b89a66" stroke="I" stroke-width="2" stroke-linejoin="round"/><path d="M-6 -8 Q-10 -18 -4 -24 M2 -8 Q4 -20 0 -26 M6 -8 Q12 -16 8 -24" fill="none" stroke="#6b6b6b" stroke-width="1.8"/><path d="M-8 -8 Q0 -2 8 -8 L4 7 Q0 3 -3 9 Z" fill="P" stroke="#7a1a10" stroke-width="1.2"/>'},
+  {id:'skog', name:'Skog', def:'#55682c', g:'<path d="M-14 20 V8 M12 20 V10" stroke="I" stroke-width="2.8"/><path d="M-14 -22 L-25 8 H-3 Z" fill="P" stroke="I" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 -14 L1 10 H23 Z" fill="P" stroke="I" stroke-width="1.8" stroke-linejoin="round" opacity=".85"/><path d="M-26 21 H26" stroke="I" stroke-width="1.6"/>'},
+  {id:'hule', name:'Hule', def:'#4a3018', g:'<path d="M-24 20 Q-22 -16 0 -18 Q22 -16 24 20 Z" fill="#b89a66" stroke="I" stroke-width="2"/><path d="M-11 20 Q-11 -3 0 -4 Q11 -3 11 20 Z" fill="P"/><path d="M-18 -4 l4 2 M15 -6 l4 3 M-6 -12 l3 1" stroke="I" stroke-width="1.5"/>'},
+  {id:'bro', name:'Bro', def:'#8a5a2b', g:'<path d="M-25 2 Q0 -16 25 2" fill="none" stroke="I" stroke-width="2.4"/><path d="M-25 2 H25 V7 H-25 Z" fill="P" stroke="I" stroke-width="1.6"/><path d="M-16 -4 V2 M-6 -8 V2 M6 -8 V2 M16 -4 V2" stroke="I" stroke-width="1.6"/><path d="M-26 18 q6 -4 12 0 t12 0 t12 0 t12 0" fill="none" stroke="#2f5d6b" stroke-width="1.8"/>'},
+  {id:'skatt', name:'Skatt', def:'#c9962e', g:'<path d="M-20 -4 H20 V18 H-20 Z" fill="#8a5a2b" stroke="I" stroke-width="2"/><path d="M-20 -4 Q-20 -20 0 -20 Q20 -20 20 -4" fill="#a36b35" stroke="I" stroke-width="2"/><path d="M-20 4 H20" stroke="P" stroke-width="2.8"/><rect x="-4" y="0" width="8" height="9" fill="P" stroke="I" stroke-width="1.2"/><path d="M-10 -21 L-8 -26 M2 -22 L4 -28 M12 -19 L16 -24" stroke="P" stroke-width="1.8"/>'},
+  {id:'nokkel', name:'Nøkkel', def:'#c9962e', g:'<circle cx="-12" cy="0" r="9" fill="none" stroke="P" stroke-width="4"/><path d="M-3 0 H24 M14 0 V8 M20 0 V6" stroke="P" stroke-width="4" stroke-linecap="round"/><circle cx="-12" cy="0" r="9" fill="none" stroke="I" stroke-width="1" opacity=".6"/>'},
+  {id:'fare', name:'Fare', def:'#4a3018', g:'<path d="M-22 22 L22 -22 M22 22 L-22 -22" stroke="I" stroke-width="2" opacity=".7"/><path d="M-14 4 A15 15 0 1 1 14 4 V12 H-14 Z" fill="#f6eedb" stroke="I" stroke-width="2"/><circle cx="-6" cy="-4" r="4.2" fill="P"/><circle cx="6" cy="-4" r="4.2" fill="P"/><path d="M-6 12 V18 M0 12 V18 M6 12 V18" stroke="I" stroke-width="2"/>'},
+  {id:'flagg', name:'Flagg', def:'#2f5d6b', g:'<path d="M-10 25 V-25" stroke="I" stroke-width="2.4"/><path d="M-10 -23 Q4 -29 19 -21 Q11 -15 19 -7 Q4 -13 -10 -7 Z" fill="P" stroke="I" stroke-width="1.4"/><path d="M-19 25 H-1" stroke="I" stroke-width="2.4"/>'},
+  {id:'ukjent', name:'Ukjent', def:'#3b3f7a', g:'<circle r="19" fill="#f6eedb" stroke="P" stroke-width="2.4"/><text y="9" text-anchor="middle" font-family="Georgia,serif" font-size="27" font-weight="700" fill="P">?</text>'}
+];
+var PIN_NEW = [
+  {id:'m-nal', name:'Nål', a:'b', n:1, def:'#e53935', g:'<path d="M0 26 C-13 6 -17 -2 -17 -10 A17 17 0 0 1 17 -10 C17 -2 13 6 0 26 Z" fill="P" stroke="#fff" stroke-width="2.4"/><circle cy="-10" r="9.5" fill="#fff"/>'},
+  {id:'m-prikk', name:'Prikk', n:1, def:'#1e88e5', g:'<circle r="16" fill="P" stroke="#fff" stroke-width="3.5"/>'}
+].concat(['📍','📌','⭐','❗','❓','✅','❌','💡','🎯','⚠️','🔥','💬','🏠','🏫','🌳','🌊','⛰️','🐾','👀','❤️'].map(function(e, i){ return {id:'e' + i, name:e, emoji:e}; }));
+var PIN_ALL = {}; PIN_OLD.concat(PIN_NEW).forEach(function(p){ PIN_ALL[p.id] = p; });
+function pinIconHtml(id, color, num){
+  var p = PIN_ALL[id] || PIN_ALL.nal;
+  if (p.emoji) return '<span class="pin-emoji">' + p.emoji + '</span>';
+  var col = /^#[0-9a-f]{6}$/i.test(color || '') ? color : p.def;
+  var g = p.g.replace(/"P"/g, '"' + col + '"').replace(/"I"/g, '"' + PIN_INK + '"');
+  if (p.n && num) {
+    var cy = p.a === 'b' ? -10 : 0, dark = p.id === 'nal' || p.id === 'm-nal';
+    g += '<text x="0" y="' + (cy + (num > 9 ? 4.5 : 5.5)) + '" text-anchor="middle" font-family="Georgia,serif" font-size="' + (num > 9 ? 12 : 15) + '" font-weight="700" fill="' + (dark ? col : '#f6eedb') + '">' + num + '</text>';
+  }
+  return '<svg viewBox="-27 -29 54 58" aria-hidden="true">' + g + '</svg>';
+}
+function normPins(list){
+  return (Array.isArray(list) ? list : []).filter(function(p){ return p && isFinite(p.x) && isFinite(p.y); }).slice(0, 200).map(function(p){
+    return {id: /^[a-z0-9]{1,16}$/i.test(p.id || '') ? p.id : 'p' + Math.random().toString(36).slice(2, 9),
+      x: Math.max(0, Math.min(1, Number(p.x))), y: Math.max(0, Math.min(1, Number(p.y))),
+      icon: PIN_ALL[p.icon] ? p.icon : 'nal', color: /^#[0-9a-f]{6}$/i.test(p.color || '') ? p.color : '',
+      title: typeof p.title === 'string' ? p.title.slice(0, 80) : '', text: typeof p.text === 'string' ? p.text.slice(0, 1000) : ''};
+  });
+}
+var pinPop = null;
+function closePinPop(){ if (pinPop) { var f = pinPop.__onclose; pinPop.remove(); pinPop = null; if (f) f(); } }
+document.addEventListener('pointerdown', function(e){ if (pinPop && !pinPop.contains(e.target) && !(e.target.closest && e.target.closest('.pin'))) closePinPop(); }, true);
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closePinPop(); });
+var lastPin = {icon:'nal', color:''};
 /* ---------- Terninger ---------- */
 // Liten meny for modifikatoren, brukes når terningvinduet er for lite til å vise feltet
 var modPop = null;
@@ -3175,7 +3471,7 @@ function buildStandaloneHtml(){
   var clone = document.documentElement.cloneNode(true);
   Array.prototype.slice.call(clone.querySelectorAll('#board .widget')).forEach(function(n){ n.remove(); });
   var dr = clone.querySelector('#dockRow'); if (dr) dr.innerHTML = '';
-  Array.prototype.slice.call(clone.querySelectorAll('#picker,#tplMenu,#layerMenu,#dockMenu,#dlMenu,#annPop,#modPop,#annotBar,.drag-ghost')).forEach(function(n){ n.remove(); });
+  Array.prototype.slice.call(clone.querySelectorAll('#picker,#tplMenu,#layerMenu,#dockMenu,#dlMenu,#annPop,#modPop,#pinPop,#annotBar,.drag-ghost')).forEach(function(n){ n.remove(); });
   if (clone.body) { clone.body.classList.remove('focus', 'peek', 'awake'); }
   var m = clone.querySelector('#modal'); m.innerHTML = ''; m.setAttribute('hidden', '');
   var t = clone.querySelector('#toast'); t.className = ''; t.textContent = '';
