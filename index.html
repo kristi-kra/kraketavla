@@ -376,6 +376,64 @@ background:var(--note-bg);border-color:transparent;border-radius:4px;box-shadow:
 @container (max-width:330px){ .mt-top .mt-grid{display:none} }
 @container (max-width:460px){ .t-groups > .row:first-child .lb{display:none} }
 @container (max-width:300px){ .t-groups > .row:first-child select{max-width:90px} .t-groups .g-n{width:46px} }
+.dc-types .dc-trk{flex-shrink:0;margin-left:4px}
+.widget.flash{box-shadow:0 0 0 4px var(--accent),0 10px 30px rgba(0,0,0,.5)!important;transition:box-shadow .2s}
+.t-trk{padding:6px 8px;align-items:stretch;justify-content:flex-start}
+.trk{display:flex;flex-direction:column;gap:6px;width:100%;height:100%;min-height:0;font-family:var(--num-font)}
+.trk-top{display:flex;align-items:center;gap:4px;flex-wrap:nowrap;overflow:hidden;white-space:nowrap}
+.trk-top > *{flex-shrink:0}
+.trk-sp{flex:1;min-width:2px}
+.trk-round{font-size:14px;color:var(--ink-soft);margin-right:4px}
+.trk-round b{font-size:20px;color:var(--ink);font-family:var(--chalk-font, inherit)}
+.trk-next{font-weight:700;padding:0 10px;border-color:var(--accent)!important}
+.trk-reset.arm{color:#ff8a80;border-color:#ff8a80!important}
+.trk-list{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:3px;padding:2px 1px}
+.trk-empty{font-size:13px;color:var(--ink-soft);text-align:center;padding:18px 8px;line-height:1.5}
+.trk-row{position:relative;display:flex;align-items:center;gap:6px;padding:4px 6px 4px 4px;border-radius:9px;border:1.5px solid transparent;background:var(--fill2);transition:background .2s,border-color .2s}
+.trk-row.cur{border-color:var(--accent);background:rgba(255,213,79,.16);box-shadow:0 0 14px rgba(255,213,79,.18)}
+.trk-row.out{opacity:.42}
+.trk-row.out .trk-name{text-decoration:line-through}
+.trk-row.down .trk-name{text-decoration:line-through;opacity:.7}
+.trk-row.rolled .trk-init{animation:trkPop .45s}
+@keyframes trkPop{40%{transform:scale(1.35)}}
+.trk-mark{width:12px;font-size:12px;color:var(--accent);visibility:hidden;flex-shrink:0}
+.trk-row.cur .trk-mark{visibility:visible}
+.trk-row input{font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:1px dashed transparent;padding:2px 2px;outline:none;min-width:0}
+.trk-row input:focus{border-bottom-color:var(--accent);background:rgba(255,255,255,.05)}
+.trk-row input::placeholder{color:var(--ink-soft);opacity:.55}
+.trk-init{width:38px;flex-shrink:0;text-align:center;font-size:19px!important;font-weight:700}
+.trk-name{flex:1;font-size:16px!important}
+.trk-row.cur .trk-name{font-weight:700}
+.trk-note{width:110px;flex-shrink:1;font-size:12px!important;color:var(--ink-soft)!important}
+.trk-hp,.trk-hpin{flex-shrink:0;font:inherit;font-size:12px;color:var(--ink-soft);background:transparent;border:1px solid transparent;border-radius:999px;padding:1px 7px;cursor:pointer;white-space:nowrap}
+.trk-hp:hover{border-color:var(--line);color:var(--ink)}
+.trk-hp .mx{opacity:.6}
+.trk-row.low .trk-hp{color:#ff8a80}
+.trk-row.down .trk-hp{color:#ff8a80;font-weight:700}
+.trk-hpin{width:92px;cursor:text;border-color:var(--accent)!important;color:var(--ink);border-bottom-style:solid!important}
+.nohp .trk-hp,.nohp .trk-bar{display:none}
+.trk-bar{position:absolute;left:52px;right:10px;bottom:1px;height:2px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden;pointer-events:none}
+.trk-bar i{display:block;height:100%;background:rgba(129,199,132,.75)}
+.trk-row.low .trk-bar i{background:rgba(255,138,128,.85)}
+.trk-acts{display:none;gap:1px;flex-shrink:0}
+.trk-row.acts-open .trk-acts{display:flex}
+.trk-row.acts-open .trk-note,.trk-row.acts-open .trk-hp{display:none}
+.trk-more{flex-shrink:0;opacity:.35;font-size:15px!important}
+.trk-row:hover .trk-more,.trk-row.acts-open .trk-more{opacity:1}
+.trk-row.acts-open .trk-more{background:rgba(255,255,255,.12)}
+.trk-note::placeholder{opacity:0!important}
+.trk-row:hover .trk-note::placeholder,.trk-note:focus::placeholder{opacity:.55!important}
+
+@media (hover:none){.trk-more{opacity:.7}.trk-note::placeholder{opacity:.45!important}}
+.trk-a{width:22px;height:22px;padding:0;border:0;border-radius:6px;background:none;color:var(--ink-soft);cursor:pointer;font-size:13px;line-height:1}
+.trk-a:hover{background:rgba(255,255,255,.12);color:var(--ink)}
+.trk-add{display:flex;gap:4px;align-items:center}
+.trk-new{flex:1;min-width:0;font:inherit;font-size:14px;color:var(--ink);background:var(--fill2);border:1.5px solid var(--line);border-radius:8px;padding:5px 9px;outline:none}
+.trk-new:focus{border-color:var(--accent)}
+@container (max-width:470px){ .trk-note{display:none} .trk-top .lb{display:none} }
+@container (max-width:360px){ .trk-acts .trk-up,.trk-acts .trk-down{display:none} .trk-round{font-size:0} .trk-round b{font-size:18px} .trk-round b::before{content:'R';font-size:12px;color:var(--ink-soft);margin-right:2px} }
+@container (max-width:290px){ .trk-hp .mx{display:none} .trk-top .trk-sort,.trk-top .trk-reset{display:none} .trk-acts .trk-roll{display:none} .trk-init{width:30px;font-size:16px!important} .trk-name{font-size:14px!important} }
+@container (max-height:230px){ .trk-add{display:none} }
 .dc-ctrl{overflow:hidden;max-width:100%}
 .dc-modbtn{display:none;flex-shrink:0;font-weight:700;min-width:30px}
 @container (max-width:330px){ .dc-modbtn{display:inline-block} }
@@ -2185,6 +2243,178 @@ var TYPES = {
     }
   },
 
+  tracker: {
+    title:'Turrekkefølge', icon:'🔄', size:[500,400], min:[220,170],
+    init:function(){ return {rows:[], cur:'', round:1, showHp:true}; },
+    render:function(body, w){
+      body.classList.add('t-trk');
+      var d = w.data;
+      d.rows = (Array.isArray(d.rows) ? d.rows : []).filter(function(r){ return r && typeof r === 'object'; }).slice(0, 80).map(function(r){
+        var n = function(v){ return v === '' || v === null || v === undefined || !isFinite(v) ? '' : Math.max(-9999, Math.min(99999, Math.round(Number(v)))); };
+        return {id: /^[a-z0-9]{1,16}$/i.test(r.id || '') ? r.id : 'r' + Math.random().toString(36).slice(2, 9), name: String(r.name || '').slice(0, 40), init: n(r.init), hp: n(r.hp), max: n(r.max), note: String(r.note || '').slice(0, 80), out: !!r.out};
+      });
+      d.round = Math.max(1, Math.min(9999, parseInt(d.round, 10) || 1));
+      if (!d.rows.some(function(r){ return r.id === d.cur; })) d.cur = '';
+      d.showHp = d.showHp !== false;
+      body.innerHTML = '<div class="trk">' +
+        '<div class="trk-top">' +
+          '<span class="trk-round" title="Runde">Runde <b></b></span>' +
+          '<button class="tt trk-prev" title="Forrige tur">◀</button>' +
+          '<button class="tt trk-next" title="Neste tur">Neste<span class="lb"> tur</span> ▶</button>' +
+          '<span class="trk-sp"></span>' +
+          '<button class="tt trk-rollall" title="Kast initiativ (d20) for alle og sorter">🎲<span class="lb"> Kast</span></button>' +
+          '<button class="tt trk-sort" title="Sorter etter initiativ, høyest først">⇅<span class="lb"> Sorter</span></button>' +
+          '<button class="tt trk-hpt" title="Vis eller skjul HP / poeng">♥</button>' +
+          '<button class="tt trk-reset" title="Ny runde 1: nullstill runde, tur og initiativ (navn og HP beholdes)">↺</button>' +
+        '</div>' +
+        '<div class="trk-list"></div>' +
+        '<div class="trk-add"><input class="trk-new" maxlength="40" placeholder="Navn – Enter for å legge til"><button class="tt trk-addbtn" title="Legg til">+</button><button class="tt trk-cl" title="Legg til alle fra klasselista">👥</button></div>' +
+      '</div>';
+      var q = function(s){ return body.querySelector(s); }, list = q('.trk-list'), newIn = q('.trk-new');
+      function rowById(id){ return d.rows.filter(function(r){ return r.id === id; })[0]; }
+      function hpText(r){
+        if (r.hp === '' && r.max === '') return '♥';
+        return '♥ ' + (r.hp === '' ? '–' : r.hp) + (r.max !== '' ? '<span class="mx">/' + r.max + '</span>' : '');
+      }
+      function hpState(r){
+        if (r.hp === '' ) return '';
+        if (r.hp <= 0) return 'down';
+        if (r.max !== '' && r.max > 0 && r.hp / r.max <= 0.25) return 'low';
+        return '';
+      }
+      function stop(el){ el.addEventListener('pointerdown', function(e){ e.stopPropagation(); }); el.addEventListener('keydown', function(e){ e.stopPropagation(); }); }
+      function render(){
+        q('.trk-round b').textContent = d.round;
+        q('.trk-hpt').classList.toggle('on', d.showHp);
+        body.classList.toggle('nohp', !d.showHp);
+        list.innerHTML = '';
+        if (!d.rows.length) { list.innerHTML = '<div class="trk-empty">Legg til spillere, figurer eller lag under.<br>Skriv initiativ, trykk ⇅ for å sortere og «Neste» for å gå videre.</div>'; return; }
+        d.rows.forEach(function(r, i){
+          var el = document.createElement('div');
+          el.className = 'trk-row' + (r.id === openId ? ' acts-open' : '') + (r.id === d.cur ? ' cur' : '') + (r.out ? ' out' : '') + (hpState(r) ? ' ' + hpState(r) : '');
+          el.setAttribute('data-id', r.id);
+          el.innerHTML = '<span class="trk-mark">▶</span>' +
+            '<input class="trk-init" inputmode="numeric" maxlength="5" title="Initiativ" placeholder="–">' +
+            '<input class="trk-name" maxlength="40" placeholder="Navn">' +
+            '<button class="trk-hp" title="Skriv inn HP eller poeng"></button>' +
+            '<input class="trk-note" maxlength="80" placeholder="notat" title="Notat, f.eks. status eller AC">' +
+            '<span class="trk-acts"><button class="trk-a trk-roll" title="Kast d20 for initiativ">🎲</button><button class="trk-a trk-up" title="Flytt opp">↑</button><button class="trk-a trk-down" title="Flytt ned">↓</button><button class="trk-a trk-out" title="Ute av spill / hopp over (av/på)">💤</button><button class="trk-a trk-del" title="Fjern">×</button></span>' +
+            '<button class="trk-a trk-more" title="Flere valg for denne raden">⋯</button>' +
+            (r.max !== '' && r.max > 0 && r.hp !== '' ? '<span class="trk-bar"><i style="width:' + Math.max(0, Math.min(100, r.hp / r.max * 100)) + '%"></i></span>' : '');
+          var ii = el.querySelector('.trk-init'), ni = el.querySelector('.trk-name'), no = el.querySelector('.trk-note'), hb = el.querySelector('.trk-hp');
+          ii.value = r.init; ni.value = r.name; no.value = r.note; hb.innerHTML = hpText(r);
+          [ii, ni, no].forEach(stop);
+          ii.addEventListener('input', function(){ var v = ii.value.replace(/[^\d-]/g, ''); r.init = v === '' || v === '-' ? '' : Math.max(-9999, Math.min(99999, parseInt(v, 10) || 0)); save(); });
+          ii.addEventListener('keydown', function(e){ if (e.key === 'Enter') { ii.blur(); } });
+          ni.addEventListener('input', function(){ r.name = ni.value.slice(0, 40); save(); });
+          ni.addEventListener('keydown', function(e){ if (e.key === 'Enter') ni.blur(); });
+          no.addEventListener('input', function(){ r.note = no.value.slice(0, 80); save(); });
+          no.addEventListener('keydown', function(e){ if (e.key === 'Enter') no.blur(); });
+          hb.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
+          hb.onclick = function(){ editHp(r, hb); };
+          el.querySelector('.trk-roll').onclick = function(){ r.init = 1 + Math.floor(Math.random() * 20); ii.value = r.init; el.classList.add('rolled'); setTimeout(function(){ el.classList.remove('rolled'); }, 500); save(); };
+          el.querySelector('.trk-up').onclick = function(){ if (i > 0) { d.rows.splice(i - 1, 0, d.rows.splice(i, 1)[0]); render(); save(); } };
+          el.querySelector('.trk-down').onclick = function(){ if (i < d.rows.length - 1) { d.rows.splice(i + 1, 0, d.rows.splice(i, 1)[0]); render(); save(); } };
+          el.querySelector('.trk-out').onclick = function(){ r.out = !r.out; if (r.out && d.cur === r.id) step(1, true); render(); save(); };
+          el.querySelector('.trk-del').onclick = function(){ if (d.cur === r.id) { step(1, true); if (d.cur === r.id) d.cur = ''; } d.rows.splice(d.rows.indexOf(r), 1); render(); save(); };
+          el.querySelectorAll('.trk-a').forEach(function(b){ b.addEventListener('pointerdown', function(e){ e.stopPropagation(); }); });
+          el.querySelector('.trk-more').onclick = function(){
+            var open = !el.classList.contains('acts-open');
+            list.querySelectorAll('.trk-row.acts-open').forEach(function(x){ x.classList.remove('acts-open'); });
+            el.classList.toggle('acts-open', open); openId = open ? r.id : '';
+          };
+          list.appendChild(el);
+        });
+        showCur();
+      }
+      var openId = '';
+      body.addEventListener('pointerdown', function(e){ if (!e.target.closest('.trk-row')) { openId = ''; list.querySelectorAll('.trk-row.acts-open').forEach(function(x){ x.classList.remove('acts-open'); }); } }, true);
+      function editHp(r, hb){
+        var inp = document.createElement('input'); inp.className = 'trk-hpin'; inp.maxLength = 12;
+        inp.value = r.hp === '' ? (r.max === '' ? '' : '/' + r.max) : String(r.hp) + (r.max !== '' ? '/' + r.max : '');
+        inp.placeholder = 'HP / poeng';
+        hb.replaceWith(inp); stop(inp); inp.focus(); inp.select();
+        var done = false;
+        function commit(ok){
+          if (done) return; done = true;
+          if (ok) {
+            var v = inp.value.replace(/\s+/g, '').replace(/[−–]/g, '-'), m;
+            if (v === '') { r.hp = ''; r.max = ''; }
+            else if ((m = v.match(/^([+-])(\d{1,5})$/))) { var cur = r.hp === '' ? (r.max === '' ? 0 : r.max) : r.hp; r.hp = cur + (m[1] === '+' ? 1 : -1) * Number(m[2]); if (r.max !== '' && m[1] === '+') r.hp = Math.min(r.max, r.hp); }
+            else if ((m = v.match(/^(-?\d{1,5})?\/(\d{1,5})?$/))) { if (m[1] !== undefined) r.hp = Number(m[1]); if (m[2] !== undefined) r.max = Number(m[2]); else if (m[1] === undefined) r.max = ''; }
+            else if ((m = v.match(/^-?\d{1,5}$/))) r.hp = Number(v);
+            save();
+          }
+          render();
+        }
+        inp.addEventListener('keydown', function(e){ if (e.key === 'Enter') commit(true); if (e.key === 'Escape') commit(false); });
+        inp.addEventListener('blur', function(){ commit(true); });
+      }
+      function showCur(){
+        var el = d.cur && list.querySelector('.trk-row[data-id="' + d.cur + '"]');
+        if (!el) return;
+        var top = el.offsetTop - list.offsetTop, bottom = top + el.offsetHeight;
+        if (top < list.scrollTop) list.scrollTop = top - 4;
+        else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight + 4;
+      }
+      function step(dir, silent){
+        var act = d.rows.filter(function(r){ return !r.out; });
+        if (!act.length) { d.cur = ''; return; }
+        var all = d.rows, i = all.findIndex(function(r){ return r.id === d.cur; });
+        if (i < 0) { d.cur = (dir > 0 ? act[0] : act[act.length - 1]).id; return; }
+        for (var k = 1; k <= all.length; k++) {
+          var j = i + dir * k, wrapped = false;
+          if (j >= all.length) { j -= all.length; wrapped = true; }
+          if (j < 0) { j += all.length; wrapped = true; }
+          if (!all[j].out || all[j].id === d.cur) {
+            if (wrapped && !silent) d.round = Math.max(1, d.round + dir);
+            d.cur = all[j].id; return;
+          }
+        }
+      }
+      function sortRows(){
+        d.rows = d.rows.map(function(r, i){ return {r:r, i:i}; }).sort(function(a, b){
+          var x = a.r.init === '' ? -1e9 : a.r.init, y = b.r.init === '' ? -1e9 : b.r.init;
+          return y - x || a.i - b.i;
+        }).map(function(o){ return o.r; });
+      }
+      q('.trk-next').onclick = function(){ step(1); render(); save(); };
+      q('.trk-prev').onclick = function(){ step(-1); render(); save(); };
+      q('.trk-sort').onclick = function(){ sortRows(); render(); save(); };
+      q('.trk-rollall').onclick = function(){
+        if (!d.rows.length) { toast('Legg til noen først'); return; }
+        d.rows.forEach(function(r){ if (!r.out) r.init = 1 + Math.floor(Math.random() * 20); });
+        sortRows(); d.cur = ''; step(1, true); render(); save();
+        list.querySelectorAll('.trk-row').forEach(function(el){ el.classList.add('rolled'); setTimeout(function(){ el.classList.remove('rolled'); }, 500); });
+      };
+      q('.trk-hpt').onclick = function(){ d.showHp = !d.showHp; render(); save(); };
+      var resetArm = false;
+      q('.trk-reset').onclick = function(){
+        var b = this;
+        if (!resetArm) { resetArm = true; b.classList.add('arm'); b.textContent = '↺ Sikker?'; setTimeout(function(){ resetArm = false; b.classList.remove('arm'); b.textContent = '↺'; }, 3000); return; }
+        resetArm = false; b.classList.remove('arm'); b.textContent = '↺';
+        d.round = 1; d.cur = ''; d.rows.forEach(function(r){ r.init = ''; }); render(); save();
+      };
+      function addName(name){
+        name = String(name || '').trim().slice(0, 40);
+        if (!name) return false;
+        if (d.rows.length >= 80) { toast('Maks 80 i lista'); return false; }
+        d.rows.push({id:'r' + Math.random().toString(36).slice(2, 9), name:name, init:'', hp:'', max:'', note:'', out:false});
+        return true;
+      }
+      stop(newIn);
+      newIn.addEventListener('keydown', function(e){ if (e.key === 'Enter') { if (addName(newIn.value)) { newIn.value = ''; render(); save(); list.scrollTop = list.scrollHeight; } } });
+      q('.trk-addbtn').onclick = function(){ if (addName(newIn.value || 'Spiller ' + (d.rows.length + 1))) { newIn.value = ''; render(); save(); list.scrollTop = list.scrollHeight; } newIn.focus(); };
+      q('.trk-cl').onclick = function(){
+        var cl = (state.classList || []).filter(function(n){ return !d.rows.some(function(r){ return r.name === n; }); });
+        if (!(state.classList || []).length) { toast('Klasselista er tom – legg inn navn under 👥 Klasseliste i topplinja'); return; }
+        if (!cl.length) { toast('Alle i klasselista er allerede med'); return; }
+        cl.forEach(addName); render(); save();
+      };
+      render();
+    }
+  },
+
   dice: {
     title:'Terning', icon:'🎲', size:[400,320], min:[200,150],
     init:function(){ return {die:6, count:1, mod:0, modEach:false, last:[], hist:[]}; },
@@ -2198,7 +2428,7 @@ var TYPES = {
       d.hist = d.hist.filter(function(x){ return typeof x === 'string'; }).slice(0, 6);
       body.innerHTML =
         '<div class="dc-types">' + DICE_TYPES.map(function(n){ return '<button class="tt dc-t" data-die="' + n + '">d' + n + '</button>'; }).join('') +
-          '<button class="tt dc-t" data-die="coin" title="Myntkast">🪙</button></div>' +
+          '<button class="tt dc-t" data-die="coin" title="Myntkast">🪙</button><button class="tt dc-trk" title="Åpne turrekkefølge – hvem har tur? (brettspill, rollespill, presentasjoner)">🔄</button></div>' +
         '<div class="dc-area" title="Trykk for å kaste"></div>' +
         '<div class="dc-sum"></div>' +
         '<div class="row ess dc-ctrl">' +
@@ -2293,6 +2523,11 @@ var TYPES = {
       modIn.onchange = function(){ d.mod = Math.max(-99, Math.min(99, parseInt(modIn.value, 10) || 0)); update(); save(); };
       modIn.addEventListener('keydown', function(e){ e.stopPropagation(); });
       q('.dc-roll').onclick = roll;
+      q('.dc-trk').onclick = function(){
+        var ex = state.widgets.filter(function(x){ return x.type === 'tracker'; })[0];
+        if (ex && widgetEls[ex.id]) { ex.z = topZ() + 1; widgetEls[ex.id].style.zIndex = ex.z; widgetEls[ex.id].classList.add('flash'); setTimeout(function(){ if (widgetEls[ex.id]) widgetEls[ex.id].classList.remove('flash'); }, 700); save(); toast('Turrekkefølgen er allerede på tavla'); return; }
+        addWidget('tracker', null, [w.x + w.w + 16, w.y]);
+      };
       area.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
       area.onclick = roll;
       update();
@@ -4466,7 +4701,7 @@ dock.innerHTML = '';
 // Verktøyene samlet i grupper som åpner seg oppover
 var DOCK_GROUPS = [
   {icon:'⏱️', name:'Tid', items:['timer','stopwatch','clock']},
-  {icon:'🙋', name:'Klasserom', items:['namepicker','groups','dice','traffic','symbols']},
+  {icon:'🙋', name:'Klasserom', items:['namepicker','groups','dice','tracker','traffic','symbols']},
   {icon:'✏️', name:'Skriv og tegn', items:['text','draw','math']},
   {icon:'🖼️', name:'Bilde og innhold', items:['image','embed']}
 ];
