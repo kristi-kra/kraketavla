@@ -342,12 +342,25 @@ background:var(--note-bg);border-color:transparent;border-radius:4px;box-shadow:
 .dc-area{flex:1;min-height:0;width:100%;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:6px;cursor:pointer;overflow:hidden}
 .dc-die{width:60px;aspect-ratio:1;flex:0 0 auto}
 .dc-die svg{display:block;width:100%;height:100%;overflow:visible}
-.dc-die svg > :not(text):not(.dl){fill:color-mix(in srgb, var(--dc-col) 22%, transparent);stroke:var(--dc-col);stroke-width:4;stroke-linejoin:round}
+.dc-die:not(.dc-coin) svg > :not(text):not(.dl){fill:color-mix(in srgb, var(--dc-col) 22%, transparent);stroke:var(--dc-col);stroke-width:4;stroke-linejoin:round}
 .dc-die .dl{fill:none;stroke:var(--dc-col);stroke-width:2;opacity:.55}
-.dc-die text{fill:var(--ink);font-family:var(--num-font);font-weight:800}
+.dc-die:not(.dc-coin) text{fill:var(--ink);font-family:var(--num-font);font-weight:800}
 .dc-die text.dc-modv{fill:var(--accent);font-weight:700}
 .dc-modmode{font-size:11px;height:22px;padding:0 6px;margin-left:3px;white-space:nowrap}
 .dc-die.spin{animation:dcspin .18s linear infinite}
+.dc-coinbtn svg{width:20px;height:20px;display:block}
+.st-coin svg{width:96%!important;height:96%!important}
+.st-coin{transition:transform .18s ease-in}
+.st-coin.flip-out{transform:scaleX(0)}
+.st-coin.flip-in{animation:stFlipIn .18s ease-out}
+@keyframes stFlipIn{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.st-flip{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);z-index:3;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--board-color);color:var(--ink);font-size:17px;line-height:1;cursor:pointer;opacity:0;transition:opacity .15s}
+.sticker:hover .st-flip,.sticker.sel .st-flip{opacity:.9}
+.st-flip:hover{opacity:1!important;border-color:var(--accent)}
+@media (hover:none){.st-flip{opacity:.6}}
+.dc-coin svg{filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+.dc-coin.spin{animation:dcflip .2s linear infinite}
+@keyframes dcflip{0%{transform:scaleX(1)}50%{transform:scaleX(.15)}100%{transform:scaleX(1)}}
 @keyframes dcspin{0%{transform:rotate(-10deg) scale(.94)}50%{transform:rotate(10deg) scale(1.04)}100%{transform:rotate(-10deg) scale(.94)}}
 .dc-sum{font-family:var(--num-font);font-weight:700;font-size:clamp(13px,7cqmin,40px);text-align:center;font-variant-numeric:tabular-nums;line-height:1.1}
 .dc-sum.crit{color:#f7c948}
@@ -2623,7 +2636,7 @@ var TYPES = {
       d.hist = d.hist.filter(function(x){ return typeof x === 'string'; }).slice(0, 6);
       body.innerHTML =
         '<div class="dc-types">' + DICE_TYPES.map(function(n){ return '<button class="tt dc-t" data-die="' + n + '">d' + n + '</button>'; }).join('') +
-          '<button class="tt dc-t" data-die="coin" title="Myntkast">🪙</button><button class="tt dc-trk" title="Åpne turrekkefølge – hvem har tur? (brettspill, rollespill, presentasjoner)">🔄</button></div>' +
+          '<button class="tt dc-t dc-coinbtn" data-die="coin" title="Myntkast med kråkemerket: kron (kråka) eller mynt (stjerna)"><svg viewBox="0 0 100 100">' + coinFace('K') + '</svg></button><button class="tt dc-trk" title="Åpne turrekkefølge – hvem har tur? (brettspill, rollespill, presentasjoner)">🔄</button></div>' +
         '<div class="dc-area" title="Trykk for å kaste"></div>' +
         '<div class="dc-sum"></div>' +
         '<div class="row ess dc-ctrl">' +
@@ -2820,11 +2833,31 @@ var TYPES = {
 
   sticker: {
     title:'Klistremerke', icon:'🐦‍⬛', size:[110,110], min:[44,44], bare:true, hidden:true,
-    init:function(){ return {char:'⭐', text:false, img:'', ico:'', pin:''}; },
+    init:function(){ return {char:'⭐', text:false, img:'', ico:'', pin:'', coin:'', coinTheme:''}; },
     render:function(body, w){
+      if (w.data.coin === 'K' || w.data.coin === 'M') {
+        var sc = document.createElement('div'); sc.className = 'st-ico st-coin'; var cth = w.data.coinTheme === 'gold' ? 'gold' : 'cu'; sc.innerHTML = '<svg viewBox="0 0 100 100">' + coinFace(w.data.coin, cth) + '</svg>'; body.appendChild(sc);
+        var fb = document.createElement('button'); fb.className = 'st-flip'; fb.title = 'Snu merket'; fb.setAttribute('aria-label', 'Snu merket'); fb.textContent = '↻';
+        fb.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
+        fb.addEventListener('dblclick', function(e){ e.stopPropagation(); });
+        var flipping = false;
+        fb.onclick = function(e){
+          e.stopPropagation(); if (flipping) return; flipping = true;
+          sc.classList.add('flip-out');
+          setTimeout(function(){
+            w.data.coin = w.data.coin === 'K' ? 'M' : 'K';
+            sc.innerHTML = '<svg viewBox="0 0 100 100">' + coinFace(w.data.coin, cth) + '</svg>';
+            sc.classList.remove('flip-out'); sc.classList.add('flip-in');
+            setTimeout(function(){ sc.classList.remove('flip-in'); flipping = false; }, 180);
+            save();
+          }, 180);
+        };
+        body.appendChild(fb);
+        return;
+      }
       if (w.data.ico && ICO[w.data.ico]) { var si = document.createElement('div'); si.className = 'st-ico'; si.innerHTML = ico(w.data.ico); body.appendChild(si); return; }
       if (w.data.pin && PIN_ALL[w.data.pin] && !PIN_ALL[w.data.pin].emoji) { var sp = document.createElement('div'); sp.className = 'st-ico st-pin'; sp.innerHTML = pinIconHtml(w.data.pin, '', 0); body.appendChild(sp); return; }
-      w.data.ico = ''; w.data.pin = '';
+      w.data.ico = ''; w.data.pin = ''; w.data.coin = '';
       if (typeof w.data.img === 'string' && w.data.img && IMG_DATA_RE.test(w.data.img)) {
         var im = document.createElement('img'); im.className = 'st-img'; im.alt = ''; im.draggable = false; im.src = w.data.img;
         body.appendChild(im); return;
@@ -3133,9 +3166,71 @@ var DIE_SHAPES = {
   coin:'<circle cx="50" cy="50" r="45"/><circle class="dl" cx="50" cy="50" r="36"/>'
 };
 var DIE_COLORS = {4:'#e74c3c', 6:'#f5f2ea', 8:'#3498db', 10:'#2ecc71', 12:'#9b59b6', 20:'#f39c12', 100:'#1abc9c', coin:'#e0a526'};
+// Kråkemerket: egen mynt med kråke (kron) og stjerne (mynt), tegnet etter klassens merke
+var COIN_CU = '#b8743d', COIN_CU2 = '#8f5427', COIN_WH = '#eef1ee';
+var COIN_EDGE = (function(){
+  var p = [], n = 34;
+  for (var i = 0; i <= n * 8; i++) {
+    var a = i / (n * 8) * Math.PI * 2, r = 47.2 + 1.6 * Math.cos(a * n);
+    p.push((50 + r * Math.cos(a)).toFixed(2) + ' ' + (50 + r * Math.sin(a)).toFixed(2));
+  }
+  return 'M' + p.join(' L') + ' Z';
+})();
+function coinStar(cx, cy, R, r){
+  var pts = [];
+  for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r : R; pts.push((cx + rr * Math.cos(a)).toFixed(2) + ',' + (cy + rr * Math.sin(a)).toFixed(2)); }
+  return pts;
+}
+var COIN_THEMES = {cu:{bg:'#eef1ee', edge:'#c9cfc9', m:'#b8743d', m2:'#8f5427', crow:'#191513'}, gold:{bg:'#141416', edge:'#3a3326', m:'#d8b04c', m2:'#a8842c', crow:'#000000'}};
+function coinFace(val, theme){
+  var T = COIN_THEMES[theme] || COIN_THEMES.cu, COIN_CU = T.m, COIN_CU2 = T.m2, COIN_WH = T.bg;
+  var s = '<path d="' + COIN_EDGE + '" fill="' + COIN_WH + '" stroke="' + T.edge + '" stroke-width=".6"/>';
+  if (theme === 'gold' && val !== 'M') s += '<path d="' + COIN_EDGE + '" fill="none" stroke="' + T.m + '" stroke-width="1.2" opacity=".85"/>';
+  if (val === 'K') {
+    s += '<circle cx="50" cy="50" r="43.2" fill="none" stroke="' + COIN_CU + '" stroke-width="5.2"/>' +
+      '<circle cx="50" cy="50" r="43.2" fill="none" stroke="' + COIN_CU2 + '" stroke-width="5.2" stroke-dasharray=".7 1.4" opacity=".45"/>' +
+      '<circle cx="50" cy="50" r="38.6" fill="none" stroke="' + COIN_CU + '" stroke-width="1.1"/>' +
+      '<defs><path id="coinArc" d="M22.5 50 A27.5 27.5 0 0 1 77.5 50"/></defs>' +
+      '<text font-family="Trebuchet MS, Verdana, sans-serif" font-size="10.5" font-weight="700" fill="' + COIN_CU + '" letter-spacing=".5"><textPath href="#coinArc" startOffset="50%" text-anchor="middle">Flink!</textPath></text>' +
+      '<path d="M28.6 63 A22.5 22.5 0 1 1 71.4 63" fill="none" stroke="' + COIN_CU + '" stroke-width="1.2" stroke-linecap="round"/>' +
+      '<path d="M30 68 L69 61.5" stroke="' + COIN_CU + '" stroke-width="2.6" stroke-linecap="round"/><path d="M37 66.8 L33.5 62.5 M57 63.5 L60 66" stroke="' + COIN_CU + '" stroke-width="1.3" stroke-linecap="round"/>' +
+      '<path d="M33 40.5 L40.5 37 Q43 33 47.5 33 Q53 33.5 56 39 Q60 46 63.5 53.5 L69 63 L63.5 62.5 Q57 61 52 61 Q46 60.5 44.5 54 Q43.5 48.5 42.5 45 Q41.5 42.5 38 42.3 Z" fill="' + T.crow + '" stroke="' + COIN_CU + '" stroke-width="1.1" stroke-linejoin="round"/>' +
+      '<path d="M33 40.5 L40.8 40.2" stroke="' + COIN_CU + '" stroke-width=".8"/>' +
+      '<circle cx="45.3" cy="37.2" r="1.05" fill="' + COIN_CU + '"/>' +
+      '<path d="M48.5 46 Q53.5 43.5 57 51 L63.5 61 M50.5 50.5 L58 60.5 M53 47.5 L61 59.2" fill="none" stroke="' + COIN_CU + '" stroke-width=".9" stroke-linecap="round"/>' +
+      '<path d="M49 61 L48.4 64.8 M54 61.3 L53.8 64" stroke="' + COIN_CU + '" stroke-width="1.2" stroke-linecap="round"/>';
+    [[150, 3], [120, 2.7], [90, 2.7], [60, 2.7], [30, 3]].forEach(function(p){ var a = p[0] * Math.PI / 180, r = 31.5; s += '<polygon points="' + coinStar(50 + r * Math.cos(a), 52 + r * Math.sin(a) * .9, p[1], 1.25).join(' ') + '" fill="' + COIN_CU + '"/>'; });
+  } else if (val === 'M' && theme === 'gold') {
+    var G = '#e5a224', K = COIN_WH;
+    s += '<g stroke="' + K + '" stroke-width="1.3" stroke-linejoin="round">' +
+      '<path d="M43 47 Q40.5 35 44 24 Q45.5 19 48.5 19.5 Q51.5 20.5 52.5 28 Q53.5 41 59.5 47.5 V80 H45 Q43 80 43 77 Z" fill="' + G + '"/>' +
+      '<rect x="60.5" y="48.5" width="13.5" height="31.5" rx="1" fill="' + G + '"/>' +
+      '<rect x="30" y="46.5" width="17.5" height="7" rx="3.4" fill="' + G + '"/>' +
+      '<rect x="29" y="54.5" width="18.5" height="7" rx="3.4" fill="' + G + '"/>' +
+      '<rect x="29.5" y="62.5" width="18" height="7" rx="3.4" fill="' + G + '"/>' +
+      '<rect x="31" y="70.5" width="16.5" height="6.5" rx="3.2" fill="' + G + '"/>' +
+      '</g>' +
+      '<path d="M46.5 47.5 Q49 57 55.5 61 Q53.5 61.5 52.5 60" fill="none" stroke="' + K + '" stroke-width="1.3" stroke-linecap="round"/>';
+  } else if (val === 'M') {
+    var o = coinStar(50, 52, 35, 15), c = coinStar(50, 52, 2, 8).filter(function(_, i){ return i % 2; }), inn = coinStar(50, 52, 28.5, 11.5);
+    s += '<g transform="rotate(14 50 52)"><polygon points="' + o.join(' ') + '" fill="none" stroke="' + COIN_CU + '" stroke-width="3.4" stroke-linejoin="round"/>' +
+      '<polygon points="' + inn.join(' ') + '" fill="none" stroke="' + COIN_CU2 + '" stroke-width=".9" stroke-linejoin="round" opacity=".7"/>';
+    for (var i = 1; i < 10; i += 2) s += '<line x1="50" y1="52" x2="' + o[i].split(',')[0] + '" y2="' + o[i].split(',')[1] + '" stroke="' + COIN_CU + '" stroke-width="3" stroke-linecap="round"/>';
+    s += '<polygon points="' + c.join(' ') + '" fill="' + COIN_CU + '" stroke="' + COIN_CU + '" stroke-width="2.5" stroke-linejoin="round"/></g>';
+  } else {
+    s += '<circle cx="50" cy="50" r="43.2" fill="none" stroke="' + COIN_CU + '" stroke-width="5.2"/><text x="50" y="52" font-size="40" font-weight="700" fill="' + COIN_CU + '" text-anchor="middle" dominant-baseline="central" font-family="Trebuchet MS, Verdana, sans-serif">?</text>';
+  }
+  return s;
+}
 function dieSvg(type, val, rolling, modded){
   var el = document.createElement('div'); el.className = 'dc-die' + (rolling ? ' spin' : '');
-  var txt = type === 'coin' ? (val === 'K' ? 'K' : val === 'M' ? 'M' : '?') : String(val);
+  if (type === 'coin') {
+    el.classList.add('dc-coin');
+    el.innerHTML = '<svg viewBox="0 0 100 100">' + coinFace(val) + '</svg>';
+    el.title = val === 'K' ? 'Kron – kråka' : val === 'M' ? 'Mynt – stjerna' : '';
+    return el;
+  }
+  var txt = String(val);
   var fs = txt.length >= 3 ? 30 : txt.length === 2 ? 38 : 46, ty = type === 4 ? 70 : type === 10 || type === 100 ? 50 : 52;
   el.innerHTML = '<svg viewBox="0 0 100 100" style="--dc-col:' + DIE_COLORS[type] + '">' + DIE_SHAPES[type] +
     '<text x="50" y="' + ty + '" font-size="' + fs + '" text-anchor="middle" dominant-baseline="central">' + txt + '</text>' +
@@ -4126,12 +4221,12 @@ function openPicker(){
   }
   function showKt(){
     tip.textContent = 'Kråketavlas egne tegnede symboler. Klikk for å legge på tavla, eller dra dit du vil ha dem.';
-    [['Verktøy og klasserom', KT_ICONS.map(function(n){ return {ico:n}; })], ['Gamle kart', PIN_OLD.map(function(p){ return {pin:p.id}; })]].forEach(function(sec){
+    [['Kråkemerket', [{coin:'K', coinTheme:'gold'}, {coin:'K'}]], ['Verktøy og klasserom', KT_ICONS.map(function(n){ return {ico:n}; })], ['Gamle kart', PIN_OLD.map(function(p){ return {pin:p.id}; })]].forEach(function(sec){
       var h = document.createElement('div'); h.className = 'pk-sec'; h.textContent = sec[0]; grid.appendChild(h);
       sec[1].forEach(function(pl){
         var b = document.createElement('button'); b.className = 'pk-item pk-ico';
-        b.innerHTML = pl.ico ? ico(pl.ico) : pinIconHtml(pl.pin, '', 0);
-        b.title = pl.ico ? pl.ico : PIN_ALL[pl.pin].name;
+        b.innerHTML = pl.coin ? '<svg viewBox="0 0 100 100">' + coinFace(pl.coin, pl.coinTheme) + '</svg>' : pl.ico ? ico(pl.ico) : pinIconHtml(pl.pin, '', 0);
+        b.title = pl.coin ? (pl.coinTheme === 'gold' ? 'Kråkemerket i svart og gull – tommel opp på baksiden. Snu med ↻' : 'Kråkemerket i hvitt og kobber – stjerne på baksiden. Snu med ↻') : pl.ico ? pl.ico : PIN_ALL[pl.pin].name;
         bindPickerItem(b, pl, null, null, b.innerHTML);
         grid.appendChild(b);
       });
