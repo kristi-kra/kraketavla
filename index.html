@@ -2,6 +2,7 @@
 <html lang="no">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kråketavla</title>
 <meta name="application-name" content="Kråketavla">
@@ -46,7 +47,28 @@ border:12px solid #6b4426;border-image:var(--grain),var(--wood);border-image-sli
 #hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--ink-soft);font-family:var(--chalk-font);font-size:24px;text-align:center;padding:20px;pointer-events:none;text-shadow:var(--glow)}
 
 /* Krittholder med verktøy */
-#dock{display:flex;justify-content:center;padding:0 6px 8px}
+#dock{display:flex;justify-content:center;padding:0 60px 8px;position:relative}
+.gear-btn{position:absolute;left:10px;bottom:10px;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.18);color:#f1e4c8;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;opacity:.8;transition:opacity .15s,transform .3s}
+.gear-btn:hover{opacity:1;transform:rotate(30deg)}
+@media (max-width:860px){#dock{padding:0 6px 8px} .gear-btn{bottom:auto;top:-52px;left:16px;background:rgba(20,22,24,.55)}}
+body.focus .gear-btn{top:auto;bottom:10px}
+.gear-btn .ti .ico{width:28px;height:28px}
+.set-box{width:min(560px,94vw)!important}
+.set-sec{margin-bottom:14px}
+.set-h{font-weight:700;font-size:14px;color:#3a2414;margin-bottom:6px}
+.set-row{display:flex;gap:8px;flex-wrap:wrap}
+.set-fonts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.set-font{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 10px;border:1.5px solid #d9cdb6;border-radius:10px;background:#fff;cursor:pointer;text-align:left}
+.set-font.on{border-color:#2f4a3a;box-shadow:0 0 0 2px rgba(47,74,58,.25);background:#f3f7f2}
+.set-fs{font-size:21px;color:#2b2b2b;line-height:1.2}
+.set-fn{font-size:12px;color:#7a6a55}
+.set-note{margin:6px 0 0}
+.set-kk{display:flex;gap:12px;align-items:center;background:#2f3437;color:#f1e4c8;border-radius:12px;padding:12px 16px;border:3px solid #6b4426}
+.set-kk-ico{flex-shrink:0;color:#f1e4c8}
+.set-kk-ico .ico{width:46px;height:46px}
+.set-kk-msg{margin:0 0 4px;font-family:var(--chalk-font);font-size:17px;line-height:1.35}
+.set-kk-sig{margin:0;font-size:13px;opacity:.85;font-style:italic}
+.set-box h2 .ico{display:inline-block;width:24px;height:24px;vertical-align:-5px;color:#3a2414}
 /* «Bare tavla»: topp- og bunnlinja skjules, og tavla bruker hele flaten */
 #peekStrip,#focusExit{display:none}
 body.focus #focusExit{top:16px}
@@ -253,6 +275,23 @@ input[type=number]{width:62px}
 background:var(--note-bg);border-color:transparent;border-radius:4px;box-shadow:0 10px 20px rgba(0,0,0,.35),inset 0 -18px 24px -20px rgba(0,0,0,.18)}
 .widget.note .w-head{border-bottom-color:rgba(0,0,0,.12)}
 .c-def{color:var(--ink)}.c-yel{color:var(--c-yel)}.c-pink{color:var(--c-pink)}.c-blue{color:var(--c-blue)}.c-green{color:var(--c-green)}.c-orange{color:var(--c-orange)}.c-red{color:var(--c-red)}
+.txt ul.tchk{list-style:none;padding-left:.15em}
+.txt ul.tchk ul.tchk{padding-left:1.6em}
+.txt ul.tchk > li::before{content:'';display:inline-block;width:1em;height:1em;margin-right:.45em;vertical-align:-.14em;box-sizing:border-box;border:.12em solid currentColor;border-radius:.2em;opacity:.9;background:no-repeat center/120% 120%;transition:background-color .15s;text-decoration:none}
+.txt ul.tchk > li[data-done]::before{background-color:rgba(102,187,106,.22);border-color:#66bb6a;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.5 L8.2 14.5 L16.5 4.5' fill='none' stroke='%237ee081' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.widget.note .txt ul.tchk > li[data-done]::before,.light-board .txt ul.tchk > li[data-done]::before{border-color:#2e7d32;background-color:rgba(46,125,50,.14);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.5 L8.2 14.5 L16.5 4.5' fill='none' stroke='%232e7d32' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.txt ul.tchk > li[data-done]{opacity:.75;text-decoration:line-through;text-decoration-thickness:.08em;text-decoration-color:currentColor}
+.txt ul.tchk > li.tchk-pop::before{animation:chkPop .25s}
+@keyframes chkPop{50%{transform:scale(1.25)}}
+.txt.chk-hover{cursor:pointer}
+.f-kritt{font-family:"Segoe Print","Chalkboard SE","Chalkboard","Bradley Hand","Comic Sans MS",system-ui,sans-serif!important}
+.f-enkel{font-family:"Segoe UI",Roboto,"Noto Sans",Arial,system-ui,sans-serif!important}
+.f-lese{font-family:Verdana,"Atkinson Hyperlegible",Tahoma,"DejaVu Sans","Noto Sans",sans-serif!important}
+.f-bok{font-family:Georgia,"Noto Serif","Tinos","Times New Roman",serif!important}
+.f-maskin{font-family:"Courier New",Cousine,"Noto Sans Mono",monospace!important}
+.tt.tt-font{font-family:Georgia,serif;font-weight:700}
+.txt[data-font]{font-family:var(--win-font)!important}
+.f-def{font-family:var(--win-font,var(--chalk-font))!important}
 .txt h1,.txt h2,.txt h3{margin:0;font-weight:700;line-height:1.2}
 .txt h1{font-size:1.6em}.txt h2{font-size:1.32em}.txt h3{font-size:1.12em}
 .txt blockquote{margin:0 0 0 1.5em!important;padding:0!important;border:none!important}
@@ -505,8 +544,36 @@ body.dragging iframe{pointer-events:none}
 .inst-rot[data-deg]:after{content:attr(data-deg);position:absolute;top:-24px;left:50%;transform:translateX(-50%);background:#1d2433;color:#fff;font-size:12px;padding:2px 6px;border-radius:5px;white-space:nowrap}
 @container (max-height:200px){.mt-top{display:none}}
 .mt-tbox{position:absolute;z-index:2;pointer-events:none}
-.mt-calc{position:absolute;z-index:4;width:236px;background:#1f2326;border-radius:12px;padding:0 8px 8px;box-shadow:0 8px 22px rgba(0,0,0,.45);outline:none;text-shadow:none;font-family:var(--num-font);touch-action:none}
-.mt-calc:focus-visible{box-shadow:0 0 0 2px #2d6cdf,0 8px 22px rgba(0,0,0,.45)}
+.mt-calc{position:absolute;z-index:4;outline:none;touch-action:none;border-radius:12px}
+.mc-in{position:relative;width:236px;background:#1f2326;border-radius:12px;padding:0 8px 8px;box-shadow:0 8px 22px rgba(0,0,0,.45);text-shadow:none;font-family:var(--num-font)}
+.mt-calc:focus-visible .mc-in{box-shadow:0 0 0 2px #2d6cdf,0 8px 22px rgba(0,0,0,.45)}
+.mc-hb{display:flex;align-items:center;gap:2px}
+.mc-in{display:flex;flex-direction:column}
+.mc-body{display:flex;flex-direction:column;flex:1;min-height:0}
+.mc-side{display:contents}
+.mc-body .mc-disp{order:1}.mc-body .mc-keys{order:2}.mc-body .mc-ins{order:3}
+.mc-in.fixed-h .mc-keys{flex:1;min-height:0;grid-auto-rows:1fr}
+.mc-in.fixed-h .mc-k{height:auto;min-height:18px}
+.mc-in.fixed-h .mc-disp{flex:none}
+.mc-in.fixed-h .mc-ins{flex:none}
+.mc-in:not(.lay-normal) .mc-k.eq{grid-column:auto}
+.mc-in.lay-narrow .mc-k{font-size:15px}
+.mc-in.lay-narrow .mc-ins{font-size:12px}
+.mc-in.lay-flat .mc-body,.mc-in.lay-flat2 .mc-body{flex-direction:row;gap:7px}
+.mc-in.lay-flat .mc-side,.mc-in.lay-flat2 .mc-side{display:flex;flex-direction:column;flex:none;width:32%;min-width:104px;max-width:220px}
+.mc-in.lay-flat .mc-disp,.mc-in.lay-flat2 .mc-disp{flex:1;margin:0;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.mc-in.lay-flat .mc-ins,.mc-in.lay-flat2 .mc-ins{margin-top:5px}
+.mc-in.lay-flat .mc-keys,.mc-in.lay-flat2 .mc-keys{flex:1;min-width:0;grid-auto-rows:1fr;gap:4px}
+.mc-in.lay-flat2 .mc-res{font-size:18px;min-height:22px}
+.mc-in.lay-flat2 .mc-expr{font-size:11px;min-height:13px}
+.mc-in.lay-flat2 .mc-k{font-size:14px}
+.mc-in.lay-flat2 .mc-ins{height:24px;font-size:11px;margin-top:4px}
+.mc-in.lay-flat2 .mc-head{padding:2px}
+.mc-t{display:inline-flex;align-items:center;gap:5px}
+.mc-t .ico{width:16px;height:16px}
+.mc-z{border:none;background:transparent;color:#cfd6e2;font-size:16px;font-weight:700;cursor:pointer;width:24px;height:24px;border-radius:6px;line-height:1}
+.mc-z:hover{background:rgba(255,255,255,.12)}
+.mc-rz{position:absolute;right:2px;bottom:2px;width:16px;height:16px;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 50%,rgba(207,214,226,.55) 50%,rgba(207,214,226,.55) 58%,transparent 58%,transparent 70%,rgba(207,214,226,.55) 70%,rgba(207,214,226,.55) 78%,transparent 78%);border-bottom-right-radius:10px}
 .mc-head{display:flex;align-items:center;justify-content:space-between;color:#cfd6e2;font-size:12px;font-weight:600;padding:5px 2px;cursor:move;user-select:none;touch-action:none}
 .mc-x{border:none;background:transparent;color:#cfd6e2;font-size:18px;cursor:pointer;width:24px;height:24px;border-radius:6px}
 .mc-x:hover{background:rgba(255,255,255,.12)}
@@ -758,7 +825,7 @@ body.dragging iframe{pointer-events:none}
     <button class="tb" id="bClear" title="Tøm tavla"><span class="ti" data-ico="svamp">🗑</span><span class="tl t2"> Tøm</span></button>
   </header>
   <main id="board"><div id="hint" hidden>Legg til verktøy fra menyen nederst</div><div id="stage"></div><canvas id="annotCan"></canvas><canvas id="laserCan"></canvas></main>
-  <nav id="dock"><div class="dock-row" id="dockRow"></div></nav>
+  <nav id="dock"><button id="bSettings" class="gear-btn" title="Innstillinger: språk og skrift" aria-label="Innstillinger"><span class="ti" data-ico="tannhjul">⚙</span></button><div class="dock-row" id="dockRow"></div></nav>
   <div id="peekStrip" aria-hidden="true"></div>
   <div id="peekTopStrip" aria-hidden="true"></div>
   <button id="focusExit" title="Vis topp- og bunnlinja igjen (F eller Esc)" aria-label="Vis topp- og bunnlinja igjen"><span class="ti" data-ico="baretavla">⛶</span></button>
@@ -977,7 +1044,7 @@ var ICO = {
 var TYPE_ICO = {timer:'tid', stopwatch:'lommeur', clock:'peisur', namepicker:'hatt', groups:'grupper', dice:'terning', tracker:'tur', traffic:'lykt', symbols:'skilt',
   text:'rull', draw:'pensel', math:'passer', image:'bilde', embed:'globus'};
 function icoInner(name){
-  var g = ICO[name]; if (!g) return '';
+  var g = has(ICO, name) ? ICO[name] : ''; if (!g) return '';
   return g.replace(/"A"/g, '"var(--ico-a,#d9a84a)"').replace(/"R"/g, '"var(--ico-r,#b5432f)"').replace(/"F"/g, '"var(--ico-f,#1c1410)"');
 }
 // Ikonet som en gruppe inne i en annen SVG (brukes i forhåndsvisningen av maler)
@@ -1030,11 +1097,13 @@ Object.assign(ICO, {
   staffeli: '<rect x="-20" y="-22" width="40" height="28" rx="1.5" fill="currentColor" fill-opacity=".08"/><path d="M-12 -2 L-4 -12 L4 -6 L12 -16" stroke="A" stroke-width="2.6"/><path d="M-10 6 L-16 24 M10 6 L16 24 M0 6 V20"/>'
 });
 var TPL_ICO = {matte:'passer', tekst:'rull', tegning:'pensel', postit:'lapp', gruppe:'grupper', start:'klasserom', bilde:'bilde', innhold:'globus', video:'staffeli', stille:'stille'};
+ICO.sjekk = '<rect x="-20" y="-20" width="40" height="40" rx="5"/><path d="M-11 0 L-3 9 L13 -11" stroke="A" stroke-width="4"/>';
+ICO.tannhjul = '<path d="M14.1 -5.0 L20.5 -4.6 L20.5 4.6 L14.1 5.0 L13.5 6.5 L17.7 11.3 L11.3 17.7 L6.5 13.5 L5.0 14.1 L4.6 20.5 L-4.6 20.5 L-5.0 14.1 L-6.5 13.5 L-11.3 17.7 L-17.7 11.3 L-13.5 6.5 L-14.1 5.0 L-20.5 4.6 L-20.5 -4.6 L-14.1 -5.0 L-13.5 -6.5 L-17.7 -11.3 L-11.3 -17.7 L-6.5 -13.5 L-5.0 -14.1 L-4.6 -20.5 L4.6 -20.5 L5.0 -14.1 L6.5 -13.5 L11.3 -17.7 L17.7 -11.3 L13.5 -6.5 Z" fill="A" fill-opacity=".28"/><circle r="6.5"/>';
 var SYMBOL_ICO = {stille:'stille', hviske:'hviske', snakke:'snakke', alene:'alene', par:'par', gruppe:'grupper', hand:'hand', lytt:'lytt', pause:'pause'};
 // Emoji på knapper inne i verktøyene byttes automatisk mot de tegnede ikonene
 var EMO_ICO = {'🎲':'terning', '📍':'nal', '👥':'protokoll', '✏️':'blyant', '✏':'blyant', '🗑️':'soppel', '🗑':'soppel', '🔗':'lenke', '🧮':'kuleramme', '🖼️':'bilde',
   '🔄':'tur', '💬':'boble', '🔀':'stokk', '🖍️':'tusj', '🖍':'tusj', '📏':'linjal', '🧽':'svamp', '🏷️':'merkelapp', '🏷':'merkelapp', '🗺️':'kart', '💤':'sovn', '🪙':'mynt',
-  '📚':'bibliotek', '⬆':'opplast', '⬆️':'opplast', '📕':'dokument', '📄':'dokument', '📑':'kopi', '📘':'dokument', '📃':'dokument', '📝':'rull', '📐':'passer', '🕐':'peisur', '💾':'lagreknapp', '🧹':'rydd', '⚠️':'advarsel', '💨':'spray', '🪣':'botte', '💧':'drape', '🧪':'pipette'};
+  '📚':'bibliotek', '⬆':'opplast', '⬆️':'opplast', '📕':'dokument', '📄':'dokument', '📑':'kopi', '📘':'dokument', '📃':'dokument', '📝':'rull', '📐':'passer', '🕐':'peisur', '💾':'lagreknapp', '🧹':'rydd', '⚠️':'advarsel', '☑':'sjekk', '☑️':'sjekk', '💨':'spray', '🪣':'botte', '💧':'drape', '🧪':'pipette'};
 var EMO_RE = new RegExp('(' + Object.keys(EMO_ICO).sort(function(a, b){ return b.length - a.length; }).map(function(k){ return k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')\ufe0f?', 'g');
 var EMO_TEST = new RegExp(EMO_RE.source);
 var ICO_SKIP = '.txt,.pin,.pp-ic,.pin-emoji,#picker,.sticker,.lib-prev,.trk-name,.il-item .pi,input,textarea,[contenteditable="true"],.tpl-item,.ws-opt,.ws-icon,.emo,svg';
@@ -1418,6 +1487,7 @@ var TYPES = {
       function shape(tool, a, b){
         ctx.beginPath();
         if (tool === 'line') { ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+        else if (tool === 'dline') strokeDouble(ctx, a, b, ctx.lineWidth);
         else if (tool === 'rect') { var x = Math.min(a.x, b.x), y = Math.min(a.y, b.y), ww = Math.abs(b.x - a.x), hh = Math.abs(b.y - a.y); ctx.rect(x, y, ww, hh); d.fillShape ? ctx.fill() : ctx.stroke(); }
         else if (tool === 'ellipse') { ctx.ellipse((a.x + b.x)/2, (a.y + b.y)/2, Math.abs(b.x - a.x)/2 || 0.5, Math.abs(b.y - a.y)/2 || 0.5, 0, 0, Math.PI*2); d.fillShape ? ctx.fill() : ctx.stroke(); }
         else if (tool === 'arrow') {
@@ -1477,7 +1547,7 @@ var TYPES = {
         if (t === 'fill') { floodFillFree(p); persistFree(); return; }
         drawing = true; last = p; start = p; hintEl.hidden = true;
         if (t === 'pen' || t === 'erase') { pen(1, t === 'erase' ? d.width*4 : d.width, t === 'erase'); ctx.beginPath(); ctx.arc(p.x, p.y, ctx.lineWidth/2, 0, Math.PI*2); ctx.fill(); }
-        else if (t === 'marker' || ['line','rect','ellipse','arrow'].indexOf(t) >= 0) { base = ctx.getImageData(0, 0, can.width, can.height); pts = [p]; }
+        else if (t === 'marker' || ['line','dline','rect','ellipse','arrow'].indexOf(t) >= 0) { base = ctx.getImageData(0, 0, can.width, can.height); pts = [p]; }
         else if (t === 'chalk') { pen(1, d.width, false); chalkSeg(p, p); }
         else if (t === 'spray') { pen(1, d.width, false); sprayAt(p); sprayT = setInterval(function(){ sprayAt(last); }, 30); }
       }
@@ -1673,7 +1743,7 @@ var TYPES = {
       if ([20,32,48].indexOf(Number(d.grid)) < 0) d.grid = 32; else d.grid = Number(d.grid);
       if (!MATH_BG.some(function(o){ return o[0] === d.bg; })) d.bg = 'ruter';
       if ([2,4,8].indexOf(Number(d.width)) < 0) d.width = 3; else d.width = Number(d.width);
-      if (['pen','line','erase','text'].indexOf(d.tool) < 0) d.tool = 'pen';
+      if (['pen','line','dline','erase','text'].indexOf(d.tool) < 0) d.tool = 'pen';
       d.textR = Math.min(2, Math.max(0.3, Number(d.textR) || 0.75)); d.textFs = Math.min(200, Math.max(10, Number(d.textFs) || 28));
       d.texts = (Array.isArray(d.texts) ? d.texts : []).filter(function(t){ return t && typeof t.t === 'string'; }).slice(0, 300).map(function(t){
         return t.cell ? {cell:true, col:Math.round(num(t.col, 0)), row:Math.round(num(t.row, 0)), r:Math.min(2, Math.max(0.3, num(t.r, 0.75))), t:t.t.slice(0, 2000), color:COLOR_CLASS_OK[t.color] ? t.color : 'c-def'}
@@ -1684,7 +1754,8 @@ var TYPES = {
       d.ruler = inst(d.ruler, {x:60, y:70}); d.prot = inst(d.prot, {x:380, y:300});
       if (d.origin && !(isFinite(d.origin.x) && isFinite(d.origin.y))) d.origin = null;
       var c0 = (d.calc && typeof d.calc === 'object') ? d.calc : {};
-      d.calc = {on:!!c0.on, x:num(c0.x, 470), y:num(c0.y, 20), expr:typeof c0.expr === 'string' ? c0.expr.slice(0, 200) : ''};
+      d.calc = {on:!!c0.on, x:num(c0.x, 470), y:num(c0.y, 20), expr:typeof c0.expr === 'string' ? c0.expr.slice(0, 200) : '', s:Math.max(0.6, Math.min(3, num(c0.s, 1))),
+        w:c0.w ? Math.max(150, Math.min(1200, num(c0.w, 236))) : 0, h:c0.h ? Math.max(100, Math.min(1200, num(c0.h, 330))) : 0};
 
       body.innerHTML =
         '<div class="mt-top">' +
@@ -1703,6 +1774,7 @@ var TYPES = {
           '<span class="tt-sep"></span>' +
           '<button class="tt" data-tool="pen" title="Penn – skriv og tegn fritt">✏️</button>' +
           '<button class="tt" data-tool="line" title="Rett linje">╱</button>' +
+          '<button class="tt" data-tool="dline" title="Dobbel strek – f.eks. under riktig svar">═</button>' +
           '<button class="tt" data-tool="erase" title="Viskelær">🧽</button>' +
           '<span class="tt-sep"></span>' +
           '<button class="tt" data-tool="text" title="Tekst med tastatur – klikk der du vil skrive"><b>T</b></button>' +
@@ -1948,13 +2020,75 @@ var TYPES = {
                     ['1','1'],['2','2'],['3','3'],['+','+'],['%','%'],
                     ['π','π'],['0','0'],[',',','],['=','eq']];
         calcEl = document.createElement('div'); calcEl.className = 'mt-calc'; calcEl.tabIndex = 0;
-        calcEl.innerHTML = '<div class="mc-head"><span>🧮 Kalkulator</span><button class="mc-x" title="Lukk">×</button></div>' +
-          '<div class="mc-disp"><div class="mc-expr"></div><div class="mc-res"></div></div>' +
+        calcEl.innerHTML = '<div class="mc-in"><div class="mc-head"><span class="mc-t">' + ico('kuleramme') + ' Kalkulator</span><span class="mc-hb"><button class="mc-z" data-z="-1" title="Mindre kalkulator">−</button><button class="mc-z" data-z="1" title="Større kalkulator">+</button><button class="mc-x" title="Lukk">×</button></span></div>' +
+          '<div class="mc-body"><div class="mc-side"><div class="mc-disp"><div class="mc-expr"></div><div class="mc-res"></div></div>' +
+          '<button class="mc-ins" title="Skriv regnestykket og svaret på tavla">↧ Skriv på tavla</button></div>' +
           '<div class="mc-keys">' + keys.map(function(k){
             var cls = 'mc-k' + (/^[0-9,π]$/.test(k[0]) ? ' num' : '') + (k[1] === 'eq' ? ' eq' : '') + (k[1] === 'clear' || k[1] === 'back' ? ' fn' : '');
-            return '<button class="' + cls + '" data-k="' + k[1] + '">' + k[0] + '</button>'; }).join('') + '</div>' +
-          '<button class="mc-ins" title="Skriv regnestykket og svaret på tavla">↧ Skriv på tavla</button>';
+            return '<button class="' + cls + '" data-k="' + k[1] + '">' + k[0] + '</button>'; }).join('') + '</div></div>' +
+          '<span class="mc-rz" title="Dra for å endre bredde og høyde (dobbeltklikk: vanlig form)"></span></div>';
         wrap.appendChild(calcEl);
+        var calcIn = calcEl.querySelector('.mc-in');
+        // Størrelsen kan endres, men kalkulatoren holdes alltid innenfor mattevinduet
+        // Oppsett etter form: vanlig, smal (4 kolonner), flat (8×3) og ekstra flat (12×2)
+        var CALC_LAY = {
+          narrow:{cols:4, order:'clear back ( ) √ ² % ÷ 7 8 9 × 4 5 6 − 1 2 3 + 0 , π eq'},
+          flat:{cols:8, order:'7 8 9 ÷ clear back ( ) 4 5 6 × √ ² % π 1 2 3 − + 0 , eq'},
+          flat2:{cols:12, order:'clear back ( ) √ ² % π ÷ × − + 1 2 3 4 5 6 7 8 9 0 , eq'}
+        };
+        var CALC_MINW = {normal:190, narrow:150, flat:330, flat2:470};
+        function calcLayout(w, h){
+          if (h && h < 160) return 'flat2';
+          if (h && h < 250) return 'flat';
+          if (w && w < 190) return 'narrow';
+          return 'normal';
+        }
+        function applyCalcLayout(){
+          var lay = calcLayout(d.calc.w, d.calc.h), L = CALC_LAY[lay];
+          ['normal','narrow','flat','flat2'].forEach(function(n){ calcIn.classList.toggle('lay-' + n, n === lay); });
+          var keysEl = calcIn.querySelector('.mc-keys'), ord = L ? L.order.split(' ') : null;
+          keysEl.style.gridTemplateColumns = L ? 'repeat(' + L.cols + ',1fr)' : '';
+          keysEl.querySelectorAll('.mc-k').forEach(function(b){ b.style.order = ord ? String(ord.indexOf(b.getAttribute('data-k'))) : ''; });
+          return lay;
+        }
+        function applyCalcSize(){
+          var lay = applyCalcLayout();
+          if (d.calc.w && d.calc.w < CALC_MINW[lay]) d.calc.w = CALC_MINW[lay];
+          calcIn.style.width = (d.calc.w || 236) + 'px';
+          calcIn.style.height = d.calc.h ? d.calc.h + 'px' : '';
+          calcIn.classList.toggle('fixed-h', !!d.calc.h);
+          var z0 = parseFloat(calcIn.style.zoom) || 1, baseW = calcEl.offsetWidth / z0 || 236, baseH = calcEl.offsetHeight / z0 || 330;
+          var maxS = Math.min(3, (wrap.clientWidth - 8) / baseW, (wrap.clientHeight - 8) / baseH);
+          d.calc.s = Math.round(Math.max(0.6, Math.min(Math.max(0.6, maxS), d.calc.s || 1)) * 100) / 100;
+          calcIn.style.zoom = d.calc.s;
+          var cw = calcEl.offsetWidth, ch = calcEl.offsetHeight;
+          d.calc.x = Math.max(0, Math.min(wrap.clientWidth - cw, d.calc.x)); d.calc.y = Math.max(0, Math.min(wrap.clientHeight - ch, d.calc.y));
+          calcEl.style.left = d.calc.x + 'px'; calcEl.style.top = d.calc.y + 'px';
+        }
+        applyCalcSize();
+        if (window.ResizeObserver) { if (wrap.__calcRo) wrap.__calcRo.disconnect(); wrap.__calcRo = new ResizeObserver(function(){ if (calcEl && calcEl.isConnected) applyCalcSize(); }); wrap.__calcRo.observe(wrap); }
+        calcEl.querySelectorAll('.mc-z').forEach(function(b){
+          b.addEventListener('mousedown', function(e){ e.preventDefault(); });
+          b.onclick = function(){ d.calc.s = (d.calc.s || 1) + Number(b.getAttribute('data-z')) * 0.2; applyCalcSize(); save(); };
+        });
+        var rz = calcEl.querySelector('.mc-rz');
+        rz.addEventListener('pointerdown', function(e){
+          e.preventDefault(); e.stopPropagation();
+          try { rz.setPointerCapture(e.pointerId); } catch(err) {}
+          // Dra i hjørnet: endre bredde og høyde fritt (proporsjonene). − / + endrer størrelsen på alt.
+          var r0 = calcEl.getBoundingClientRect(), x0 = e.clientX, y0 = e.clientY, sc = d.calc.s || 1;
+          var k = (r0.width / calcEl.offsetWidth) || 1, w0 = calcEl.offsetWidth / sc - 16, h0 = calcEl.offsetHeight / sc - 8;
+          function mv(ev){
+            var maxW = (wrap.clientWidth - d.calc.x - 4) / sc - 16, maxH = (wrap.clientHeight - d.calc.y - 4) / sc - 8;
+            d.calc.h = Math.round(Math.max(100, Math.min(maxH, h0 + (ev.clientY - y0) / k / sc)));
+            d.calc.w = Math.round(Math.max(150, Math.min(maxW, w0 + (ev.clientX - x0) / k / sc)));
+            if (d.calc.h >= 250 && d.calc.h < 300 && calcLayout(d.calc.w, d.calc.h) !== 'narrow') d.calc.h = 300; // hopp over det trange området
+            applyCalcSize();
+          }
+          function up(){ rz.removeEventListener('pointermove', mv); rz.removeEventListener('pointerup', up); rz.removeEventListener('pointercancel', up); save(); }
+          rz.addEventListener('pointermove', mv); rz.addEventListener('pointerup', up); rz.addEventListener('pointercancel', up);
+        });
+        rz.addEventListener('dblclick', function(e){ e.stopPropagation(); d.calc.w = 0; d.calc.h = 0; applyCalcSize(); save(); });
         var exprEl = calcEl.querySelector('.mc-expr'), resEl = calcEl.querySelector('.mc-res');
         var justEval = false, lastRes = '', lastOk = false;
         function place(){ calcEl.style.left = d.calc.x + 'px'; calcEl.style.top = d.calc.y + 'px'; }
@@ -2781,7 +2915,8 @@ var TYPES = {
         f.setAttribute('allowfullscreen', '');
         f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
         // Kjente tjenester (Google, YouTube, Vimeo, GeoGebra) får vises uten ekstra begrensninger; ukjente sider begrenses
-        if (!r.trusted) f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms allow-presentation');
+        var sameOrigin = false; try { sameOrigin = location.origin && location.origin !== 'null' && new URL(r.src).origin === location.origin; } catch(e) {}
+        if (!r.trusted) f.setAttribute('sandbox', 'allow-scripts ' + (sameOrigin ? '' : 'allow-same-origin ') + 'allow-popups allow-popups-to-escape-sandbox allow-forms allow-presentation');
         f.setAttribute('loading', 'lazy');
         f.title = r.label;
         frameBox.appendChild(f);
@@ -2824,7 +2959,8 @@ var TYPES = {
       q('.em-change').onclick = function(){ setup.hidden = false; view.hidden = true; frameBox.innerHTML = ''; inp.value = w.data.url || ''; setTimeout(function(){ inp.focus(); inp.select(); }, 0); };
       q('.em-open').onclick = function(){
         var r = toEmbed(w.data.url);
-        try { window.open(r.ok ? r.open : w.data.url, '_blank', 'noopener'); } catch(e) {}
+        if (!r.ok || !/^https?:\/\//i.test(r.open || '')) { toast('Lenken kan ikke åpnes'); return; }
+        try { window.open(r.open, '_blank', 'noopener,noreferrer'); } catch(e) {}
       };
       show();
       return function(){ if (emRo) emRo.disconnect(); };
@@ -2855,8 +2991,8 @@ var TYPES = {
         body.appendChild(fb);
         return;
       }
-      if (w.data.ico && ICO[w.data.ico]) { var si = document.createElement('div'); si.className = 'st-ico'; si.innerHTML = ico(w.data.ico); body.appendChild(si); return; }
-      if (w.data.pin && PIN_ALL[w.data.pin] && !PIN_ALL[w.data.pin].emoji) { var sp = document.createElement('div'); sp.className = 'st-ico st-pin'; sp.innerHTML = pinIconHtml(w.data.pin, '', 0); body.appendChild(sp); return; }
+      if (w.data.ico && has(ICO, w.data.ico)) { var si = document.createElement('div'); si.className = 'st-ico'; si.innerHTML = ico(w.data.ico); body.appendChild(si); return; }
+      if (w.data.pin && has(PIN_ALL, w.data.pin) && !PIN_ALL[w.data.pin].emoji) { var sp = document.createElement('div'); sp.className = 'st-ico st-pin'; sp.innerHTML = pinIconHtml(w.data.pin, '', 0); body.appendChild(sp); return; }
       w.data.ico = ''; w.data.pin = ''; w.data.coin = '';
       if (typeof w.data.img === 'string' && w.data.img && IMG_DATA_RE.test(w.data.img)) {
         var im = document.createElement('img'); im.className = 'st-img'; im.alt = ''; im.draggable = false; im.src = w.data.img;
@@ -2872,7 +3008,7 @@ var TYPES = {
 
   text: {
     title:'Tekst', icon:'📝', size:[460,270],
-    init:function(){ return {text:'', html:'', size:28, align:'left', bg:''}; },
+    init:function(){ return {text:'', html:'', size:28, align:'left', bg:'', font:''}; },
     render:function(body, w){
       body.classList.add('t-text');
       var SEP = '<span class="tt-sep"></span>';
@@ -2883,11 +3019,13 @@ var TYPES = {
           '<button class="tt" data-cmd="italic" title="Kursiv"><i>K</i></button>' +
           '<button class="tt" data-cmd="underline" title="Understrek"><u>U</u></button>' +
           '<button class="tt" data-cmd="strikeThrough" title="Gjennomstreking"><s>S</s></button>' + SEP +
+          '<button class="tt tt-font" data-pop="font" title="Skrift – for markert tekst, videre fra markøren, eller for hele vinduet">Aa</button>' +
           '<button class="tt tt-col" data-pop="color" title="Tekstfarge">A</button>' +
           '<button class="tt" data-pop="hl" title="Overstrekingstusj (highlighter)">🖍</button>' +
           '<button class="tt tt-ann" title="Merknad – skriv en kommentar til den markerte teksten">💬</button>' + SEP +
           '<button class="tt" data-cmd="insertUnorderedList" title="Punktliste">•≡</button>' +
           '<button class="tt" data-cmd="insertOrderedList" title="Nummerert liste">1.</button>' +
+          '<button class="tt tt-chk" title="Sjekkliste – klikk i boksen foran en linje for å krysse av">☑</button>' +
           '<button class="tt" data-cmd="outdent" title="Mindre innrykk">⇤</button>' +
           '<button class="tt" data-cmd="indent" title="Større innrykk (i lister: underpunkt)">⇥</button>' +
           '<button class="tt" data-pop="align" title="Justering: venstre, midt, høyre eller blokk">≡</button>' +
@@ -2902,6 +3040,8 @@ var TYPES = {
             '<button class="tt wide" data-block="h1" title="Tittel"><b style="font-size:15px">Tittel</b></button>' +
             '<button class="tt wide" data-block="h2" title="Overskrift"><b>Overskrift</b></button>' +
             '<button class="tt wide" data-block="h3" title="Underoverskrift"><b style="font-size:12px">Underoverskrift</b></button></div>' +
+          '<div class="tt-pop" data-poprow="font" hidden><span class="ttl">Skrift:</span>' +
+            FONTS.map(function(f){ return '<button class="tt wide f-' + f.id + '" data-tfont="' + f.id + '" title="' + f.name + '">' + f.name + '</button>'; }).join('') + '</div>' +
           '<div class="tt-pop" data-poprow="color" hidden><span class="ttl">Tekstfarge:</span>' +
             TEXT_COLORS.map(function(c){ return '<button class="tt sw ' + c.cls + '" data-color="' + c.cls + '" title="' + c.name + '"></button>'; }).join('') + '</div>' +
           '<div class="tt-pop" data-poprow="hl" hidden><span class="ttl">Tusj:</span>' +
@@ -2930,6 +3070,12 @@ var TYPES = {
       if (typeof w.data.html === 'string' && w.data.html) txt.innerHTML = sanitizeHtml(w.data.html);
       else txt.textContent = typeof w.data.text === 'string' ? w.data.text : '';
       txt.style.fontSize = w.data.size + 'px';
+      function applyWinFont(){
+        if (!has(EXPORT_FONTS, w.data.font || '')) w.data.font = '';
+        var f = FONTS.filter(function(x){ return x.id === w.data.font; })[0];
+        if (f) { txt.style.setProperty('--win-font', f.css); txt.setAttribute('data-font', f.id); } else { txt.style.removeProperty('--win-font'); txt.removeAttribute('data-font'); }
+        body.querySelectorAll('[data-tfont]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-tfont') === (w.data.font || '')); });
+      }
       // Eldre tavler kunne midtstille hele vinduet – det respekteres fortsatt som standard
       txt.style.textAlign = w.data.align === 'center' ? 'center' : '';
       renumberAnn(txt);
@@ -2991,6 +3137,62 @@ var TYPES = {
           store(); updateTxtState();
         };
       });
+      // ---- sjekkliste ----
+      function selUls(){
+        var sel = window.getSelection(); if (!sel.rangeCount) return [];
+        var r = sel.getRangeAt(0), out = [];
+        txt.querySelectorAll('ul').forEach(function(u){ if (r.intersectsNode(u)) out.push(u); });
+        var a = r.startContainer.nodeType === 1 ? r.startContainer : r.startContainer.parentNode, u0 = a && a.closest && a.closest('ul');
+        if (u0 && txt.contains(u0) && out.indexOf(u0) < 0) out.push(u0);
+        return out;
+      }
+      body.querySelector('.tt-chk').onclick = function(){
+        if (!inside()) txt.focus();
+        try { document.execCommand('styleWithCSS', false, false); } catch(e) {}
+        var uls = selUls(), inChk = uls.length && uls.every(function(u){ return u.classList.contains('tchk'); });
+        if (inChk) { document.execCommand('insertUnorderedList', false, null); }
+        else {
+          if (document.queryCommandState('insertOrderedList')) document.execCommand('insertOrderedList', false, null);
+          if (!document.queryCommandState('insertUnorderedList')) document.execCommand('insertUnorderedList', false, null);
+          selUls().forEach(function(u){ u.classList.add('tchk'); });
+        }
+        store(); updateTxtState();
+      };
+      // Boksen står rett foran teksten (følger venstre, midt og høyre), så vi finner den ut fra første bokstav
+      function boxRect(li){
+        var fs = parseFloat(getComputedStyle(li).fontSize) || 20, w = document.createTreeWalker(li, NodeFilter.SHOW_TEXT), tn, rr = null;
+        while ((tn = w.nextNode())) { if (tn.parentNode.closest('ul') !== li.parentNode) continue; if (tn.nodeValue.length) { var g = document.createRange(); g.setStart(tn, 0); g.setEnd(tn, 1); rr = g.getBoundingClientRect(); break; } }
+        if (!rr || !rr.height) {
+          var lr = li.getBoundingClientRect(), al = getComputedStyle(li).textAlign, bw = fs * 1.45;
+          var left = al === 'center' ? lr.left + (lr.width - bw) / 2 : (al === 'right' || al === 'end') ? lr.right - bw : lr.left;
+          return {l:left, r:left + bw, t:lr.top, b:lr.top + fs * 1.4};
+        }
+        return {l:rr.left - fs * 1.5, r:rr.left + 1, t:rr.top, b:rr.bottom};
+      }
+      function chkHit(e){
+        var lis = txt.querySelectorAll('ul.tchk > li');
+        for (var i = 0; i < lis.length; i++) {
+          var b = boxRect(lis[i]);
+          if (e.clientX >= b.l - 3 && e.clientX <= b.r && e.clientY >= b.t - 2 && e.clientY <= b.b + 2) return lis[i];
+        }
+        return null;
+      }
+      txt.addEventListener('pointerdown', function(e){
+        var li = chkHit(e); if (!li) return;
+        e.preventDefault(); e.stopPropagation();
+        if (li.hasAttribute('data-done')) li.removeAttribute('data-done'); else li.setAttribute('data-done', '1');
+        li.classList.remove('tchk-pop'); void li.offsetWidth; li.classList.add('tchk-pop'); setTimeout(function(){ li.classList.remove('tchk-pop'); if (!li.className) li.removeAttribute('class'); }, 300);
+        store();
+      });
+      txt.addEventListener('mousemove', function(e){ txt.classList.toggle('chk-hover', !!chkHit(e)); });
+      txt.addEventListener('keydown', function(e){
+        if (e.key !== 'Enter') return;
+        setTimeout(function(){
+          var sel = window.getSelection(); if (!sel.rangeCount) return;
+          var n = sel.getRangeAt(0).startContainer, li = (n.nodeType === 1 ? n : n.parentNode).closest('li');
+          if (li && li.parentNode.classList.contains('tchk') && !li.textContent.trim()) { li.removeAttribute('data-done'); store(); }
+        }, 0);
+      });
       body.querySelectorAll('[data-block]').forEach(function(b){
         b.onclick = function(){
           if (!inside()) { txt.focus(); }
@@ -3002,6 +3204,22 @@ var TYPES = {
         if (!hasSelection()) { toast('Marker teksten du vil fargelegge først.'); return; }
         var c = b.getAttribute('data-color'); applyGroup(txt, 'c', c === 'c-def' ? '' : c); store();
       }; });
+      // Skrift: markert tekst får ny skrift. Står markøren i teksten, skrives det videre med den nye skriften.
+      // Er vinduet tomt eller ikke i bruk, blir skriften standard for hele vinduet.
+      body.querySelectorAll('[data-tfont]').forEach(function(b){ b.onclick = function(){
+        var f = b.getAttribute('data-tfont');
+        if (hasSelection()) { applyGroup(txt, 'f', f ? 'f-' + f : 'f-def'); store(); return; }
+        var sel = window.getSelection();
+        if (inside() && txt.textContent.replace(/\u200b/g, '').trim()) {
+          var r = sel.getRangeAt(0), sp = document.createElement('span'), tn = document.createTextNode('\u200b');
+          sp.className = f ? 'f-' + f : 'f-def'; sp.appendChild(tn); r.insertNode(sp);
+          var r2 = document.createRange(); r2.setStart(tn, 1); r2.collapse(true); sel.removeAllRanges(); sel.addRange(r2);
+          store(); toast('Du skriver videre med ' + (f ? FONTS.filter(function(x){ return x.id === f; })[0].name : 'standardskriften'), 2500);
+          return;
+        }
+        w.data.font = f; applyWinFont(); save(); txt.focus();
+      }; });
+      applyWinFont();
       body.querySelectorAll('[data-hl]').forEach(function(b){ b.onclick = function(){
         if (!hasSelection()) { toast('Marker teksten du vil streke over med tusjen først.'); return; }
         applyGroup(txt, 'hl', b.getAttribute('data-hl')); store();
@@ -3087,7 +3305,7 @@ var PIN_NEW = [
 ].concat(['📍','📌','⭐','❗','❓','✅','❌','💡','🎯','⚠️','🔥','💬','🏠','🏫','🌳','🌊','⛰️','🐾','👀','❤️'].map(function(e, i){ return {id:'e' + i, name:e, emoji:e}; }));
 var PIN_ALL = {}; PIN_OLD.concat(PIN_NEW).forEach(function(p){ PIN_ALL[p.id] = p; });
 function pinIconHtml(id, color, num){
-  var p = PIN_ALL[id] || PIN_ALL.nal;
+  var p = has(PIN_ALL, id) ? PIN_ALL[id] : PIN_ALL.nal;
   if (p.emoji) return '<span class="pin-emoji">' + p.emoji + '</span>';
   var col = /^#[0-9a-f]{6}$/i.test(color || '') ? color : p.def;
   var g = p.g.replace(/"P"/g, '"' + col + '"').replace(/"I"/g, '"' + PIN_INK + '"');
@@ -3101,7 +3319,7 @@ function normPins(list){
   return (Array.isArray(list) ? list : []).filter(function(p){ return p && isFinite(p.x) && isFinite(p.y); }).slice(0, 200).map(function(p){
     return {id: /^[a-z0-9]{1,16}$/i.test(p.id || '') ? p.id : 'p' + Math.random().toString(36).slice(2, 9),
       x: Math.max(0, Math.min(1, Number(p.x))), y: Math.max(0, Math.min(1, Number(p.y))),
-      icon: PIN_ALL[p.icon] ? p.icon : 'nal', color: /^#[0-9a-f]{6}$/i.test(p.color || '') ? p.color : '',
+      icon: has(PIN_ALL, p.icon) ? p.icon : 'nal', color: /^#[0-9a-f]{6}$/i.test(p.color || '') ? p.color : '',
       title: typeof p.title === 'string' ? p.title.slice(0, 80) : '', text: typeof p.text === 'string' ? p.text.slice(0, 1000) : ''};
   });
 }
@@ -3392,6 +3610,12 @@ function calcEval(src){
   } catch(e) { return {ok:false, error:e.message}; }
 }
 
+/* Dobbel strek: to parallelle linjer, f.eks. under riktig svar */
+function strokeDouble(ctx, a, b, width){
+  var dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1, off = width/2 + Math.max(2.5, width*0.7);
+  var nx = -dy/len*off, ny = dx/len*off;
+  ctx.beginPath(); ctx.moveTo(a.x + nx, a.y + ny); ctx.lineTo(b.x + nx, b.y + ny); ctx.moveTo(a.x - nx, a.y - ny); ctx.lineTo(b.x - nx, b.y - ny); ctx.stroke();
+}
 /* ---------- Felles blekklag (brukes av Matte) ---------- */
 var MATH_BG = [['ruter','Ruter'],['mm','Millimeterpapir'],['prikker','Prikkpapir'],['linjer','Linjer'],['koord','Koordinatsystem'],['tallinje','Tallinje'],['blank','Blank']];
 function inkLayer(wrap, can, w, opt){
@@ -3424,15 +3648,16 @@ function inkLayer(wrap, can, w, opt){
     if (self.tool === 'text') { if (opt.onText) opt.onText(pos(e)); return; }
     try { wrap.setPointerCapture(e.pointerId); } catch(err) {}
     snapshot(); drawing = true; last = pos(e);
-    if (self.tool === 'line') { start = opt.snap ? opt.snap(last) : last; snap0 = ctx.getImageData(0, 0, can.width, can.height); return; }
+    if (self.tool === 'line' || self.tool === 'dline') { start = opt.snap ? opt.snap(last) : last; snap0 = ctx.getImageData(0, 0, can.width, can.height); return; }
     setupPen(); ctx.beginPath(); ctx.arc(last.x, last.y, ctx.lineWidth/2, 0, Math.PI*2); ctx.fill();
   });
   wrap.addEventListener('pointermove', function(e){
     if (!drawing) return;
-    if (self.tool === 'line') {
+    if (self.tool === 'line' || self.tool === 'dline') {
       var p = pos(e); if (opt.snap) p = opt.snap(p);
       resetPen(); ctx.putImageData(snap0, 0, 0); setupPen();
-      ctx.beginPath(); ctx.moveTo(start.x, start.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+      if (self.tool === 'dline') strokeDouble(ctx, start, p, ctx.lineWidth);
+      else { ctx.beginPath(); ctx.moveTo(start.x, start.y); ctx.lineTo(p.x, p.y); ctx.stroke(); }
       return;
     }
     var evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; if (!evs.length) evs = [e];
@@ -3456,7 +3681,7 @@ function inkLayer(wrap, can, w, opt){
 
 /* ---------- Tegnetavle: verktøy og farger ---------- */
 var FREE_TOOLS = [['pen','✏️','Penn'], ['marker','🖍️','Tusj (gjennomsiktig)'], ['chalk','▒','Kritt'], ['spray','💨','Spraybokse'],
-  ['line','╱','Rett linje'], ['rect','▭','Rektangel'], ['ellipse','◯','Sirkel/ellipse'], ['arrow','➚','Pil'], ['fill','🪣','Fyll område'], ['erase','🧽','Viskelær']];
+  ['line','╱','Rett linje'], ['dline','═','Dobbel strek – f.eks. under riktig svar'], ['rect','▭','Rektangel'], ['ellipse','◯','Sirkel/ellipse'], ['arrow','➚','Pil'], ['fill','🪣','Fyll område'], ['erase','🧽','Viskelær']];
 var PIXEL_TOOLS = [['pen','✏️','Penn'], ['erase','🧽','Viskelær'], ['fill','🪣','Fyll'], ['picker','💧','Pipette – hent farge'], ['line','╱','Linje'], ['rect','▭','Rektangel']];
 var PIX_SIZES = [8, 12, 16, 24, 32, 48, 64];
 var PALETTE = ['#000000','#ffffff','#7f7f7f','#c3c3c3','#8b4513','#f1c27d','#e53935','#fb8c00','#fdd835','#43a047','#1b5e20','#00acc1','#1e88e5','#283593','#8e24aa','#ec407a','#ffb3c7','#b2dfdb'];
@@ -3526,7 +3751,7 @@ var HL_COLORS = [
   {cls:'hl-yel', name:'Gul tusj'}, {cls:'hl-green', name:'Grønn tusj'}, {cls:'hl-pink', name:'Rosa tusj'},
   {cls:'hl-blue', name:'Blå tusj'}, {cls:'hl-orange', name:'Oransje tusj'}
 ];
-var GROUP_RE = {c:/^c-/, hl:/^hl-/, ann:/^ann$/};
+var GROUP_RE = {c:/^c-/, hl:/^hl-/, ann:/^ann$/, f:/^f-/};
 function stripGroup(el, group){
   var re = GROUP_RE[group];
   el.className = (el.className || '').split(/\s+/).filter(function(c){ return c && !re.test(c); }).join(' ');
@@ -3590,10 +3815,13 @@ function updateTxtState(){
   var sel = window.getSelection(); if (!sel.rangeCount) return;
   var n = sel.anchorNode, el = n && (n.nodeType === 1 ? n : n.parentNode), txt = el && el.closest && el.closest('.txt');
   if (!txt) return;
+  var ck = txt.parentNode.querySelector('.tt-chk'), inChk = !!(el.closest && el.closest('ul.tchk'));
+  if (ck) ck.classList.toggle('on', inChk);
   txt.parentNode.querySelectorAll('[data-cmd]').forEach(function(b){
     var c = b.getAttribute('data-cmd');
     if (/^(bold|italic|underline|strikeThrough|superscript|subscript|insertUnorderedList|insertOrderedList)$/.test(c)) {
       var on = false; try { on = document.queryCommandState(c); } catch(e) {}
+      if (c === 'insertUnorderedList' && inChk) on = false;
       b.classList.toggle('on', !!on);
     }
   });
@@ -3638,7 +3866,7 @@ document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeA
 var KEEP_TAGS = {B:1, STRONG:1, I:1, EM:1, U:1, S:1, STRIKE:1, DEL:1, SUB:1, SUP:1, BR:1, DIV:1, P:1, UL:1, OL:1, LI:1, SPAN:1, H1:1, H2:1, H3:1, BLOCKQUOTE:1};
 var DROP_TAGS = {SCRIPT:1, STYLE:1, IFRAME:1, OBJECT:1, EMBED:1, TEMPLATE:1, SVG:1, MATH:1, LINK:1, META:1, IMG:1, VIDEO:1, AUDIO:1, FORM:1, INPUT:1, TEXTAREA:1, SELECT:1, BUTTON:1};
 var ALIGN_TAGS = {DIV:1, P:1, LI:1, H1:1, H2:1, H3:1, BLOCKQUOTE:1};
-var SPAN_CLASS_OK = {ann:1}; TEXT_COLORS.forEach(function(c){ SPAN_CLASS_OK[c.cls] = 1; }); HL_COLORS.forEach(function(c){ SPAN_CLASS_OK[c.cls] = 1; });
+var SPAN_CLASS_OK = {ann:1, 'f-def':1, 'f-kritt':1, 'f-enkel':1, 'f-lese':1, 'f-bok':1, 'f-maskin':1}; TEXT_COLORS.forEach(function(c){ SPAN_CLASS_OK[c.cls] = 1; }); HL_COLORS.forEach(function(c){ SPAN_CLASS_OK[c.cls] = 1; });
 function unwrap(n){ while (n.firstChild) n.parentNode.insertBefore(n.firstChild, n); n.remove(); }
 function blockAlign(n){
   var a = ((n.style && n.style.textAlign) || (n.getAttribute && n.getAttribute('align')) || '').toLowerCase();
@@ -3672,6 +3900,8 @@ function sanitizeHtml(html){
       }
       var el = document.createElement(tag === 'STRIKE' || tag === 'DEL' ? 's' : tag.toLowerCase());
       if (ALIGN_TAGS[tag]) { var al = blockAlign(n); if (al) el.style.textAlign = al; }
+      if (tag === 'UL' && n.classList && (n.classList.contains('tchk') || n.classList.contains('chk'))) el.className = 'tchk';
+      if (tag === 'LI' && n.hasAttribute && n.hasAttribute('data-done')) el.setAttribute('data-done', '1');
       to.appendChild(el); walk(n, el);
     });
   })(doc.body, out);
@@ -3859,13 +4089,15 @@ function addWidget(type, data, pos){
 }
 
 function normWidgets(list){
-  return (Array.isArray(list) ? list : []).filter(function(w){ return w && TYPES[w.type]; }).slice(0,60).map(function(w){
+  var seen = {};
+  return (Array.isArray(list) ? list : []).filter(function(w){ return w && has(TYPES, w.type); }).slice(0,60).map(function(w){
     var T = TYPES[w.type];
+    var id = typeof w.id === 'string' && /^[\w-]{1,32}$/.test(w.id) && !seen[w.id] ? w.id : uid(); seen[id] = 1;
     return {
-      id: typeof w.id === 'string' ? w.id : uid(), type: w.type,
+      id: id, type: w.type,
       x: Math.max(-3000, Math.min(5000, num(w.x, 40))), y: Math.max(-3000, Math.min(5000, num(w.y, 40))),
-      w: Math.max((T.min||[130,100])[0], num(w.w, T.size[0])), h: Math.max((T.min||[130,100])[1], num(w.h, T.size[1])),
-      z: Math.max(1, num(w.z, 1)), hideHead: !!w.hideHead, title: typeof w.title === 'string' ? w.title.slice(0, 60) : '',
+      w: Math.min(8000, Math.max((T.min||[130,100])[0], num(w.w, T.size[0]))), h: Math.min(8000, Math.max((T.min||[130,100])[1], num(w.h, T.size[1]))),
+      z: Math.min(100000, Math.max(1, num(w.z, 1))), hideHead: !!w.hideHead, title: typeof w.title === 'string' ? w.title.slice(0, 60) : '',
       data: Object.assign(T.init(), (w.data && typeof w.data === 'object' && !Array.isArray(w.data)) ? w.data : {})
     };
   });
@@ -3878,8 +4110,22 @@ function normBoard(b){
     .map(function(s){ return {t:s.t, c:/^#[0-9a-f]{6}$/i.test(s.c) ? s.c : '#e53935', w:Math.max(1, Math.min(120, Number(s.w) || 6)), p:s.p.map(function(v){ return Number(v) || 0; })}; });
   return {background: bgColor(b.background) ? b.background : 'skifer', area:area, widgets: normWidgets(b.widgets), annot:annot};
 }
+// Sikkerhet: lager en ren kopi uten nøkler som kan endre JavaScript-objekters prototype
+var BAD_KEYS = Object.create(null); BAD_KEYS['__proto__'] = BAD_KEYS.constructor = BAD_KEYS.prototype = 1;
+function cleanJson(v, depth){
+  if (depth > 40) return null;
+  if (Array.isArray(v)) return v.map(function(x){ return cleanJson(x, depth + 1); });
+  if (v && typeof v === 'object') {
+    var o = {};
+    Object.keys(v).forEach(function(k){ if (!BAD_KEYS[k]) o[k] = cleanJson(v[k], depth + 1); });
+    return o;
+  }
+  return typeof v === 'number' && !isFinite(v) ? 0 : v;
+}
+function has(o, k){ return typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k); }
 function normalize(raw){
   if (!raw || typeof raw !== 'object') throw new Error('Ugyldig oppsett');
+  raw = cleanJson(raw, 0);
   var boards;
   if (Array.isArray(raw.boards)) boards = raw.boards.slice(0, BOARD_COUNT).map(normBoard);
   else if (Array.isArray(raw.widgets)) boards = [normBoard(raw)];   // eldre filer med én tavle
@@ -4041,7 +4287,7 @@ function libAdd(w, kept){
   save(); return it;
 }
 function normLibrary(raw){
-  return (Array.isArray(raw) ? raw : []).filter(function(it){ return it && LIB_TYPES[it.type] && it.data && typeof it.data === 'object' && !Array.isArray(it.data); }).slice(0, LIB_MAX).map(function(it){
+  return (Array.isArray(raw) ? raw : []).filter(function(it){ return it && has(LIB_TYPES, it.type) && it.data && typeof it.data === 'object' && !Array.isArray(it.data); }).slice(0, LIB_MAX).map(function(it){
     var T = TYPES[it.type];
     return {id: /^L[a-z0-9]{1,16}$/i.test(it.id || '') ? it.id : 'L' + Math.random().toString(36).slice(2, 10), src: typeof it.src === 'string' ? it.src.slice(0, 20) : '',
       type: it.type, title: typeof it.title === 'string' ? it.title.slice(0, 60) : '', at: isFinite(it.at) ? Number(it.at) : Date.now(),
@@ -4286,17 +4532,21 @@ document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && pick
 
 /* ---------- Eksport av tekst: .pdf, .odt, .docx, .txt (lages lokalt, uten eksterne tjenester) ---------- */
 var EXPORT_COLORS = {'c-yel':'a67c00', 'c-pink':'c2185b', 'c-blue':'1f6fb2', 'c-green':'2e7d32', 'c-orange':'d9640c', 'c-red':'c62828'};
+// Skrift i nedlastede dokumenter (navn som finnes i Word/LibreOffice) og i PDF
+var EXPORT_FONTS = {kritt:{doc:'Segoe Print', pdf:'"Segoe Print","Comic Sans MS",cursive'}, enkel:{doc:'Calibri', pdf:'Calibri,Carlito,Arial,sans-serif'},
+  lese:{doc:'Verdana', pdf:'Verdana,"DejaVu Sans",sans-serif'}, bok:{doc:'Georgia', pdf:'Georgia,"Noto Serif","Times New Roman",serif'}, maskin:{doc:'Courier New', pdf:'"Courier New",Cousine,monospace'}};
 var EXPORT_HL = {'hl-yel':'FFF176', 'hl-green':'B9F6CA', 'hl-pink':'F8BBD0', 'hl-blue':'B3E5FC', 'hl-orange':'FFCC80'};
 // Gjør teksten om til avsnitt med formatering. Hvert linjeskift blir et eget avsnitt, så oppsettet beholdes.
 function textBlocks(root, defAlign){
   var blocks = [], cur = null, notes = [], noteMap = {}, gi = 0;
-  function nb(ctx){ cur = {runs:[], list:ctx.list, level:ctx.level, indent:ctx.indent, align:ctx.align, head:ctx.head}; blocks.push(cur); return cur; }
+  var rootFont = root.getAttribute && has(EXPORT_FONTS, root.getAttribute('data-font') || '') ? root.getAttribute('data-font') : null;
+  function nb(ctx){ cur = {runs:[], list:ctx.list, level:ctx.level, indent:ctx.indent, align:ctx.align, head:ctx.head, done:!!ctx.done}; blocks.push(cur); return cur; }
   function addText(t, st, ctx){
-    t.replace(/\u00a0/g, ' ').replace(/\r\n?/g, '\n').split('\n').forEach(function(p, k){
+    t.replace(/\u00a0/g, ' ').replace(/\u200b/g, '').replace(/\r\n?/g, '\n').split('\n').forEach(function(p, k){
       if (k > 0) { if (!cur) nb(ctx); cur = null; }
       if (!p) return;
       if (!cur) nb(ctx);
-      var r = {t:p, b:st.b, i:st.i, u:st.u, s:st.s, sub:st.sub, sup:st.sup, c:st.c, hl:st.hl, ann:st.ann, gi:gi++};
+      var r = {t:p, b:st.b, i:st.i, u:st.u, s:st.s, sub:st.sub, sup:st.sup, c:st.c, hl:st.hl, f:st.f || null, ann:st.ann, gi:gi++};
       cur.runs.push(r);
       if (st.ann) {
         var nt = noteMap[st.ann];
@@ -4322,14 +4572,15 @@ function textBlocks(root, defAlign){
         (n.className || '').split(/\s+/).forEach(function(c){
           if (/^c-/.test(c)) s2.c = EXPORT_COLORS[c] || null;
           if (/^hl-/.test(c)) s2.hl = EXPORT_HL[c] || null;
+          if (/^f-/.test(c)) s2.f = c === 'f-def' ? rootFont : (has(EXPORT_FONTS, c.slice(2)) ? c.slice(2) : null);
           if (c === 'ann') { s2.ann = n.getAttribute('data-id') || 'x'; s2.note = n.getAttribute('data-note') || ''; }
         });
       }
       if (tag === 'UL' || tag === 'OL') {
-        cur = null; var c1 = cp(ctx); c1.level = ctx.list ? ctx.level + 1 : 0; c1.list = tag === 'UL' ? 'ul' : 'ol'; if (al) c1.align = al;
+        cur = null; var c1 = cp(ctx); c1.level = ctx.list ? ctx.level + 1 : 0; c1.list = tag === 'UL' ? (n.classList.contains('tchk') ? 'chk' : 'ul') : 'ol'; c1.done = false; if (al) c1.align = al;
         walk(n, s2, c1); cur = null; return;
       }
-      if (tag === 'LI') { cur = null; var c2 = cp(ctx); if (!c2.list) { c2.list = 'ul'; c2.level = 0; } if (al) c2.align = al; walk(n, s2, c2); cur = null; return; }
+      if (tag === 'LI') { cur = null; var c2 = cp(ctx); if (!c2.list) { c2.list = 'ul'; c2.level = 0; } c2.done = c2.list === 'chk' && n.hasAttribute('data-done'); if (al) c2.align = al; walk(n, s2, c2); cur = null; return; }
       if (tag === 'DIV' || tag === 'P' || tag === 'H1' || tag === 'H2' || tag === 'H3' || tag === 'BLOCKQUOTE') {
         cur = null; var c3 = cp(ctx);
         if (tag.charAt(0) === 'H') c3.head = Number(tag.charAt(1));
@@ -4340,7 +4591,7 @@ function textBlocks(root, defAlign){
       walk(n, s2, ctx);
     });
   }
-  walk(root, {b:false, i:false, u:false, s:false, sub:false, sup:false, c:null, hl:null, ann:null, note:''}, {list:null, level:0, indent:0, align:defAlign || 'left', head:0});
+  walk(root, {b:false, i:false, u:false, s:false, sub:false, sup:false, c:null, hl:null, ann:null, note:'', f:rootFont}, {list:null, level:0, indent:0, align:defAlign || 'left', head:0});
   while (blocks.length && !blocks[blocks.length - 1].runs.some(function(r){ return r.t.trim(); })) blocks.pop();
   blocks.notes = notes.filter(function(nt){ return nt.last <= gi; });
   return blocks;
@@ -4352,6 +4603,7 @@ function listLabels(blocks){
     if (!bl.list) { types = []; counts = []; return ''; }
     var L = bl.level; types.length = Math.min(types.length, L + 1); counts.length = Math.min(counts.length, L + 1);
     if (types[L] === bl.list && counts[L]) counts[L]++; else { types[L] = bl.list; counts[L] = 1; }
+    if (bl.list === 'chk') return bl.done ? '☑' : '☐';
     return bl.list === 'ol' ? counts[L] + '.' : ['•', '◦', '▪'][L % 3];
   });
 }
@@ -4368,7 +4620,20 @@ function blocksToTxt(blocks){
   return '\ufeff' + lines.join('\r\n') + '\r\n';
 }
 function xmlEsc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ''); }
+// Sjekklister blir avsnitt med innrykk og ☐ / ☑ foran, så de ser like ut i Word og LibreOffice
+function flattenChecks(blocks){
+  var out = blocks.map(function(bl){
+    if (bl.list !== 'chk') return bl;
+    var c = {}; for (var k in bl) c[k] = bl[k];
+    c.list = null; c.indent = (bl.indent || 0) + (bl.level || 0) + 1; c.hang = true;
+    c.runs = [{t:(bl.done ? '☑\ufe0e' : '☐\ufe0e') + '  ', b:false, gi:-1, box:true}].concat(bl.done ? bl.runs.map(function(r){ var x = {}; for (var k in r) x[k] = r[k]; x.s = true; return x; }) : bl.runs);
+    return c;
+  });
+  out.notes = blocks.notes;
+  return out;
+}
 function blocksToDocx(blocks){
+  blocks = flattenChecks(blocks);
   var ni = noteIndex(blocks), notes = blocks.notes || [], nums = [], runNums = null, p = [];
   blocks.forEach(function(bl){
     if (!bl.list) runNums = null;
@@ -4377,12 +4642,12 @@ function blocksToDocx(blocks){
     var ppr = '';
     if (bl.head) ppr += '<w:pStyle w:val="Heading' + bl.head + '"/>';
     if (bl.list) ppr += '<w:numPr><w:ilvl w:val="' + lvl + '"/><w:numId w:val="' + numId + '"/></w:numPr>';
-    if (bl.indent) ppr += '<w:ind w:left="' + (720 * bl.indent + (bl.list ? 720 * (lvl + 1) : 0)) + '"' + (bl.list ? ' w:hanging="360"' : '') + '/>';
+    if (bl.indent) ppr += '<w:ind w:left="' + (720 * bl.indent + (bl.list ? 720 * (lvl + 1) : 0)) + '"' + (bl.list ? ' w:hanging="360"' : bl.hang ? ' w:hanging="400"' : '') + '/>';
     var jc = {center:'center', right:'right', justify:'both'}[bl.align]; if (jc) ppr += '<w:jc w:val="' + jc + '"/>';
     var runs = bl.runs.map(function(r){
       var pre = ni.first[r.gi] !== undefined ? '<w:commentRangeStart w:id="' + ni.first[r.gi] + '"/>' : '';
       var post = ni.last[r.gi] !== undefined ? '<w:commentRangeEnd w:id="' + ni.last[r.gi] + '"/><w:r><w:commentReference w:id="' + ni.last[r.gi] + '"/></w:r>' : '';
-      var rpr = (r.b ? '<w:b/>' : '') + (r.i ? '<w:i/>' : '') + (r.s ? '<w:strike/>' : '') + (r.c ? '<w:color w:val="' + r.c + '"/>' : '') +
+      var rpr = (r.f && EXPORT_FONTS[r.f] && !r.box ? '<w:rFonts w:ascii="' + EXPORT_FONTS[r.f].doc + '" w:hAnsi="' + EXPORT_FONTS[r.f].doc + '" w:cs="' + EXPORT_FONTS[r.f].doc + '"/>' : '') + (r.box ? '<w:rFonts w:ascii="Segoe UI Symbol" w:hAnsi="Segoe UI Symbol" w:cs="Segoe UI Symbol"/><w:sz w:val="28"/>' : '') + (r.b ? '<w:b/>' : '') + (r.i ? '<w:i/>' : '') + (r.s ? '<w:strike/>' : '') + (r.c ? '<w:color w:val="' + r.c + '"/>' : '') +
         (r.u ? '<w:u w:val="single"/>' : '') + (r.hl ? '<w:shd w:val="clear" w:color="auto" w:fill="' + r.hl + '"/>' : '') +
         (r.sup ? '<w:vertAlign w:val="superscript"/>' : r.sub ? '<w:vertAlign w:val="subscript"/>' : '');
       var body = r.t.split('\t').map(function(x){ return x ? '<w:t xml:space="preserve">' + xmlEsc(x) + '</w:t>' : ''; }).join('<w:tab/>');
@@ -4417,9 +4682,10 @@ function blocksToDocx(blocks){
   return zipFiles(files);
 }
 function blocksToOdt(blocks){
+  blocks = flattenChecks(blocks);
   var ni = noteIndex(blocks), notes = blocks.notes || [], tstyles = {}, ts = 0, pstyles = {}, ps = 0, out = '', stack = [];
   function tstyle(r){
-    var k = [r.b, r.i, r.u, r.s, r.sub, r.sup, r.c, r.hl].map(function(x){ return x ? (x === true ? 1 : x) : ''; }).join('|');
+    var k = [r.b, r.i, r.u, r.s, r.sub, r.sup, r.c, r.hl, r.box, r.f].map(function(x){ return x ? (x === true ? 1 : x) : ''; }).join('|');
     if (!/[^|]/.test(k)) return null;
     if (!tstyles[k]) tstyles[k] = {name:'T' + (++ts), r:r};
     return tstyles[k].name;
@@ -4462,7 +4728,7 @@ function blocksToOdt(blocks){
   var auto = Object.keys(tstyles).map(function(k){ var r = tstyles[k].r;
     return '<style:style style:name="' + tstyles[k].name + '" style:family="text"><style:text-properties' + (r.b ? ' fo:font-weight="bold"' : '') + (r.i ? ' fo:font-style="italic"' : '') +
       (r.u ? ' style:text-underline-style="solid" style:text-underline-width="auto" style:text-underline-color="font-color"' : '') + (r.s ? ' style:text-line-through-style="solid" style:text-line-through-type="single"' : '') +
-      (r.sup ? ' style:text-position="super 58%"' : r.sub ? ' style:text-position="sub 58%"' : '') + (r.c ? ' fo:color="#' + r.c + '"' : '') + (r.hl ? ' fo:background-color="#' + r.hl + '"' : '') + '/></style:style>'; }).join('');
+      (r.sup ? ' style:text-position="super 58%"' : r.sub ? ' style:text-position="sub 58%"' : '') + (r.c ? ' fo:color="#' + r.c + '"' : '') + (r.hl ? ' fo:background-color="#' + r.hl + '"' : '') + (r.box ? ' style:font-name="Segoe UI Symbol" fo:font-size="14pt"' : '') + (r.f && EXPORT_FONTS[r.f] && !r.box ? ' fo:font-family="' + EXPORT_FONTS[r.f].doc + '"' : '') + '/></style:style>'; }).join('');
   var HS = {1:['20pt', '0.42cm'], 2:['16pt', '0.35cm'], 3:['13pt', '0.28cm']};
   auto += Object.keys(pstyles).map(function(k){ var s = pstyles[k];
     return '<style:style style:name="' + s.name + '" style:family="paragraph" style:parent-style-name="Standard"><style:paragraph-properties' + (s.al ? ' fo:text-align="' + s.al + '"' : '') + (s.ind ? ' fo:margin-left="' + (1.27 * s.ind).toFixed(2) + 'cm"' : '') + (s.head ? ' fo:margin-top="' + HS[s.head][1] + '" fo:margin-bottom="0.14cm" fo:keep-with-next="always"' : '') + '/>' +
@@ -4478,7 +4744,7 @@ function blocksToOdt(blocks){
   };
   auto += '<text:list-style style:name="L1">' + lvls(true) + '</text:list-style><text:list-style style:name="L2">' + lvls(false) + '</text:list-style>';
   var NS = 'xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" xmlns:dc="http://purl.org/dc/elements/1.1/" office:version="1.2"';
-  var stylesXml = '<?xml version="1.0" encoding="UTF-8"?><office:document-styles ' + NS + '><office:font-face-decls><style:font-face style:name="Calibri" svg:font-family="Calibri, Carlito"/></office:font-face-decls><office:styles>' +
+  var stylesXml = '<?xml version="1.0" encoding="UTF-8"?><office:document-styles ' + NS + '><office:font-face-decls><style:font-face style:name="Calibri" svg:font-family="Calibri, Carlito"/><style:font-face style:name="Segoe UI Symbol" svg:font-family="&apos;Segoe UI Symbol&apos;, &apos;DejaVu Sans&apos;"/></office:font-face-decls><office:styles>' +
     '<style:default-style style:family="paragraph"><style:paragraph-properties fo:margin-top="0cm" fo:margin-bottom="0cm" fo:line-height="115%"/><style:text-properties style:font-name="Calibri" fo:font-size="12pt" fo:language="nb" fo:country="NO"/></style:default-style>' +
     '<style:style style:name="Standard" style:family="paragraph" style:class="text"/></office:styles>' +
     '<office:automatic-styles><style:page-layout style:name="pm1"><style:page-layout-properties fo:page-width="21cm" fo:page-height="29.7cm" fo:margin-top="2cm" fo:margin-bottom="2cm" fo:margin-left="2cm" fo:margin-right="2cm"/></style:page-layout></office:automatic-styles>' +
@@ -4506,7 +4772,7 @@ function blocksToPdfPages(blocks0){
     blocks.push({runs:[{t:'Merknader', gi:-1}], head:3, align:'left'});
     notes.forEach(function(n){ n.text.split(/\n/).forEach(function(line, k){ blocks.push({runs:[{t:(k ? '     ' : n.n + '.  ') + line, gi:-1}], align:'left', note:true}); }); });
   }
-  function font(st, size){ return (st.i ? 'italic ' : '') + (st.b ? 'bold ' : '') + size.toFixed(2) + 'px ' + PDF_FONT; }
+  function font(st, size){ return (st.i ? 'italic ' : '') + (st.b ? 'bold ' : '') + size.toFixed(2) + 'px ' + (st.f && EXPORT_FONTS[st.f] ? EXPORT_FONTS[st.f].pdf : PDF_FONT); }
   var HEAD = {0:12, 1:20, 2:16, 3:13}, INK = '#1b1b1b';
   blocks.forEach(function(bl, bi){
     var size = HEAD[bl.head || 0], bold = !!bl.head, lvl = bl.list ? (bl.level || 0) + 1 : 0;
@@ -4514,7 +4780,7 @@ function blocksToPdfPages(blocks0){
     if (bl.head && y > M + 1) y += size * 0.55;
     var toks = [];
     bl.runs.forEach(function(r){
-      var st = {b:r.b || bold, i:r.i, u:r.u, s:r.s, c:r.c, hl:r.hl, sub:r.sub, sup:r.sup};
+      var st = {b:r.b || bold, i:r.i, u:r.u, s:r.s || (bl.list === 'chk' && bl.done), c:r.c, hl:r.hl, sub:r.sub, sup:r.sup, f:r.f};
       var fs = (r.sub || r.sup) ? size * 0.68 : size;
       (r.t.match(/\t| +|[^ \t]+/g) || []).forEach(function(p){
         ctx.font = font(st, fs);
@@ -4554,7 +4820,13 @@ function blocksToPdfPages(blocks0){
       if (bl.align === 'center') x = x0 + Math.max(0, width - tw) / 2;
       else if (bl.align === 'right') x = x0 + Math.max(0, width - tw);
       else if (bl.align === 'justify' && li < lines.length - 1 && nsp) extra = Math.max(0, width - tw) / nsp;
-      if (li === 0 && bl.list && labels[bi]) {
+      if (bl.list === 'chk' && bl.align === 'center') x += (size * 0.82 + 6) / 2;
+      if (li === 0 && bl.list === 'chk') {
+        var bs = size * 0.82, bx = x - 6 - bs, by = base - size * 0.74;
+        ctx.strokeStyle = INK; ctx.lineWidth = Math.max(0.9, size * 0.08); ctx.strokeRect(bx, by, bs, bs);
+        if (bl.done) { ctx.strokeStyle = '#2e7d32'; ctx.lineWidth = Math.max(1.4, size * 0.14); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+          ctx.beginPath(); ctx.moveTo(bx + bs * 0.2, by + bs * 0.52); ctx.lineTo(bx + bs * 0.42, by + bs * 0.76); ctx.lineTo(bx + bs * 0.85, by + bs * 0.18); ctx.stroke(); }
+      } else if (li === 0 && bl.list && labels[bi]) {
         ctx.font = font({b:bold}, size); ctx.fillStyle = INK;
         var lab = labels[bi]; ctx.fillText(lab, x0 - 6 - ctx.measureText(lab).width, base);
       }
@@ -5234,8 +5506,797 @@ window.addEventListener('resize', closeDockMenu);
     if (e.key === 'PageUp') { e.preventDefault(); switchBoard(state.current - 1); }
   });
 })();
+var I18N_EN = {
+"% av rutehøyden":"% of the cell height",
+"(bakerst)":"(back)",
+"(fremst)":"(front)",
+"(lenker som geogebra.org/m/…).":"(links like geogebra.org/m/…).",
+"(tom)":"(empty)",
+"). Skjer ingenting? Åpne tavla i «Ny fane» og lagre derfra.":"). Nothing happening? Open the board in «New tab» and save from there.",
+"). Slett noe du ikke trenger først.":"). Delete something you don't need first.",
+"1 minutt mer":"1 minute more",
+"1 minutt mindre":"1 minute less",
+"Alle":"All",
+"Alle er trukket – starter på nytt":"Everyone has been drawn – starting over",
+"Alle i klasselista er allerede med":"Everyone in the class list is already added",
+"Alle tavlene er tømt":"All boards have been cleared",
+"Alle verktøy fjernes fra tavle":"All tools are removed from board",
+"Alt er visket ut. Trykk ↶ for å angre.":"Everything is erased. Press ↶ to undo.",
+"Andre nettsider":"Other websites",
+"Angre":"Undo",
+"Anker":"Anchor",
+"Antall":"Count",
+"Antall grupper":"Number of groups",
+"Antall ruter i bredden":"Number of cells across",
+"Antall terninger (1–100)":"Number of dice (1–100)",
+"Arbeidsmåte":"Work mode",
+"Avbryt":"Cancel",
+"Bakgrunn":"Background",
+"Bakgrunn:":"Background:",
+"Bakgrunnsfarge":"Background colour",
+"Bakgrunnsfarge (post-it)":"Background colour (sticky note)",
+"Bare PNG- og JPEG-filer kan brukes som symbol.":"Only PNG and JPEG files can be used as symbols.",
+"Bare lenken lagres i tavlefilen – selve dokumentet hentes fra tjenesten hver gang.":"Only the link is stored in the board file – the document itself is fetched from the service each time.",
+"Bare tavla":"Board only",
+"Bare tavla – skjul topp- og bunnlinja og bruk hele flaten (hurtigtast F)":"Board only – hide the top and bottom bars and use the whole screen (shortcut F)",
+"Bare tavla: trykk ⛶ øverst til høyre, F eller Esc for å få linjene tilbake. Før musa helt opp eller helt ned for å hente fram linjene. ← → bytter tavle.":"Board only: press ⛶ top right, F or Esc to bring the bars back. Move the mouse to the very top or bottom to show the bars. ← → switches board.",
+"Begrenset størrelse:":"Limited size:",
+"Bibliotek":"Library",
+"Bibliotek: hent fram tekster, tegninger, matteark, bilder, turrekkefølger og grupper du har lagret":"Library: bring back texts, drawings, maths sheets, images, turn orders and groups you have saved",
+"Biblioteket er fullt (":"The library is full (",
+"Biblioteket er tomt. Trykk":"The library is empty. Press",
+"Biblioteket lagres med tavla og i «Lagre fil».":"The library is saved with the board and in «Save file».",
+"Bilde":"Image",
+"Bilde fra lenke:":"Image from link:",
+"Bilde og innhold":"Images and content",
+"Bilde og spørsmål":"Image and questions",
+"Bildet er for stort (over 15 MB). Velg et mindre bilde.":"The image is too large (over 15 MB). Choose a smaller image.",
+"Bildet er lagt inn (":"The image has been added (",
+"Bildet er lagt til (":"The image has been added (",
+"Bildet kunne ikke leses. Prøv JPG eller PNG.":"The image could not be read. Try JPG or PNG.",
+"Blank":"Blank",
+"Blekkbrun":"Ink brown",
+"Blodrød":"Blood red",
+"Blokk":"Justify",
+"Blokkjuster (rett marg på begge sider)":"Justify (straight margins on both sides)",
+"Blå":"Blue",
+"Blå lapp":"Blue note",
+"Blå tusj":"Blue marker",
+"Bro":"Bridge",
+"Bruk tom tavle":"Use empty board",
+"Bruke malen «":"Use the template «",
+"Brun":"Brown",
+"By":"Town",
+"Bytt bilde":"Change image",
+"Bytt lenke":"Change link",
+"Bytt til en annen lenke":"Switch to another link",
+"Dagens plan, klokke, timer og arbeidsmåte":"Today's plan, clock, timer and work mode",
+"Dagens plan:":"Today's plan:",
+"Deler du tavlefilen (.json) med andre,":"If you share the board file (.json) with others,",
+"Deling av Google-filer (Presentasjoner, Dokumenter, Regneark, Skjema, PDF i Disk)":"Sharing Google files (Slides, Docs, Sheets, Forms, PDF in Drive)",
+"Det du skriver og tegner, lagres som bilde inne i tavlefilen. Enkle utregninger tar lite plass, men store, fylte tegninger gjør filen større.":"What you write and draw is stored as an image in the board file. Simple calculations take little space, but large, filled drawings make the file bigger.",
+"Det ser ikke ut som en gyldig lenke.":"That doesn't look like a valid link.",
+"Det ser ikke ut som en gyldig lenke. Kopier hele lenken fra adressefeltet eller «Del».":"That doesn't look like a valid link. Copy the whole link from the address bar or «Share».",
+"Digital eller urskive":"Digital or clock face",
+"Dobbeltklikk for å gi vinduet nytt navn":"Double-click to rename the window",
+"Dra for å flytte":"Drag to move",
+"Dra for å flytte rundt i bildet · scroll for å zoome · dobbeltklikk for å vise hele":"Drag to move around the image · scroll to zoom · double-click to show all",
+"Dra for å flytte verktøylinja (dobbeltklikk: tilbake til toppen)":"Drag to move the toolbar (double-click: back to the top)",
+"Dra for å flytte – bruk den blå knappen for å rotere":"Drag to move – use the blue button to rotate",
+"Egen farge:":"Custom colour:",
+"Endre pin":"Edit pin",
+"Endre størrelse":"Resize",
+"Erstatt innholdet":"Replace the content",
+"Ett navn per linje":"One name per line",
+"Fare":"Danger",
+"Farge":"Colour",
+"Farge valgt":"Colour selected",
+"Feil i regnestykket":"Error in the calculation",
+"Ferdig":"Done",
+"Ferdige oppsett for tavla":"Ready-made board layouts",
+"Fest til ruter":"Snap to grid",
+"Fet":"Bold",
+"Filen er for stor til å være en tavlefil (over 80 MB).":"The file is too large to be a board file (over 80 MB).",
+"Filen inneholder alle":"The file contains all",
+"Filen kunne ikke åpnes – er det en lagret tavlefil (.json)?":"The file could not be opened – is it a saved board file (.json)?",
+"Filen vises bare for den som":"The file is only shown to people who",
+"Filnavn":"File name",
+"Fjell":"Mountain",
+"Fjern":"Remove",
+"Fjern formatering fra markert tekst (merknader beholdes)":"Remove formatting from selected text (comments are kept)",
+"Fjern fra biblioteket":"Remove from library",
+"Fjern overstreking fra markert tekst":"Remove highlighting from selected text",
+"Fjernet fra biblioteket. Symboler som allerede er på tavla, blir værende.":"Removed from the library. Symbols already on the board stay.",
+"Flagg":"Flag",
+"Flere":"More",
+"Flere valg":"More options",
+"Flere valg for denne raden":"More options for this row",
+"Flere valg: hevet og senket skrift, fjern formatering":"More options: superscript, subscript, clear formatting",
+"Flink!":"Flink!",
+"Flytt ned":"Move down",
+"Flytt opp":"Move up",
+"For stort tall":"Number too large",
+"Forrige tavle (Page Up)":"Previous board (Page Up)",
+"Forrige tur":"Previous turn",
+"Forrige:":"Previous:",
+"Frihånd":"Freehand",
+"Fungerer ikke":"Does not work",
+"Fyll":"Fill",
+"Fyll hele vinduet med bildet (kan beskjære kantene)":"Fill the whole window with the image (may crop the edges)",
+"Fyll område":"Fill area",
+"Fylte figurer (rektangel og sirkel)":"Filled shapes (rectangle and circle)",
+"Fyr":"Lighthouse",
+"Færre":"Fewer",
+"Følelser":"Feelings",
+"Gamle kart":"Old maps",
+"Gjennomstreking":"Strikethrough",
+"Google Disk-lenker gjøres om automatisk – bildet må være delt med dem som ser tavla. Ikke bruk lenker til bilder av elever på åpne nettsider.":"Google Drive links are converted automatically – the image must be shared with those who see the board. Don't use links to images of pupils on public websites.",
+"Google Presentasjoner, Dokumenter og Regneark:":"Google Slides, Docs and Sheets:",
+"Google Skjema":"Google Forms",
+"Gr.":"Gr.",
+"Gradskive":"Protractor",
+"Grafitt":"Graphite",
+"Gruppe":"Group",
+"Gruppearbeid":"Group work",
+"Gruppelager":"Group maker",
+"Gruppelager, timer, arbeidsmåte og navnetrekker":"Group maker, timer, work mode and name picker",
+"Grupper":"Groups",
+"Grågrønn":"Grey-green",
+"Grønn":"Green",
+"Grønn lapp":"Green note",
+"Grønn tusj":"Green marker",
+"Grønt":"Green",
+"Gul":"Yellow",
+"Gul lapp":"Yellow note",
+"Gul tusj":"Yellow marker",
+"Gull":"Gold",
+"Gult":"Yellow",
+"HP / poeng":"HP / points",
+"Havgrønn":"Sea green",
+"Hender og tegn":"Hands and signs",
+"Hent fram":"Bring back",
+"Hevet skrift, f.eks. m²":"Superscript, e.g. m²",
+"Hule":"Cave",
+"Hva ser du på bildet?":"What do you see in the picture?",
+"Hvem har tur? Runder, initiativ og poeng":"Whose turn is it? Rounds, initiative and points",
+"Hviske":"Whisper",
+"Hvit lapp":"White note",
+"Hvit tavle":"Whiteboard",
+"Hvitt papir":"White paper",
+"Høyre ⯈":"Right ⯈",
+"Høyre":"Right",
+"Høyrejuster":"Align right",
+"Ikke samme to ganger":"Not the same twice",
+"Indigo":"Indigo",
+"Ingen bakgrunn – skriv rett på tavla":"No background – write directly on the board",
+"Ingen pins ennå. Trykk 📍 og klikk på bildet for å sette en.":"No pins yet. Press 📍 and click the image to place one.",
+"Ingenting her med dette valget.":"Nothing here with this filter.",
+"Ingenting å angre":"Nothing to undo",
+"Initiativ":"Initiative",
+"Innhold":"Content",
+"Jobb alene":"Work alone",
+"Jobb i gruppe":"Work in groups",
+"Jobb i par":"Work in pairs",
+"Justering:":"Alignment:",
+"Justering: venstre, midt, høyre eller blokk":"Alignment: left, centre, right or justify",
+"Kahoot-spill, Teams, mange nettaviser og sider med innlogging kan heller ikke vises. Bruk «↗ Åpne i ny fane» i stedet.":"Kahoot games, Teams, many news sites and pages that require login can't be shown either. Use «↗ Open in new tab» instead.",
+"Kalkulator":"Calculator",
+"Kan ikke dele på 0":"Cannot divide by 0",
+"Kan ikke ta roten av et negativt tall":"Cannot take the root of a negative number",
+"Kartnål":"Map pin",
+"Kast":"Roll",
+"Kast d20 for initiativ":"Roll d20 for initiative",
+"Kast initiativ (d20) for alle og sorter":"Roll initiative (d20) for everyone and sort",
+"Klasselista er tom – legg inn navn under 👥 Klasseliste i topplinja":"The class list is empty – add names under 👥 Class list in the top bar",
+"Klasseliste":"Class list",
+"Klasselisten er lagret (":"The class list has been saved (",
+"Klasselisten huskes til nettleserfanen lukkes, og ellers bare i filer du selv laster ned.":"The class list is remembered until the browser tab is closed, and otherwise only in files you download yourself.",
+"Klassenavn":"Class name",
+"Klasserom":"Classroom",
+"Klikk der du vil skrive. Med «Fest til ruter» blir det ett tegn i hver rute.":"Click where you want to write. With «Snap to grid» each character gets its own cell.",
+"Klikk for å legge på tavla, eller dra dit du vil ha den.":"Click to put it on the board, or drag it where you want it.",
+"Klistremerke":"Sticker",
+"Klokke":"Clock",
+"Koksgrå":"Charcoal",
+"Kommentar eller mer tekst (valgfritt)":"Comment or more text (optional)",
+"Kompassrose":"Compass rose",
+"Koordinatsystem":"Coordinate system",
+"Kopi laget":"Copy made",
+"Kopi på denne tavla":"Copy on this board",
+"Kopier til tavle":"Copy to board",
+"Kopiert til tavle":"Copied to board",
+"Kraftpapir":"Kraft paper",
+"Krem":"Cream",
+"Kritt":"Chalk",
+"Krittsymboler":"Chalk symbols",
+"Kron":"Heads",
+"Kron – kråka":"Heads – the crow",
+"Kron!":"Heads!",
+"Kron:":"Heads:",
+"Kryss":"Cross",
+"Kråkemerket":"The crow badge",
+"Kråkemerket i hvitt og kobber – stjerne på baksiden. Snu med ↻":"The crow badge in white and copper – star on the back. Flip with ↻",
+"Kråkemerket i svart og gull – tommel opp på baksiden. Snu med ↻":"The crow badge in black and gold – thumbs up on the back. Flip with ↻",
+"Kråkemerket – kan snus på tavla med ↻":"The crow badge – flip it on the board with ↻",
+"Kråketavlas egne tegnede symboler. Klikk for å legge på tavla, eller dra dit du vil ha dem.":"Kråketavla's own drawn symbols. Click to put them on the board, or drag them where you want them.",
+"Kunne ikke lage PDF-filen":"Could not create the PDF file",
+"Kunne ikke lage filen":"Could not create the file",
+"Kursiv":"Italic",
+"Lag grupper":"Make groups",
+"Lag grupper først":"Make groups first",
+"Lag og kopi":"Layers and copy",
+"Lag og kopi – flytt foran/bak eller lag en kopi":"Layers and copy – move to front/back or make a copy",
+"Lag tilfeldige grupper":"Make random groups",
+"Lagre":"Save",
+"Lagre fil":"Save file",
+"Lagre i biblioteket":"Save to library",
+"Lagre tavlene som fil":"Save the boards as a file",
+"Lagret":"Saved",
+"Laserpeker – forsvinner av seg selv":"Laser pointer – fades by itself",
+"Last ned som PNG eller JPEG":"Download as PNG or JPEG",
+"Last ned som PNG, JPEG eller PDF":"Download as PNG, JPEG or PDF",
+"Last ned som bilde":"Download as image",
+"Last ned teksten som":"Download the text as",
+"Last ned teksten som .pdf, .odt, .docx eller .txt":"Download the text as .pdf, .odt, .docx or .txt",
+"Last opp":"Upload",
+"Last opp PNG eller JPEG":"Upload PNG or JPEG",
+"Last opp et annet bilde":"Upload another image",
+"Lastes ned:":"Downloading:",
+"Legg inn et bilde først":"Add an image first",
+"Legg inn klasseliste først (knappen «Klasseliste»).":"Add a class list first (the «Class list» button).",
+"Legg inn navn med «Klasseliste».":"Add names with «Class list».",
+"Legg til":"Add",
+"Legg til 1":"Add 1",
+"Legg til alle fra klasselista":"Add everyone from the class list",
+"Legg til eller trekk fra (modifikator)":"Add or subtract (modifier)",
+"Legg til merknaden":"Add the comment",
+"Legg til noen først":"Add someone first",
+"Legg til noen i turrekkefølgen først":"Add someone to the turn order first",
+"Legg til spillere, figurer eller lag under.":"Add players, characters or teams below.",
+"Legg til verktøy fra menyen nederst":"Add tools from the menu at the bottom",
+"Leir":"Camp",
+"Lenken kan ikke åpnes":"The link can't be opened",
+"Lenker som fungerer godt":"Links that work well",
+"Lilla":"Purple",
+"Lilla lapp":"Purple note",
+"Lim inn en lenke først.":"Paste a link first.",
+"Lim inn lenke til presentasjon, dokument, PDF …":"Paste a link to a presentation, document, PDF …",
+"Lim inn bildelenke (https://…)":"Paste image link (https://…)",
+"Linjal":"Ruler",
+"Linje":"Line",
+"Linjer":"Lines",
+"Liste over alle pins – klikk for å zoome dit":"List of all pins – click to zoom there",
+"Lukk":"Close",
+"Lukk lista":"Close the list",
+"Lys grå":"Light grey",
+"Lytt":"Listen",
+"Maks 80 i lista":"Max 80 in the list",
+"Malen «":"The template «",
+"Maler":"Templates",
+"Marine":"Navy",
+"Marker teksten du vil fargelegge først.":"Select the text you want to colour first.",
+"Marker teksten du vil fjerne formateringen fra.":"Select the text you want to remove formatting from.",
+"Marker teksten du vil skrive en merknad til først.":"Select the text you want to comment on first.",
+"Marker teksten du vil streke over med tusjen først.":"Select the text you want to highlight first.",
+"Matte":"Maths",
+"Merknad – skriv en kommentar til den markerte teksten":"Comment – write a comment on the selected text",
+"Merknaden er lagt til. Klikk på den understrekede teksten for å lese, endre eller fjerne den.":"The comment has been added. Click the underlined text to read, edit or remove it.",
+"Merknader":"Comments",
+"Middels":"Medium",
+"Middels ruter":"Medium grid",
+"Midt":"Centre",
+"Midtstill":"Centre",
+"Millimeterpapir":"Graph paper",
+"Min tavle":"My board",
+"Mindre innrykk":"Decrease indent",
+"Mindre pins":"Smaller pins",
+"Mindre tekst":"Smaller text",
+"Mindre tekst (hele vinduet)":"Smaller text (whole window)",
+"Minutter":"Minutes",
+"Moderne":"Modern",
+"Modifikator – legg til eller trekk fra":"Modifier – add or subtract",
+"Mose":"Moss",
+"Mosegrønn":"Moss green",
+"Mynt":"Tails",
+"Mynt – stjerna":"Tails – the star",
+"Mynt!":"Tails!",
+"Myntkast med kråkemerket: kron (kråka) eller mynt (stjerna)":"Coin toss with the crow badge: heads (crow) or tails (star)",
+"Mål tid":"Measure time",
+"Mørk grønn":"Dark green",
+"Natur og årstider":"Nature and seasons",
+"Navn":"Name",
+"Navn (vises ved pinnen)":"Name (shown by the pin)",
+"Navn på tavla":"Board name",
+"Navn – Enter for å legge til":"Name – Enter to add",
+"Navnene er skjult – klikk på en pin for å se teksten":"The names are hidden – click a pin to see the text",
+"Navnene vises ved pinsene":"The names are shown by the pins",
+"Navnetrekker":"Name picker",
+"Nedlasting er blokkert her – åpne tavla i «Ny fane» og lagre derfra.":"Downloading is blocked here – open the board in «New tab» and save from there.",
+"Nedlasting er blokkert her – åpne tavla i «Ny fane» og prøv igjen.":"Downloading is blocked here – open the board in «New tab» and try again.",
+"Nedtelling med tall eller kake":"Countdown with numbers or pie",
+"Neste":"Next",
+"Neste tavle (Page Down)":"Next board (Page Down)",
+"Neste tur":"Next turn",
+"Nettleserens lagringsplass er full (ca. 5 MB), så tavlene huskes ikke automatisk. Bruk «Lagre fil» for å ta vare på dem.":"The browser storage is full (about 5 MB), so the boards aren't remembered automatically. Use «Save file» to keep them.",
+"Notat, f.eks. status eller AC":"Note, e.g. status or AC",
+"Nullstill":"Reset",
+"Nummerert liste":"Numbered list",
+"Ny fane":"New tab",
+"Ny pin":"New pin",
+"Ny runde 1: nullstill runde, tur og initiativ (navn og HP beholdes)":"New round 1: reset round, turn and initiative (names and HP are kept)",
+"Ny tekst får":"New text gets",
+"Nål":"Pin",
+"Nøkkel":"Key",
+"Oliven":"Olive",
+"Om lagring":"About saving",
+"Opplastet bilde:":"Uploaded image:",
+"Oransje":"Orange",
+"Oransje lapp":"Orange note",
+"Oransje tusj":"Orange marker",
+"Overskrift":"Heading",
+"Overstrekingstusj (highlighter)":"Highlighter",
+"PDF og andre filer:":"PDF and other files:",
+"PNG- og JPEG-bilder krympes til maks":"PNG and JPEG images are shrunk to max",
+"Pause":"Pause",
+"Penn":"Pen",
+"Penn – skriv og tegn fritt":"Pen – write and draw freely",
+"Personer per gruppe":"People per group",
+"Petrol":"Petrol",
+"Piksel":"Pixel",
+"Pikselkunst":"Pixel art",
+"Pikselkunst: klikk eller dra i rutene.":"Pixel art: click or drag in the cells.",
+"Pil":"Arrow",
+"Pin-modus: klikk på bildet for å sette en pin":"Pin mode: click the image to place a pin",
+"Pin-modus: klikk på bildet for å sette en pin. Dra en pin for å flytte den. Trykk 📍 igjen når du er ferdig.":"Pin mode: click the image to place a pin. Drag a pin to move it. Press 📍 again when you're done.",
+"Pipette – hent farge":"Eyedropper – pick a colour",
+"Plomme":"Plum",
+"Post-it-lapper":"Sticky notes",
+"Presentasjon og spørsmål":"Presentation and questions",
+"Presentasjoner, dokumenter og PDF fra Google":"Presentations, documents and PDFs from Google",
+"Prikk":"Dot",
+"Prikkpapir":"Dot paper",
+"Prøv annen visning":"Try another view",
+"Prøv en annen lenke":"Try another link",
+"Prøv en annen måte å vise innholdet på":"Try another way to display the content",
+"Punktliste":"Bulleted list",
+"Regn ut noe først":"Calculate something first",
+"Regnestykket er ikke ferdig":"The calculation isn't finished",
+"Rekk opp hånda":"Raise your hand",
+"Rektangel":"Rectangle",
+"Rett linje":"Straight line","Dobbel strek – f.eks. under riktig svar":"Double line – e.g. under the correct answer",
+"Rette linjer starter og slutter i et rutekryss, og tekst får ett tegn per rute":"Straight lines start and end at grid points, and text gets one character per cell",
+"Rosa":"Pink",
+"Rosa lapp":"Pink note",
+"Rosa tusj":"Pink marker",
+"Roter":"Rotate",
+"Ruin":"Ruin",
+"Runde":"Round",
+"Rust":"Rust",
+"Ruter":"Grid",
+"Ruter, linjal, gradskive og kalkulator":"Grid, ruler, protractor and calculator",
+"Rutestørrelse":"Cell size",
+"Rydd":"Tidy",
+"Rød":"Red",
+"Rødt":"Red",
+"Rødt, gult eller grønt":"Red, yellow or green",
+"Scroll eller dobbeltklikk for å zoome inn":"Scroll or double-click to zoom in",
+"Seks lapper i ulike farger til idémyldring":"Six notes in different colours for brainstorming",
+"Sekunder":"Seconds",
+"Senket skrift, f.eks. H₂O":"Subscript, e.g. H₂O",
+"Sett alle vinduene ryddig ved siden av hverandre":"Arrange all windows neatly side by side",
+"Sett pinnen på selve bildet":"Place the pin on the image itself",
+"Sirkel/ellipse":"Circle/ellipse",
+"Sjekk at lenken går rett til et bilde, at det er delt, og at du er på nett. Noen nettsider tillater ikke at bildene vises andre steder.":"Check that the link goes straight to an image, that it is shared, and that you are online. Some websites don't allow their images to be shown elsewhere.",
+"Sjekkliste – klikk i boksen foran en linje for å krysse av":"Checklist – click the box in front of a line to tick it",
+"Sjøorm":"Sea serpent",
+"Skatt":"Treasure",
+"Skifer":"Slate",
+"Skip":"Ship",
+"Skjul eller vis tittellinjen":"Hide or show the title bar",
+"Skjul tegning":"Hide drawing",
+"Skjul tegningen over tavla (den slettes ikke)":"Hide the drawing over the board (it isn't deleted)",
+"Skjul tittellinjen – innholdet fyller hele vinduet":"Hide the title bar – the content fills the whole window",
+"Skjul valg":"Hide options",
+"Skjul verktøyene":"Hide the tools",
+"Skjul verktøyene – mer plass til teksten":"Hide the tools – more room for the text",
+"Skog":"Forest",
+"Skole":"School",
+"Skrevet på tavla. Velg T for å endre eller flytte teksten.":"Written on the board. Choose T to edit or move the text.",
+"Skriv her …":"Write here …",
+"Skriv initiativ, trykk ⇅ for å sortere og «Neste» for å gå videre.":"Enter initiative, press ⇅ to sort and «Next» to move on.",
+"Skriv inn HP eller poeng":"Enter HP or points",
+"Skriv merknaden …":"Write the comment …",
+"Skriv og tegn":"Write and draw",
+"Skriv regnestykket og svaret på tavla":"Write the calculation and the answer on the board",
+"Slett fra biblioteket":"Delete from library",
+"Slett også klasselisten":"Also delete the class list",
+"Slette?":"Delete?",
+"Slå av tegning (D eller Esc) – tegningen blir liggende":"Turn off drawing (D or Esc) – the drawing stays",
+"Små ruter":"Small grid",
+"Snakke sammen":"Talk together",
+"Snu merket":"Flip the badge",
+"Som på tavla":"As on the board",
+"Sorter":"Sort",
+"Sorter etter initiativ, høyest først":"Sort by initiative, highest first",
+"Speil – tegn likt på begge sider":"Mirror – draw the same on both sides",
+"Spiller":"Player",
+"Spraybokse":"Spray can",
+"Spørsmål:":"Question:",
+"Standard":"Default",
+"Start":"Start",
+"Start på nytt":"Start over",
+"Stil:":"Style:",
+"Stille arbeid":"Quiet work",
+"Stopp":"Stop",
+"Stoppeklokke":"Stopwatch",
+"Stor presentasjon eller dokument, spørsmål og timer":"Large presentation or document, questions and timer",
+"Stor tegnetavle med timer og arbeidsmåte":"Large drawing board with timer and work mode",
+"Stor timer, arbeidsmåte og trafikklys":"Large timer, work mode and traffic light",
+"Store ruter":"Large grid",
+"Stort bilde med tekstfelt og timer":"Large image with text box and timer",
+"Stort innholdsvindu, timer og arbeidsmåte til høyre":"Large content window, timer and work mode on the right",
+"Stort mattevindu, timer og arbeidsmåte til høyre":"Large maths window, timer and work mode on the right",
+"Stort tekstvindu, timer og arbeidsmåte til høyre":"Large text window, timer and work mode on the right",
+"Stålblå":"Steel blue",
+"Større innrykk (i lister: underpunkt)":"Increase indent (in lists: sub-item)",
+"Større pins":"Larger pins",
+"Større tekst":"Larger text",
+"Større tekst (hele vinduet)":"Larger text (whole window)",
+"Størrelse på pinsene":"Pin size",
+"Sum:":"Sum:",
+"Symboler":"Symbols",
+"Tallinje":"Number line",
+"Tavla er tom – det er ingenting å rydde":"The board is empty – there's nothing to tidy",
+"Tavle":"Board",
+"Tavlegrønn":"Chalkboard green",
+"Tavlene lastes ned (":"The boards are downloading (",
+"Tegn med mus, penn eller finger.":"Draw with mouse, pen or finger.",
+"Tegn med penn eller finger":"Draw with a pen or finger",
+"Tegn oppå alle vinduene (hurtigtast D)":"Draw on top of all windows (shortcut D)",
+"Tegn over alt":"Draw over all",
+"Tegn over hele tavla. Trykk «✓ Ferdig» eller D når du vil bruke vinduene igjen – tegningen blir liggende.":"Draw over the whole board. Press «✓ Done» or D when you want to use the windows again – the drawing stays.",
+"Tegnetavle":"Drawing board",
+"Tegning":"Drawing",
+"Tegningen lagres i tavlefilen. Store, fylte tegninger gjør filen større.":"The drawing is stored in the board file. Large, filled drawings make the file bigger.",
+"Tegningen lagres inne i tavlefilen. Frihånd lagres som bilde, pikselkunst som en liste med farger. Store, fylte frihåndstegninger gjør filen større.":"The drawing is stored in the board file. Freehand is stored as an image, pixel art as a list of colours. Large, filled freehand drawings make the file bigger.",
+"Tegningen over tavla er visket ut. Trykk ↶ for å angre.":"The drawing over the board has been erased. Press ↶ to undo.",
+"Tekst":"Text",
+"Tekst med tastatur – klikk der du vil skrive":"Text with keyboard – click where you want to write",
+"Tekst og post-it-lapper":"Text and sticky notes",
+"Tekstfarge":"Text colour",
+"Tekstfarge:":"Text colour:",
+"Tekststil: tittel, overskrift eller vanlig tekst":"Text style: title, heading or normal text",
+"Tekstvinduet er tomt":"The text window is empty",
+"Terning":"Dice",
+"Tid":"Time",
+"Tilpass":"Fit",
+"Tilpass siden til vinduet":"Fit the page to the window",
+"Timer":"Timer",
+"Timestart":"Lesson start",
+"Tittel":"Title",
+"Trafikklys":"Traffic light",
+"Trekk et tilfeldig navn":"Draw a random name",
+"Trekk fra 1":"Subtract 1",
+"Trekk navn":"Draw name",
+"Trykk":"Press",
+"Trykk for å bytte arbeidsmåte":"Press to change work mode",
+"Trykk for å kaste":"Press to roll",
+"Trykk igjen for å slette alle":"Press again to delete all",
+"Trykk «Kast»":"Press «Roll»",
+"Trykk «Lag grupper».":"Press «Make groups».",
+"Tur":"Turn",
+"Turrekkefølge":"Turn order",
+"Turrekkefølgen er allerede på tavla":"The turn order is already on the board",
+"Tusj (gjennomsiktig)":"Marker (transparent)",
+"Tusj:":"Marker:",
+"Tykk":"Thick",
+"Tykkelse":"Thickness",
+"Tynn":"Thin",
+"Tårn":"Tower",
+"Tøm":"Clear",
+"Tøm alle":"Clear all",
+"Tøm tavla":"Clear the board",
+"Tømme tavla?":"Clear the board?",
+"Ukjent":"Unknown",
+"Underoverskrift":"Subheading",
+"Understrek":"Underline",
+"Ute av spill / hopp over (av/på)":"Out of play / skip (on/off)",
+"Vanlig tekst":"Normal text",
+"Velg antall ruter og verktøy nederst.":"Choose the number of cells and tools at the bottom.",
+"Velg bilde":"Choose image",
+"Velg egen farge":"Choose a custom colour",
+"Velg en bildefil (JPG, PNG, GIF eller WebP).":"Choose an image file (JPG, PNG, GIF or WebP).",
+"Velg en mal for tavle":"Choose a template for board",
+"Velg om modifikatoren legges til summen eller til hvert kast":"Choose whether the modifier is added to the sum or to each roll",
+"Velg tavlefarge":"Choose board colour",
+"Venstrejuster":"Align left",
+"Verktøy og klasserom":"Tools and classroom",
+"Videoer fra YouTube og Vimeo kan dessverre ikke vises inne i tavla. Åpne videoen i en egen fane i nettleseren i stedet.":"Unfortunately, videos from YouTube and Vimeo can't be shown inside the board. Open the video in a separate browser tab instead.",
+"Vinduet er tomt – skriv, tegn eller regn noe først":"The window is empty – write, draw or calculate something first",
+"Vinrød":"Wine red",
+"Vis":"Show",
+"Vis eller skjul HP / poeng":"Show or hide HP / points",
+"Vis eller skjul navnene ved pinsene":"Show or hide the names by the pins",
+"Vis et bilde fra en lenke i stedet":"Show an image from a link instead",
+"Vis et bilde fra maskinen":"Show an image from your computer",
+"Vis hele bildet":"Show the whole image",
+"Vis hele bildet i vinduet":"Show the whole image in the window",
+"Vis hvordan elevene skal jobbe":"Show how the pupils should work",
+"Vis som digital klokke":"Show as digital clock",
+"Vis som tall":"Show as numbers",
+"Vis som urskive":"Show as clock face",
+"Vis som visuell nedteller":"Show as visual countdown",
+"Vis tegning":"Show drawing",
+"Vis tegningen over tavla":"Show the drawing over the board",
+"Vis tittellinjen igjen":"Show the title bar again",
+"Vis topp- og bunnlinja igjen":"Show the top and bottom bars again",
+"Vis topp- og bunnlinja igjen (F eller Esc)":"Show the top and bottom bars again (F or Esc)",
+"Vis verktøyene for tekst":"Show the text tools",
+"Vis/skjul gradskive":"Show/hide protractor",
+"Vis/skjul kalkulator":"Show/hide calculator",
+"Vis/skjul linjal":"Show/hide ruler",
+"Vis/skjul rutenett":"Show/hide grid",
+"Visk ut alt":"Erase everything",
+"Visk ut alt du har skrevet":"Erase everything you've written",
+"Visk ut alt du har tegnet over tavla":"Erase everything you've drawn over the board",
+"Viskelær":"Eraser",
+"Voksegl":"Wax seal",
+"Vulkan":"Volcano",
+"Zoom inn":"Zoom in",
+"Zoom ut":"Zoom out",
+"Zoom ut – vis mer av siden":"Zoom out – show more of the page",
+"bare for innhold uten personopplysninger":"only for content without personal data",
+"bilder). Slett noen først.":"images). Delete some first.",
+"bilder.":"images.",
+"d4–d100 og myntkast":"d4–d100 and coin toss",
+"eller dra et bilde hit":"or drag an image here",
+"eller «Fil» → «Del» → «Publiser på nettet»: vises for alle, uten innlogging.":"or «File» → «Share» → «Publish to the web»: visible to everyone, without login.",
+"er tom – legg til verktøy fra menyen nederst":"is empty – add tools from the menu at the bottom",
+"er tømt":"has been cleared",
+"f.eks. 8B":"e.g. 8B",
+"følger ikke tilgangen med. Den som åpner tavla, må selv ha tilgang til filene og være logget inn – ellers står det «Innholdet er blokkert» eller «Du trenger tilgang».":"the access doesn't come with it. Whoever opens the board must have access to the files and be logged in – otherwise it says «Content blocked» or «You need access».",
+"grupper til":"more groups",
+"har allerede innhold. Hva vil du gjøre?":"already has content. What do you want to do?",
+"har tilgang til den":"have access to it",
+"i dag":"today",
+"i går":"yesterday",
+"i nettleseren (f.eks. kommunekontoen i Stavanger kommune).":"in the browser (e.g. the Stavanger municipality account).",
+"kB). Klikk eller dra det inn på tavla.":"kB). Click or drag it onto the board.",
+"kan ikke vises inne i tavla.":"can't be shown inside the board.",
+"krympes til maks 1600 piksler og lagres inne i tavlefilen (vanligvis 150–400 kB). Bilder over 15 MB kan ikke lastes opp.":"is shrunk to max 1600 pixels and stored in the board file (usually 150–400 kB). Images over 15 MB can't be uploaded.",
+"legg filen i Google Disk og bruk delingslenken.":"put the file in Google Drive and use the sharing link.",
+"logget inn med riktig Google-konto":"logged in with the right Google account",
+"navn)":"names)",
+"og er":"and are",
+"på hvert kast":"on each roll",
+"på summen":"on the sum",
+"piksler og lagres i tavlefilen (vanligvis 20–100 kB per bilde). Gjennomsiktig bakgrunn i PNG beholdes. Plass til":"pixels and stored in the board file (usually 20–100 kB per image). Transparent backgrounds in PNG are kept. Room for",
+"som tillater å bli vist inne i andre sider.":"that allow being shown inside other pages.",
+"tavlene, klasselisten og bildene i Symboler.":"boards, the class list and the images in Symbols.",
+"trykk «Del» → «Kopier link».":"press «Share» → «Copy link».",
+"vises bare for deg og dem filen er delt med.":"is only shown to you and those the file is shared with.",
+"vises for alle som er logget inn med en kommunekonto. Anbefalt når tavla skal deles med kolleger.":"is shown to everyone logged in with a municipality account. Recommended when the board will be shared with colleagues.",
+"vises i full oppløsning og tar nesten ingen plass i tavlefilen, men krever nett og at bildet fortsatt ligger på nettsiden.":"is shown in full resolution and takes almost no space in the board file, but needs internet and the image must still be on the website.",
+"«Alle i Stavanger kommune med linken»:":"«Everyone in Stavanger municipality with the link»:",
+"«Alle som har linken»":"«Anyone with the link»",
+"«Bare personer med tilgang»:":"«Restricted»:",
+"· Mynt:":"· Tails:",
+"» er hentet fram på tavle":"» has been brought back on board",
+"» er satt opp på tavle":"» has been set up on board",
+"Åpne en lagret tavlefil":"Open a saved board file",
+"Åpne fil":"Open file",
+"Åpne i egen fane (anbefalt i klasserommet)":"Open in its own tab (recommended in the classroom)",
+"Åpne i ny fane":"Open in new tab",
+"Åpne innholdet i en ny fane":"Open the content in a new tab",
+"Åpne turrekkefølge – hvem har tur? (brettspill, rollespill, presentasjoner)":"Open turn order – whose turn is it? (board games, role-playing, presentations)",
+"Åpnet:":"Opened:",
+"øverst på et vindu for å lagre det her.":"at the top of a window to save it here.",
+"øverst på et vindu med tekst, tegning, matte, bilde (med pins), turrekkefølge eller grupper for å lagre det her. Lagrer du samme vindu igjen, oppdateres den lagrede versjonen.":"at the top of a window with text, drawing, maths, an image (with pins), a turn order or groups to save it here. If you save the same window again, the saved version is updated.",
+"– aldri for elevnavn, vurderinger o.l.":"– never for pupil names, assessments etc.",
+"– bildet ligger nå to ganger i tavlefilen":"– the image is now stored twice in the board file",
+"– eller vis et bilde fra en lenke, i full oppløsning –":"– or show an image from a link, in full resolution –",
+"Skriv på tavla":"Write on the board",
+"Ingen modifikator":"No modifier",
+"Sikker?":"Sure?",
+"Fjern formatering":"Clear formatting",
+"Flytt fremst":"Bring to front",
+"Flytt bakerst":"Send to back",
+"Bildet kunne ikke hentes fra lenken.":"The image could not be fetched from the link.",
+"Bruk «Alle som har linken»":"Use «Anyone with the link»",
+"Endre":"Edit",
+"Endre merknaden":"Edit the comment",
+"Gi nytt navn":"Rename",
+"Google Tegninger":"Google Drawings",
+"Kritisk treff!":"Critical hit!",
+"Venstre":"Left",
+"Kritisk bom!":"Critical miss!",
+"Merknad":"Comment",
+"Merknad:":"Comment:",
+"Lagre (.json)":"Save (.json)",
+"Mappe i Google Disk":"Folder in Google Drive",
+".txt – bare tekst":".txt – plain text",
+".odt – åpent format, kan redigeres":".odt – open format, editable",
+"Google Dokumenter":"Google Docs",
+"PDF – A4, klar til utskrift":"PDF – A4, ready to print",
+"Google Regneark":"Google Sheets",
+"Google Presentasjoner":"Google Slides",
+"Pins":"Pins",
+"Lag en kopi":"Make a copy",
+".pdf – A4, klar til utskrift og deling":".pdf – A4, ready to print and share",
+"Fil fra Google Disk":"File from Google Drive",
+".docx – Word, kan redigeres":".docx – Word, editable",
+"Den lagrede versjonen i biblioteket er oppdatert":"The saved version in the library has been updated",
+"Lagret i biblioteket – hent det fram igjen under 📚 Bibliotek nederst":"Saved to the library – bring it back under 📚 Library at the bottom",
+"Lagret i biblioteket – hent det fram igjen under":"Saved to the library – bring it back under",
+"Bibliotek nederst":"Library at the bottom",
+"Legg i biblioteket":"Add to library",
+"JPEG – mindre fil":"JPEG – smaller file",
+"Ett lag frem":"One layer forward",
+"Ett lag bak":"One layer back",
+"Mine bilder":"My images",
+"PNG – skarpt, best til deling":"PNG – sharp, best for sharing",
+"Fjern alle pins":"Remove all pins",
+"Fjern merknaden":"Remove the comment",
+"Slett pin":"Delete pin",
+"Gammelt kart":"Old map",
+"Pin":"Pin",
+"Moderne pins":"Modern pins",
+"Stille":"Quiet",
+"Rekk opp hånda!":"Raise your hand!",
+"Innstillinger":"Settings",
+"Språk":"Language",
+"Skrift på tavla":"Font on the board",
+"Hilsen":"Regards",
+"Innstillinger: språk og skrift":"Settings: language and font",
+"YouTube og Vimeo":"YouTube and Vimeo",
+"og":"and",
+"Mindre kalkulator":"Smaller calculator",
+"Større kalkulator":"Larger calculator",
+"Dra for å endre bredde og høyde (dobbeltklikk: vanlig form)":"Drag to change width and height (double-click: normal shape)",
+"Skrift:":"Font:",
+"Skrift – for markert tekst, videre fra markøren, eller for hele vinduet":"Font – for selected text, from the cursor onwards, or for the whole window",
+"Du skriver videre med":"You continue writing with",
+"standardskriften":"the default font",
+"Samme skrift som valgt i innstillingene":"Same font as chosen in settings",
+"Skriv litt tekst først":"Write some text first",
+"Enkel":"Simple",
+"Lesevennlig":"Easy to read",
+"Bokskrift":"Book",
+"Skrivemaskin":"Typewriter",
+"Skriften brukes i verktøyene på tavla. Finnes ikke skriften på maskinen, brukes en lignende.":"The font is used in the tools on the board. If the font isn't installed on the computer, a similar one is used."
+};
+
+/* ---------- Innstillinger: språk og skrift ---------- */
+var SETTINGS_KEY = 'kraketavla-innstillinger';
+var SETTINGS = {lang:'no', font:'kritt'};
+try { var _st = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null'); if (_st && typeof _st === 'object') { if (_st.lang === 'en') SETTINGS.lang = 'en'; if (typeof _st.font === 'string') SETTINGS.font = _st.font; } } catch(e) {}
+function saveSettings(){ try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(SETTINGS)); } catch(e) {} }
+var FONTS = [
+  {id:'kritt', name:'Kritt', en:'Chalk', css:'"Segoe Print","Chalkboard SE","Chalkboard","Bradley Hand","Comic Sans MS",system-ui,sans-serif'},
+  {id:'enkel', name:'Enkel', en:'Simple', css:'"Segoe UI",Roboto,"Noto Sans",Arial,system-ui,sans-serif'},
+  {id:'lese', name:'Lesevennlig', en:'Easy to read', css:'Verdana,"Atkinson Hyperlegible",Tahoma,"DejaVu Sans","Noto Sans",sans-serif'},
+  {id:'bok', name:'Bokskrift', en:'Book', css:'Georgia,"Noto Serif","Tinos","Times New Roman",serif'},
+  {id:'maskin', name:'Skrivemaskin', en:'Typewriter', css:'"Courier New",Cousine,"Noto Sans Mono",monospace'}
+];
+function applyFont(){
+  var f = FONTS.filter(function(x){ return x.id === SETTINGS.font; })[0] || FONTS[0];
+  SETTINGS.font = f.id;
+  document.documentElement.style.setProperty('--chalk-font', f.css);
+  document.dispatchEvent(new Event('theme-changed'));
+}
+applyFont();
+// Oversettelse: tekst i menyer, knapper og meldinger byttes ut. Det du selv skriver, røres ikke.
+var I18N_PARTS = Object.keys(I18N_EN).filter(function(k){ return k.length >= 6 && /[\s:(«»–]/.test(k); }).sort(function(a, b){ return b.length - a.length; });
+var I18N_REV = {}; Object.keys(I18N_EN).forEach(function(k){ if (!(I18N_EN[k] in I18N_REV)) I18N_REV[I18N_EN[k]] = k; });
+var I18N_SKIP = '.set-kk,.set-fs,.txt,.pin-lab,#pinPop .pv-title,#pinPop .pv-text,.lib-prev,.group,.np-name,.st-char,.trk-row,script,style,textarea,[contenteditable="true"]';
+var I18N_EXACT = '.w-title,.lib-title,.il-item .pt';
+var I18N_PATTERNS = [
+  [/^Lag (\d+) av (\d+)(.*)$/, function(m){ var rest = m[3].trim(); return 'Layer ' + m[1] + ' of ' + m[2] + (rest ? ' ' + (trCore(rest) || rest) : ''); }],
+  [/^Tavle (\d+)$/, function(m){ return 'Board ' + m[1]; }],
+  [/^Gruppe (\d+)$/, function(m){ return 'Group ' + m[1]; }],
+  [/^Spiller (\d+)$/, function(m){ return 'Player ' + m[1]; }],
+  [/^Lagret (.+)$/, function(m){ return 'Saved ' + trCore(m[1]); }],
+  [/^Runde (\d+)$/, function(m){ return 'Round ' + m[1]; }],
+  [/^Kritt: (.+)$/, function(m){ return 'Chalk: ' + (trCore(m[1]) || m[1]); }],
+  [/^[^,]+(, [^,]+)+$/, function(m){ var parts = m[0].split(', '), out = parts.map(function(x){ return has(I18N_EN, x) ? I18N_EN[x] : null; }); return out.indexOf(null) >= 0 ? null : out.join(', '); }]
+];
+function trCore(t){
+  if (!t) return t;
+  if (has(I18N_EN, t)) return I18N_EN[t];
+  for (var i = 0; i < I18N_PATTERNS.length; i++) { var m = t.match(I18N_PATTERNS[i][0]); if (m) { var r = I18N_PATTERNS[i][1](m); if (r !== null) return r; } }
+  return null;
+}
+function trText(v, exactOnly){
+  if (!v || !/[A-Za-zÆØÅæøå]{2}/.test(v)) return null;
+  var m = v.match(/^(\s*[^A-Za-zÆØÅæøå0-9«]*)([\s\S]*?)([^A-Za-zÆØÅæøå0-9»)!?.…]*\s*)$/);
+  var pre = m ? m[1] : '', core = m ? m[2] : v, post = m ? m[3] : '';
+  var r = trCore(core);
+  if (r !== null) return pre + r + post;
+  if (exactOnly) return null;
+  var out = v, hit = false;
+  for (var i = 0; i < I18N_PARTS.length; i++) { var k = I18N_PARTS[i]; if (out.indexOf(k) >= 0) { out = out.split(k).join(I18N_EN[k]); hit = true; } }
+  return hit ? out : null;
+}
+var I18N_ATTRS = ['title', 'placeholder', 'aria-label', 'data-ph'];
+function i18nNode(n){
+  if (SETTINGS.lang !== 'en') return;
+  if (n.nodeType === 3) {
+    var p = n.parentNode; if (!p || !p.closest || p.closest(I18N_SKIP)) return;
+    if (n.__tr === n.nodeValue) return;
+    var t = trText(n.nodeValue, !!p.closest(I18N_EXACT));
+    if (t !== null && t !== n.nodeValue) { n.__orig = n.nodeValue; n.__tr = t; n.nodeValue = t; }
+    return;
+  }
+  if (n.nodeType !== 1) return;
+  if (n.closest && n.closest('.txt')) return;
+  i18nAttrs(n);
+  var w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT), x;
+  while ((x = w.nextNode())) { if (x.nodeType === 1) { if (x.matches && x.matches('.txt,script,style')) continue; i18nAttrs(x); } else i18nNode(x); }
+}
+function i18nAttrs(el){
+  if (!el.getAttribute || (el.closest && el.closest('.trk-row input')) || (el.closest && el.closest('.txt') && !el.classList.contains('txt'))) return;
+  I18N_ATTRS.forEach(function(a){
+    var v = el.getAttribute(a); if (!v) return;
+    el.__trA = el.__trA || {};
+    if (el.__trA[a] === v) return;
+    var t = trText(v, false);
+    if (t !== null && t !== v) { el.__origA = el.__origA || {}; el.__origA[a] = v; el.__trA[a] = t; el.setAttribute(a, t); }
+  });
+}
+function i18nRestore(){
+  var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT), x;
+  while ((x = w.nextNode())) {
+    if (x.nodeType === 3) { if (x.__orig !== undefined && x.__tr === x.nodeValue) { x.nodeValue = x.__orig; } x.__orig = x.__tr = undefined; }
+    else if (x.__origA) { Object.keys(x.__origA).forEach(function(a){ if (x.getAttribute(a) === x.__trA[a]) x.setAttribute(a, x.__origA[a]); }); x.__origA = x.__trA = null; }
+  }
+}
+function setLang(l){
+  SETTINGS.lang = l === 'en' ? 'en' : 'no'; saveSettings();
+  document.documentElement.lang = SETTINGS.lang === 'en' ? 'en' : 'no';
+  if (SETTINGS.lang === 'en') i18nNode(document.body); else i18nRestore();
+}
+if (window.MutationObserver) new MutationObserver(function(muts){
+  if (SETTINGS.lang !== 'en') return;
+  muts.forEach(function(m){
+    if (m.type === 'characterData') i18nNode(m.target);
+    else if (m.type === 'attributes') { if (m.target.nodeType === 1) i18nAttrs(m.target); }
+    else Array.prototype.forEach.call(m.addedNodes, i18nNode);
+  });
+}).observe(document.documentElement, {childList:true, subtree:true, characterData:true, attributes:true, attributeFilter:I18N_ATTRS});
+function openSettings(){
+  closeDockMenu(); closeTplMenu(); closePicker(); closeLayerMenu();
+  var d = div('<div class="set-sec"><div class="set-h">Språk / Language</div><div class="set-row set-lang">' +
+      '<button class="btn" data-lang="no">🇳🇴 Norsk</button><button class="btn" data-lang="en">🇬🇧 English</button></div></div>' +
+    '<div class="set-sec"><div class="set-h">Skrift på tavla</div><div class="set-fonts"></div>' +
+      '<p class="small muted set-note">Skriften brukes i verktøyene på tavla. Finnes ikke skriften på maskinen, brukes en lignende.</p></div>' +
+    '<div class="set-kk"><div class="set-kk-ico"></div><div><p class="set-kk-msg">«Bruk kråketavla med vett og lær elevene masse rart og kråkete.»</p><p class="set-kk-sig">– Hilsen Kristi Kråka</p></div></div>');
+  d.querySelector('.set-kk-ico').innerHTML = ico('krake');
+  var fbox = d.querySelector('.set-fonts');
+  FONTS.forEach(function(f){
+    var b = document.createElement('button'); b.className = 'set-font'; b.setAttribute('data-font', f.id);
+    b.innerHTML = '<span class="set-fs"></span><span class="set-fn"></span>';
+    b.querySelector('.set-fs').style.fontFamily = f.css; b.querySelector('.set-fs').textContent = 'Aa Kråke 123';
+    b.querySelector('.set-fn').textContent = SETTINGS.lang === 'en' ? f.en : f.name;
+    b.onclick = function(){ SETTINGS.font = f.id; saveSettings(); applyFont(); sync(); };
+    fbox.appendChild(b);
+  });
+  function sync(){
+    d.querySelectorAll('[data-lang]').forEach(function(b){ b.classList.toggle('primary', b.getAttribute('data-lang') === SETTINGS.lang); });
+    d.querySelectorAll('[data-font]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-font') === SETTINGS.font); });
+    FONTS.forEach(function(f){ var n = d.querySelector('[data-font="' + f.id + '"] .set-fn'); if (n) n.textContent = SETTINGS.lang === 'en' ? f.en : f.name; });
+  }
+  d.querySelectorAll('[data-lang]').forEach(function(b){ b.onclick = function(){ setLang(b.getAttribute('data-lang')); sync(); }; });
+  sync();
+  openModal('Innstillinger', d, [{label:'Lukk', primary:true}]);
+  modal.querySelector('.m-box').classList.add('set-box');
+  var h2 = modal.querySelector('.m-box h2'); h2.innerHTML = ico('tannhjul') + ' <span>Innstillinger</span>';
+  if (SETTINGS.lang === 'en') i18nNode(modal);
+}
+
 Array.prototype.forEach.call(document.querySelectorAll('.ti[data-ico]'), function(el){ var h = ico(el.getAttribute('data-ico')); if (h) el.innerHTML = h; });
 document.getElementById('bSave').onclick = saveFile;
+document.getElementById('bSettings').onclick = openSettings;
+if (SETTINGS.lang === 'en') setTimeout(function(){ setLang('en'); }, 0);
 /* ---------- Bare tavla ---------- */
 (function(){
   var btn = document.getElementById('bFocus'), exitBtn = document.getElementById('focusExit'), strip = document.getElementById('peekStrip'), dock = document.getElementById('dock');
@@ -5375,6 +6436,7 @@ document.getElementById('screenName').addEventListener('input', function(e){ sta
 
 function readFile(file){
   if (!file) return;
+  if (file.size > 80 * 1024 * 1024) { toast('Filen er for stor til å være en tavlefil (over 80 MB).', 5000); return; }
   var r = new FileReader();
   r.onload = function(){ try { importText(String(r.result)); } catch(e) { toast('Filen kunne ikke åpnes – er det en lagret tavlefil (.json)?'); } };
   r.readAsText(file);
